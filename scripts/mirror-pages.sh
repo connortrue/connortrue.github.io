@@ -6,10 +6,11 @@
 # is copied. Otherwise the copy already serving at SITE_URL is copied, so the
 # mirror can still be refreshed from a folder that has no source in it.
 #
-# Auth: git needs write access to the repo — `gh auth login`, a credential
-# helper, or GITHUB_TOKEN in the environment.
+# Auth: git needs write access to the repo — GITHUB_TOKEN in the environment,
+# or `gh auth login` / a credential helper.
 #
 # Usage: scripts/mirror-pages.sh
+#   GITHUB_TOKEN=...            (a token with contents: write)
 #   SITE_URL=https://connortrue.freebuff.site
 #   ORIGIN=https://connortrue.github.io
 #   REPO=connortrue/connortrue.github.io
@@ -58,7 +59,12 @@ fi
 grep -rl --include='*.html' --include='*.xml' --include='*.txt' "$SITE_URL/" "$out" |
   xargs -r sed -i "s|$SITE_URL/|$ORIGIN/|g"
 
-git clone --depth 1 --branch "$BRANCH" "https://github.com/$REPO.git" "$work/repo"
+if [ -n "${GITHUB_TOKEN:-}" ]; then
+  remote="https://x-access-token:$GITHUB_TOKEN@github.com/$REPO.git"
+else
+  remote="https://github.com/$REPO.git"
+fi
+git clone --quiet --depth 1 --branch "$BRANCH" "$remote" "$work/repo"
 cd "$work/repo"
 # A new build hashes the stylesheet differently; drop the old ones so they
 # do not pile up in the repo.
@@ -72,5 +78,8 @@ fi
 
 git add -A
 git commit -m "Mirror $SITE_URL"
-git push origin "$BRANCH"
+if ! git push --quiet origin "$BRANCH"; then
+  echo "Push failed: set GITHUB_TOKEN (contents: write) or run gh auth login." >&2
+  exit 1
+fi
 echo "Pushed. GitHub Pages rebuilds on its own; check $ORIGIN in a minute."
