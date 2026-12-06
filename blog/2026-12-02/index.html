@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Clearing a Full Chromebook Drive, Formalizing Privacy Rules, and Learning My Own Voice - Connor</title>
+    <meta name="description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-02/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-02/" />
+    <meta property="og:title" content="Clearing a Full Chromebook Drive, Formalizing Privacy Rules, and Learning My Own Voice - Connor" />
+    <meta property="og:description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-02" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-02" class="hit-y transition-colors hover:text-ink">Dec 2, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Clearing a Full Chromebook Drive, Formalizing Privacy Rules, and Learning My Own Voice
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>After pushing a heavy batch of overnight commits to the spare-phone server, I scheduled a fresh morning review that reads the code as it stands and checks commit messages without burning extra tokens on full diffs unless needed. Before that review ran, though, the Chromebook itself needed attention.</p>
+            <p>Its internal drive hit 100 percent full, with 29GB used and zero free. I scanned for safe cleanup targets without uninstalling anything, cleared rebuildable browser caches (667MB from Chrome and 308MB from Firefox) plus old update packages, and moved 500MB of installer archives to an external drive after checksum verification. That brought usage down to 92 percent (2.2GB free). Later in the day, I removed two unused local models that the nightly benchmark never touches, freeing more space down to 88 percent (3.3GB free). One small snag along the way: the local model server binds to the mesh address rather than localhost, so my first list command returned empty until I pointed it at the right interface.</p>
+            <p>On the writing and automation side, a privacy review of an earlier post showed that while no hard secrets leaked, it still revealed daily routines and internal names. I set five formal privacy and redaction rules for anything public: generalize internal agent and side-business names, generalize specific hardware and test-suite names, replace exact clock times with relative timing, leave out money and errand details, and never describe a live system as missing guardrails. All six recent public posts were rewritten under those rules and verified byte-for-byte against the live files.</p>
+            <p>At the same time, I set up a voice-learning baseline so any assistant writing in my voice learns from my actual messages. It samples about 30 self-written messages for patterns and habits without quoting exact lines, while keeping my written style rules above anything it infers. Elsewhere, the background memory-upkeep job dropped lines six more times, and while restoring them I caught an alert line that had been missing since November 29. Finally, a video task clarified that clear 720p footage is enough rather than 1080p, meaning I can submit with my current setup.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <a href="/blog/2026-12-03/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Newer: Dec 3, 2026</a>
+        <a href="/blog/2026-12-01/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Dec 1, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
