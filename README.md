@@ -6,7 +6,9 @@ a `404.html` that GitHub Pages serves for a missing path. Static HTML and one
 stylesheet, no client JavaScript bundle.
 
 The freebuff deployment at [connortrue.freebuff.site](https://connortrue.freebuff.site)
-stays up as the secondary copy.
+is the secondary copy. Each host names itself in its feed, sitemap, share card and
+robots by design: a visitor who has the freebuff link stays on that version and its
+servers. There is deliberately no canonical tag pointing one host at the other.
 
 ## Known gap
 
@@ -27,13 +29,17 @@ rewrites the origin in the share card, feed, sitemap and robots links, then
 commits and pushes to `main`. GitHub Pages rebuilds on its own. It needs git
 access to this repo (`gh auth login`, a credential helper, or `GITHUB_TOKEN`).
 
+The mirror script keeps each host's own origin when it copies: this host says
+`connortrue.github.io`, the freebuff copy says `connortrue.freebuff.site`. Do not
+normalise the two.
+
 ## Still owned by the site
 
-The freebuff copy still names its own origin in its feed, sitemap, share card and
-robots until its source carries a canonical pointing here, and the `qwen-tests`
-entry on the shipped page has no link yet. Both are edits to the site project
-("Connor — one-page site"), so they need that source on the machine that builds it.
-Until then each host names itself, which is consistent, just not canonical.
+One edit on the shipped page needs the site's source: the `qwen-tests` entry has
+no link yet, and the proof link to
+[local-ai-mesh-benchmarks](https://github.com/connortrue/local-ai-mesh-benchmarks)
+belongs there. That is an edit to the site project ("Connor — one-page site"), so
+it needs that source on the machine that builds it.
 
 ## Removed: the first hand-written posts
 
