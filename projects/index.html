@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Shipped projects - Connor</title>
+    <meta name="description" content="Finished work: what each project is, what it runs on, and where it ended up." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shipped projects - Connor" />
+    <meta property="og:description" content="Finished work: what each project is, what it runs on, and where it ended up." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto w-full max-w-[760px] px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <h1 class="pt-14 text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:pt-20 sm:text-[40px]">
+        Shipped projects
+      </h1>
+      <p class="mt-4 max-w-[52ch] text-[16.5px] leading-relaxed text-muted">
+        Finished work only. Tests, tools, and games that ran, shipped, or are still in use. Nothing goes up here until it works.
+      </p>
+
+      <ul class="mt-10 border-t border-line">
+        <!-- PROJECTS:START -->
+        <li class="border-b border-line py-8 sm:py-9">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">qwen-tests</h2>
+            <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+          </div>
+          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Folded into the Revvl Local AI Mesh</p>
+          <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A repeatable local AI benchmark suite that scores small models running on hardware I actually have.</p>
+          <ul class="mt-4 max-w-[62ch] list-disc space-y-1.5 pl-5 text-[15.5px] leading-relaxed text-prose marker:text-muted">
+            <li>124 cases across 9 suites, run nightly.</li>
+            <li>First phone run on a Revvl, Nov 28, 2026.</li>
+            <li>The repo is private on GitHub for now.</li>
+          </ul>
+          <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+            <span>Python 3.12, Ollama, v1.5.0</span>
+          </p>
+        </li>
+        <li class="border-b border-line py-8 sm:py-9">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">epic-gfn-watchlist</h2>
+            <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+          </div>
+          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Last commit Dec 6, 2026</p>
+          <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">The GFN Freebie Toolkit: a Python watchlist and scraper that tracks GeForce NOW free games and promotions.</p>
+          <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+            <span>Python</span>
+            <span><a href="https://github.com/connortrue/epic-gfn-watchlist" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">Repo</a></span>
+          </p>
+        </li>
+        <li class="border-b border-line py-8 sm:py-9">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">TorrentSync</h2>
+            <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+          </div>
+          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Synced to GitHub, November 2026</p>
+          <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A Chromebook torrent setup: transmission-daemon under systemd, with downloads on an external drive.</p>
+          <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+            <span>Bash, Python</span>
+          </p>
+        </li>
+        <li class="border-b border-line py-8 sm:py-9">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">Revvl Local AI Mesh &amp; Bot</h2>
+            <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+          </div>
+          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Still in use</p>
+          <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A spare-phone local AI system: a Discord bot, a web UI, and text and vision model servers, all reachable over Tailscale.</p>
+          <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+            <span>Python, Ollama, Tailscale</span>
+          </p>
+        </li>
+        <li class="border-b border-line py-8 sm:py-9">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">Salvage Run</h2>
+            <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+          </div>
+          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Published Nov 24, 2026</p>
+          <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A game published in Horizon Studio.</p>
+          <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+            <span>Horizon Studio</span>
+          </p>
+        </li>
+        <li class="border-b border-line py-8 sm:py-9">
+          <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">ram-altman-compliance</h2>
+            <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+          </div>
+          <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A Bash daemon that alerts Sam Altman when RAM is actually in use.</p>
+          <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+            <span>Bash</span>
+            <span><a href="https://github.com/connortrue/ram-altman-compliance" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">Repo</a></span>
+          </p>
+        </li>
+        <!-- PROJECTS:END -->
+      </ul>
+
+      <p class="mt-10 max-w-[62ch] text-[15px] leading-relaxed text-muted">
+        Day-to-day work is on the
+        <a
+          href="/blog/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >dev blog</a
+        >. New entries appear here as they ship.
+      </p>
+    </main>
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.freebuff.site') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>

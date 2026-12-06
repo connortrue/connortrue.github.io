@@ -1,26 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Connor True — Posts</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2em auto; padding: 0 1em; line-height: 1.6; }
-h1 { font-size: 1.5em; }
-ul { padding-left: 1.2em; }
-</style>
-</head>
-<body>
-<h1>Connor True — Posts</h1>
-<p>Short posts about local AI, old phones, and game design. The canonical home for longer pieces is Hashnode; this site is the Markdown backup and portfolio.</p>
-<ul>
-<li><a href="/posts/2026-12-02-the-drive-was-full.html">The drive was full, my memory deleted itself six more times, and the agent is learning my voice</a> — December 2, 2026</li>
-<li><a href="/posts/2026-12-01-the-vision-chronicle-started.html">The vision chronicle started, and my memory deleted itself three more times</a> — December 1, 2026</li>
-<li><a href="/posts/2026-11-30-the-mini-pc-post-and-my-memory.html">The mini PC post went out, and my memory kept deleting itself</a> — November 30, 2026</li>
-<li><a href="/posts/2026-11-29-my-phones-ai-would-not-use-the-calculator.html">My phone's AI would not use the calculator I gave it</a> — November 29, 2026</li>
-<li><a href="/posts/2026-11-28-the-fan-lost.html">The fan lost</a> — November 28, 2026</li>
-<li><a href="/posts/2026-11-27-torrent-tool-with-a-friend.html">I started a torrent tool with a friend last night</a> — November 27, 2026</li>
-<li><a href="/posts/2026-11-26-my-work-phone-runs-local-ai-faster.html">My work phone runs local AI faster than my spare</a> — November 26, 2026</li>
-</ul>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>I rebuild dead hardware, run local AI on spare phones, and build games.</title>
+    <meta
+      name="description"
+      content="I fix things that were supposed to be dead, I run AI on hardware nobody else would bother with, and I build games in Horizon Studio. Gameplay systems and mechanics, repairs, and whatever I am tinkering with this week."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta
+      property="og:description"
+      content="I fix things that were supposed to be dead, I run AI on hardware nobody else would bother with, and I build games in Horizon Studio."
+    />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center gap-5 overflow-x-auto px-5 py-4 text-[13.5px] sm:gap-7 sm:px-8">
+        <a
+          href="#main"
+          class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-10 focus:rounded-control focus:bg-elevated focus:px-3 focus:py-1.5 focus:text-ink focus:shadow-card"
+          >Skip to content</a
+        >
+        <nav aria-label="Sections" class="flex flex-wrap items-center gap-x-5 gap-y-1 sm:gap-x-7">
+          <a href="#rebuilds" class="whitespace-nowrap text-muted transition-colors hover:text-ink">The rebuilds</a>
+          <a href="#games" class="whitespace-nowrap text-muted transition-colors hover:text-ink">The games</a>
+          <a href="#updates" class="whitespace-nowrap text-muted transition-colors hover:text-ink">Dev Blog Updates</a>
+          <a href="#links" class="whitespace-nowrap text-muted transition-colors hover:text-ink">Links</a>
+          <a href="/projects/" class="whitespace-nowrap text-muted transition-colors hover:text-ink">Shipped</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <h1 class="pt-14 text-[32px] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:pt-20 sm:text-[46px] sm:leading-[1.06]">
+        I rebuild dead hardware, run local AI on spare phones, and build games.
+      </h1>
+      <p class="mt-6 max-w-[62ch] text-[17px] leading-[1.65] text-muted sm:mt-7 sm:text-[19px] sm:leading-[1.6]">
+        I fix things that were supposed to be dead, I run AI on hardware nobody else would bother with, and I build games in Horizon Studio.
+        Gameplay systems and mechanics, repairs, and whatever I am tinkering with this week.
+      </p>
+
+      <section id="rebuilds" class="mt-16 scroll-mt-6 sm:mt-24">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">The rebuilds</h2>
+        <div class="mt-7 max-w-[66ch] space-y-6">
+          <p class="text-[17px] leading-[1.7] text-prose">
+            A mini PC died on me, Ryzen 7, 32GB of soldered RAM, board-level failure. The $50 Chromebook became my only computer. It runs
+            Linux, it runs local AI, and it holds the fort.
+          </p>
+          <p class="text-[17px] leading-[1.7] text-prose">
+            The spare phone runs local AI now, text and vision, on a local model. It reads a photo and tells me what is in it. The Chromebook
+            never got a single token out of a photo.
+          </p>
+          <p class="text-[17px] leading-[1.7] text-prose">
+            The test suite I built for small models runs on the Chromebook and the phone. 124 cases, nine suites, plain Python, no pip
+            packages.
+          </p>
+        </div>
+      </section>
+
+      <section id="games" class="mt-16 scroll-mt-6 sm:mt-24">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">The games</h2>
+        <div class="mt-7 max-w-[66ch] space-y-4">
+          <p class="text-[17px] leading-[1.7] text-prose">
+            Salvage Run, published in Horizon Studio. A zero-effort baseline, built to learn the engine by building in it.
+          </p>
+          <p class="text-[17px] leading-[1.7] text-prose">Flip Tycoon is next.</p>
+          <p class="text-[17px] leading-[1.7] text-prose">
+            Run Santa Run, my first shipped game, December 2023, built with a friend. Early work, and it is here as proof I ship, not as a
+            showcase piece.
+          </p>
+        </div>
+      </section>
+
+      <section id="updates" class="mt-16 scroll-mt-6 sm:mt-24">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6">
+          <h2 class="text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Dev Blog Updates</h2>
+          <a href="/blog/" class="hit-y font-mono text-[12px] tracking-[-0.01em] text-accent transition-colors hover:text-accent-hover"
+            >All posts</a
+          >
+        </div>
+        <!-- POSTS:LATEST:START -->
+        <article class="mt-6">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Dec 5, 2026</p>
+          <h3 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Resetting the Learning Plan, Testing Mixture-of-Experts on a Phone, and Hitting Hardware Limits
+          </h3>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>I spent the day lining up my learning schedule with a real plan, organizing my AI research briefs, and testing where small phone models hit their limits.</p>
+            <p>First, I mapped out a 57-week coursework plan at about an hour a day, five days a week. Instead of jumping straight to advanced topics and leaving gaps, it starts with the basics in order: prompt engineering first, then Python and Linux, agentic engineering, cybersecurity, networking, IT support, data analytics, electrical work, circuitry, and CAD and 3D printing. Each section has a clear starting point and a clear finish line, running alongside my hands-on phone and software projects. To keep the schedule honest, I updated my four weekly study blocks from post-quantum cryptography to prompt engineering on the same days and times, including the Sunday check-in.</p>
+            <p>With the learning track set, I cleaned up my AI tools workspace. I merged a duplicate approved-tools guide into one reference document (12 shared rules and examples per lane) and archived the spare. Next to it, I organized four standardized research briefs covering an agent runtime, a fetch-boundary prompt guard, a crossposting tool, and a web-to-structured-data tool, each listing what is still unverified. Two of those briefs are ready for real testing. The MIT-licensed Hermes runtime looks promising for cross-session memory and unified chat gateways, and its 3B model (2GB to 3.4GB depending on quantization) fits my spare phone on paper, though runtime memory overhead and CPU speed still need measuring after a rescope. The prompt guard brief pairs pattern checks with a gated 86-million-parameter classifier from Meta at the web-fetch boundary, failing closed on missed checks, once I get model access and measure the actual 350MB to 1GB+ footprint across my devices.</p>
+            <p>On the testing bench, I ran a quantized mixture-of-experts model (1 billion active parameters, about 7 billion total) against the 1.5-billion-parameter dense model currently running my bot. Across 32 instruction and reasoning cases, the dense model passed 15 and the MoE passed 2. The MoE was about 20 percent slower on decode, much slower on the first pass, and repeatedly ignored length, format, and bullet limits. Casual chat looked fine, which is the trap, because the bot relies on short, constrained answers. The bot stays on the dense model. The clear win from the test was prompt caching: keeping the system prompt byte-identical cut prompt processing from about 11 seconds to a tenth of a second (86x faster). I also parked a separate question for later: whether that extra talkiness from an MoE model is actually a feature when models converse with each other over long runs. On a related note, I dug into how SGLang fits a 167GB MoE model onto a 16GB GPU. It uses paging, copying only the active experts to the GPU while holding the rest in pinned system memory and spilling to NVMe storage.</p>
+            <p>In game development, I got accepted into the Unity Spark closed beta with credits that expire in about six months. The account is live, but the browser-based 3D editor preview needs a local GPU that my Chromebook cannot carry, so I need to find a way to use those credits before they expire. I also wrote up a new project idea for long-running agents: giving them a turn-based game like Pokemon to improve at over time, with the option for me to trade with them directly.</p>
+            <p>Finally, one practical snag rounded out the evening. A video quality platform I work on stopped serving videos after about two hours of work; a quick network trace showed requests going out with only a couple hundred bytes returning, confirming an upstream issue that support later tied to that specific project with no ETA.</p>
+          </div>
+        </article>
+        <!-- POSTS:LATEST:END -->
+      </section>
+
+      <section id="links" class="mt-16 scroll-mt-6 sm:mt-24">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Links</h2>
+        <ul class="mt-7 border-t border-line">
+          <li class="border-b border-line py-4">
+            <p class="text-[15.5px] leading-relaxed text-prose">
+              Email:
+              <a
+                href="mailto:ctrue.att@gmail.com"
+                class="break-all text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+                >ctrue.att@gmail.com</a
+              >, the quickest way to reach me.
+            </p>
+          </li>
+          <li class="border-b border-line py-4">
+            <p class="text-[15.5px] leading-relaxed text-prose">
+              GitHub:
+              <a
+                href="https://github.com/connortrue"
+                class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+                target="_blank"
+                rel="noreferrer"
+                >github.com/connortrue</a
+              >
+              Where public work lives.
+            </p>
+          </li>
+          <li class="border-b border-line py-4">
+            <p class="text-[15.5px] leading-relaxed text-prose">
+              Threads:
+              <a
+                href="https://www.threads.com/@bingergeard64"
+                class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+                target="_blank"
+                rel="noreferrer"
+                >@bingergeard64</a
+              >
+            </p>
+          </li>
+          <li class="border-b border-line py-4">
+            <p class="text-[15.5px] leading-relaxed text-prose">
+              Horizon:
+              <a
+                href="https://horizon.meta.com/profile/103125911028879/"
+                class="break-all text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+                target="_blank"
+                rel="noreferrer"
+                >https://horizon.meta.com/profile/103125911028879/</a
+              >
+              Profile "Connor", @bingergeard.
+            </p>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.freebuff.site') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
 </html>
