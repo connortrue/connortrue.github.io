@@ -54,10 +54,17 @@ else
 fi
 
 # Canonical, share-card, feed, sitemap and robots links point at the mirror.
-# Only URLs with a path are rewritten, so the GoatCounter host check stays on
-# the freebuff host and the mirror does not send analytics of its own.
 grep -rl --include='*.html' --include='*.xml' --include='*.txt' "$SITE_URL/" "$out" |
   xargs -r sed -i "s|$SITE_URL/|$ORIGIN/|g"
+
+# The GoatCounter gate must name this host. The stats site was moved to the
+# GitHub site on Dec 6, 2026, so the mirror counts and the freebuff copy does
+# not. The source still carries the freebuff hostname; this is what fixes it on
+# every mirror until the source is changed too.
+origin_host="${ORIGIN#*://}"
+origin_host="${origin_host%%/*}"
+grep -rl --include='*.html' "location.hostname ===" "$out" |
+  xargs -r sed -i -E "s|location\.hostname === '[^']*'|location.hostname === '${origin_host}'|g"
 
 if [ -n "${GITHUB_TOKEN:-}" ]; then
   remote="https://x-access-token:$GITHUB_TOKEN@github.com/$REPO.git"

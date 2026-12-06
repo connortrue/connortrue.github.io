@@ -16,6 +16,15 @@ servers. There is deliberately no canonical tag pointing one host at the other.
 card. That is accepted for now (Dec 6, 2026): the pages themselves are complete.
 Adding it is a single push of the 57 KB PNG, not a site change.
 
+## Analytics
+
+GoatCounter (`connortrue.goatcounter.com`) points at this host as of Dec 6, 2026.
+The tracking script is gated on `location.hostname === 'connortrue.github.io'`,
+so only this copy is counted and preview visits stay out of the stats. The site
+source still carries the freebuff hostname; `scripts/mirror-pages.sh` rewrites
+the gate to this host on every mirror, so a rebuild cannot silently kill
+analytics. The same line needs changing in the source when it is reachable.
+
 ## Refresh it
 
 From the site project, run:
@@ -35,11 +44,12 @@ normalise the two.
 
 ## Still owned by the site
 
-One edit on the shipped page needs the site's source: the `qwen-tests` entry has
-no link yet, and the proof link to
-[local-ai-mesh-benchmarks](https://github.com/connortrue/local-ai-mesh-benchmarks)
-belongs there. That is an edit to the site project ("Connor — one-page site"), so
-it needs that source on the machine that builds it.
+Two edits exist only in this copy and need the site's source: the GoatCounter
+host gate, and the `qwen-tests` entry's link to
+[local-ai-mesh-benchmarks](https://github.com/connortrue/local-ai-mesh-benchmarks).
+Both are edits to the site project ("Connor — one-page site"), so they need that
+source on the machine that builds it. The mirror script now reapplies the
+GoatCounter gate, but not the results link.
 
 ## Removed: the first hand-written posts
 
