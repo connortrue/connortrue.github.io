@@ -1,9 +1,10 @@
 # connortrue.github.io
 
 This is the primary copy of the site, served at the domain root: the home page,
-`/blog/` (10 posts), `/projects/`, `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and
-a `404.html` that GitHub Pages serves for a missing path. Static HTML and one
-stylesheet, no client JavaScript bundle.
+`/blog/` (10 posts, five per page; the older five are at `/blog/page/2/`),
+`/projects/`, `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and a `404.html` that
+GitHub Pages serves for a missing path. Static HTML and one stylesheet, no
+client JavaScript bundle.
 
 The freebuff deployment at [connortrue.freebuff.site](https://connortrue.freebuff.site)
 is the secondary copy. Each host names itself in its feed, sitemap, share card and
