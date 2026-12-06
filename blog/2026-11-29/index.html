@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Fixing Vision Bugs, Building a Deterministic Router, and Moving Off an Unplugged Drive - Connor</title>
+    <meta name="description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-11-29/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-11-29/" />
+    <meta property="og:title" content="Fixing Vision Bugs, Building a Deterministic Router, and Moving Off an Unplugged Drive - Connor" />
+    <meta property="og:description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-11-29" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-11-29" class="hit-y transition-colors hover:text-ink">Nov 29, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Fixing Vision Bugs, Building a Deterministic Router, and Moving Off an Unplugged Drive
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>Running a small local model on a phone exposes every edge case fast. Early Saturday morning, asking the spare phone to look at a photo triggered an out-of-memory crash because vision spun up while text was still loaded. A quick reboot brought the text server and bot back up, though wireless debugging stayed offline until toggled on the phone.</p>
+            <p>Once it was back, three vision bugs showed up back to back. First, when I asked three different photo questions, the bot returned the same generic description every time because its handler threw away the prompt argument and sent a hardcoded string. Passing the prompt through fixed that in minutes. Next, the camera kept describing the same old scene even when the room changed. The camera command was returning success in half a second while writing zero bytes, leaving the old photo on disk. I updated every capture path to delete the old file first, verify the new file is non-empty, retry once, and return a clear error if the camera fails to wake up.</p>
+            <p>Then I ran my 124-case test suite on the spare phone for the first time (after fixing a model-name parsing mismatch). The text suites passed 47 of 68, with reasoning scoring only 6 of 16. The 1.5B model handled single-step recall fine, but broke on multi-step math, dates, conversions, sorting, and counting letters. Giving it a calculator and a date tool in the system prompt did not help; it ignored them and guessed wrong in its head. Instead of trusting a 1.5B model to route itself, I put a deterministic router in front of the model. It catches math, date, conversion, counting, sorting, and reminder patterns in code and calls the right tool directly, letting everything else fall through. That brought the bot to 22 tools and passed 23 of 23 router tests, turning every failed reasoning case into a live pass.</p>
+            <p>Meanwhile, the web search path had its own rough day. The bot spent hours leaking raw JSON and Python-style tool calls instead of answers, then refused searches or invented system metrics when the search path misfired. Parser and guard updates stopped the leaks (10 of 10 parser tests passing), though reliable search routing still needs work.</p>
+            <p>Outside the phone itself, an unplugged external drive broke my shared folder workflows overnight. That led to a simple rule: live work lives on the device, and external drives are backups only. I moved the 22GB shared folder (6,219 files) directly onto the spare phone. I also reviewed an architecture recommendation to specialize small models across nodes instead of pooling RAM, queued a few parked ideas (an agent runtime upgrade, a local media server for my TV, and a two-wheel-drive tabletop rover with edge sensors), and implemented a set of daylight-saving and store-ownership fixes in my free-games tracker (77 tests passing).</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <a href="/blog/2026-11-30/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Newer: Nov 30, 2026</a>
+        <a href="/blog/2026-11-28/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Nov 28, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>

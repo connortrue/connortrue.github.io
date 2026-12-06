@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Fixing Phone Vision, Building a Torrent Sync Tool, and Measuring Network Bottlenecks - Connor</title>
+    <meta name="description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-11-27/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-11-27/" />
+    <meta property="og:title" content="Fixing Phone Vision, Building a Torrent Sync Tool, and Measuring Network Bottlenecks - Connor" />
+    <meta property="og:description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-11-27" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-11-27" class="hit-y transition-colors hover:text-ink">Nov 27, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Fixing Phone Vision, Building a Torrent Sync Tool, and Measuring Network Bottlenecks
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>Getting local AI to work reliably on a spare phone takes more than picking a model. It takes fixing the plumbing around it.</p>
+            <p>First, I tuned the vision setup. Running the 2B vision model at eight threads sped up the image read from 3.4 to 4.5 tokens a second while dropping generation from 10 to 7.6. Since reading the image is most of the work, eight threads still came out ahead on total time. In a live camera test, it correctly described a dimly lit room with a bed, microwave, and television without inventing people, though it missed a few smaller items. Before that, the phone camera had been a dead end for weeks, writing zero-byte files because of mismatched app builds. After backing up 9.7GB of my setup to the Chromebook and switching to matching builds, the camera bridge finally wrote a real 633KB JPEG.</p>
+            <p>While getting the spare phone's camera working, I also teamed up with a coding tool to start a command-line torrent manager. The idea is simple: drop a torrent file into a watch folder or append a magnet link to a text file from my phone, and a daemon on the Chromebook handles the download. Four commits landed the first night. I hit a snag trying to push from the Chromebook terminal because the folder had been uploaded via a connector with no git metadata, so I set up a dedicated SSH key to handle future pushes cleanly. I also ran into an Android automation wall trying to import a watchdog task onto the phone without tapping a confirmation prompt, which remains queued until I install an input helper.</p>
+            <p>Across the rest of the setup, I cleaned up my mesh map so it only lists the four machines actually connected, dropping a parked cloud node. I restarted the 2,670-chunk document embedding run after it timed out at 2,502 chunks, leaving 168 to finish before I can compare vector search against keyword search. On the Chromebook, I noticed the battery had degraded to 73.6 percent health (30.9 watt-hours out of 42) after 82 cycles from sitting at 100 percent charge all day, so I capped charging at 80 percent with a persistent rule and started hourly logging.</p>
+            <p>I also measured every file-transfer path across my home network. Single streams over USB debug bridge, rsync, or curl all plateaued around 11 to 15 megabytes a second. Running four parallel streams hit 39.4 megabytes a second, and eight streams reached 53.6 megabytes a second and was still climbing. The Wi-Fi links (433 to 540 megabits a second) were never the bottleneck. Parallel transfers fixed it.</p>
+            <p>Outside of hardware, I checked analytics on a recent technical post that reached 99 impressions (89 percent outside my network) with zero reactions. The audience is there, so the next posts need a clearer reason to reply.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <a href="/blog/2026-11-28/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Newer: Nov 28, 2026</a>
+        <a href="/blog/2026-11-26/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Nov 26, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
