@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Running Local AI on Spare Hardware: Speed, Vision, and Building Search From Scratch - Connor</title>
+    <meta name="description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-11-26/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-11-26/" />
+    <meta property="og:title" content="Running Local AI on Spare Hardware: Speed, Vision, and Building Search From Scratch - Connor" />
+    <meta property="og:description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-11-26" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-11-26" class="hit-y transition-colors hover:text-ink">Nov 26, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Running Local AI on Spare Hardware: Speed, Vision, and Building Search From Scratch
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>Earlier this week, I ran head-to-head tests across my devices to see what small local AI models can actually do on hardware I already own. The short version: the phone I carry every day is faster at text, my spare phone handles vision, and my $50 Chromebook cannot see at all.</p>
+            <p>I tested the same 1.5-billion-parameter text model on both phones with the same prompt and thread settings. My daily phone generated 14.2 tokens a second at four threads and 12.5 at two, reading the prompt at 58.7 and 35.5 tokens a second. My spare phone generated 10.2 and 11.6 tokens a second, reading at 30.4 and 29.6. Both cleared my 5-token-a-second bar by a wide margin, though the daily phone won on raw speed. Speed alone is not enough, though. I also tested a smaller, faster model on the spare phone that hit 15.5 to 18 tokens a second, and it got the answer wrong twice, misidentifying a mesh VPN as a mobile game platform and then as an e-commerce service. Slower and right beats faster and wrong.</p>
+            <p>Vision was a different story. My Chromebook timed out on every vision model I tried, once running 1,700 seconds with zero tokens. Moving vision to the spare phone worked. Across 73 tests spanning seven resolutions, two photos, and three thread settings, a 2-billion-parameter vision model got every core element right at 320x240 and gave the best detail at 480x360, generating around 10 tokens a second. Below 256x192 it started misreading objects and inventing things that were not there. Because the model samples and occasionally hallucinates, I run each photo three times and take the consensus. I also tested a newer 3-billion-parameter vision model across 21 runs to see if bigger meant better. It ran 20 to 45 percent slower on image reads, generated at 4 to 5 tokens a second, and got only 7 of 21 runs right compared to 12 of 19 for the 2B model. The 2B model stayed.</p>
+            <p>To make room for these models on the spare phone, I stripped out 39 unneeded packages, freeing about 730MB of RAM and bringing available memory up from 2.7GB to about 3.5GB while dropping swap use by 300MB. I kept the keyboard and WebView intact since removing them breaks typing and web rendering. With the devices connected over a private mesh network, I also moved about 20GB of files off my daily phone onto a shared external drive, freeing 10GB of local space.</p>
+            <p>On the software side, I tracked a 16-case game-engine test suite where the 1.5B model only passed the two cases that required no state, failing repeatedly by using identifiers before declaring them. That gave me a clear boundary for what a model this size can hold in memory. I also scored my broader AI engineering work against a 28-item checklist (17 done, 8 partial, 3 not started) and started building a retrieval pipeline over my 60 game-design documents and notes. Extracting 2,670 chunks (about 1.34 million characters) gave a plain keyword baseline that scored 5 out of 6 on my test questions after I removed two files that leaked the answers. An overnight embedding run is now indexing those chunks with a 768-dimension embedding model so I can test vector search against that 5-out-of-6 baseline.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <a href="/blog/2026-11-27/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Newer: Nov 27, 2026</a>
+        <span></span>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
