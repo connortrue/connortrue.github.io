@@ -19,9 +19,10 @@ rewrites the origin in the share card, feed, sitemap and robots links, then
 commits and pushes to `main`. GitHub Pages rebuilds on its own. It needs git
 access to this repo (`gh auth login`, a credential helper, or `GITHUB_TOKEN`).
 
-## Kept from the earlier hand-written version
+## Removed: the first hand-written posts
 
-`posts/` still holds the Markdown originals and standalone pages from the first
-version of this site; the mirror leaves them in place. That version's home page
-said longer pieces are canonical on Hashnode and that this site was the Markdown
-backup and portfolio — kept here so the note survives.
+The repo's first version kept its posts in `posts/` and a plain list on the home
+page. Those pages were removed on Dec 6, 2026, because they were less redacted
+than the current blog (model tags, mesh names, exact command counts) and the
+mirror had made them reachable at this domain. Nothing on the site links to them
+any more. Their text exists in the site's own Drive folder, not here.
