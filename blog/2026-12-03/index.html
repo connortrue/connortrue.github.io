@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Cutting Token Waste, Reorganizing My AI Team, and Shipping a Job Search System - Connor</title>
+    <meta name="description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-03/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-03/" />
+    <meta property="og:title" content="Cutting Token Waste, Reorganizing My AI Team, and Shipping a Job Search System - Connor" />
+    <meta property="og:description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-03" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-03" class="hit-y transition-colors hover:text-ink">Dec 3, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Cutting Token Waste, Reorganizing My AI Team, and Shipping a Job Search System
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>A lot of yesterday's work came down to fixing drift, cutting wasted compute, and putting clear boundaries around how my tools work together.</p>
+            <p>On the hardware side, the spare phone's SSH service wedged overnight with two stuck sessions. A USB reboot from the Chromebook brought the login service, model server, bot, and web UI back cleanly, jumping free memory from 54MB to 260MB (2.6GB available). I synced two updated files from main and verified them byte for byte. Once the phone was reachable, I ran a full review across 47 commits since the last baseline: the deterministic router now catches 22 of 35 real questions in code (up from 27 percent), the health checker runs 15 live checks, the system prompt sits at 1,133 tokens under a 1,200 token ceiling, and all 100 tests pass in a real clone. The review also caught doc drift where the README still listed old tool and test counts. Looking ahead, the local AI plan is shifting from router scripting to running the model itself across multiple devices, matching the stack on my other nodes and testing split inference against single node speed.</p>
+            <p>I also overhauled how my AI tools are organized and metered. First, I shifted roles so the paid agent acts as overseer for work requiring judgment (social media, voice, privacy screening, and job search tailoring) while a free tool handles heavy builds and overnight runs. I documented every AI lane's tasks, limits, and handoffs in one shared roster in Google Drive, and migrated 30 pages of notes and drafts out of Notion into Drive. Per job token metering immediately paid off: joining job runs to token usage showed that a quiet check in job running 288 times a day burned over 10 million input tokens just to report nothing new. That led me to cut routine phone notification checks from around the clock down to four targeted ticks a day, and to split device reference details out of my main memory file, shrinking it by 26 percent (from 77,052 to 56,808 bytes). The 30 message voice learning baseline (about 2,100 words) also ran overnight, capturing sentence patterns while excluding pasted text.</p>
+            <p>On the social side, a month of analytics (41 posts across 32 days, 10,419 views, 169 likes, 60 replies) showed that posting pace was never the problem: almost all engagement sat on one GTA 6 post, and none of it converted into followers. Fixing the bio, adding a GitHub link, and pinning the top post comes before pushing more volume. I also filed a bug report after an assistant defaulted to gendered pronouns for a role with no gender in its definition.</p>
+            <p>Finally, I built and ran the first full cycle of a new job search triage system. It starts with a 10 question brief, searches every few days, and requires a reason in the applicant's own words for every pass so the next search can be rescoped from real counts. Round one reviewed 39 jobs, resulting in one application and 38 passes or closures, with 18 of 34 passes pointing to public facing roles ruled out by the brief. Two product drafts, a website demo flow and a parents guide, came out of it the same night, with no scoring or grading of the applicant.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <a href="/blog/2026-12-04/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Newer: Dec 4, 2026</a>
+        <a href="/blog/2026-12-02/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Dec 2, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>

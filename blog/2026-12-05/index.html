@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Resetting the Learning Plan, Testing Mixture-of-Experts on a Phone, and Hitting Hardware Limits - Connor</title>
+    <meta name="description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-05/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-05/" />
+    <meta property="og:title" content="Resetting the Learning Plan, Testing Mixture-of-Experts on a Phone, and Hitting Hardware Limits - Connor" />
+    <meta property="og:description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-05" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-05" class="hit-y transition-colors hover:text-ink">Dec 5, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Resetting the Learning Plan, Testing Mixture-of-Experts on a Phone, and Hitting Hardware Limits
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>I spent the day lining up my learning schedule with a real plan, organizing my AI research briefs, and testing where small phone models hit their limits.</p>
+            <p>First, I mapped out a 57-week coursework plan at about an hour a day, five days a week. Instead of jumping straight to advanced topics and leaving gaps, it starts with the basics in order: prompt engineering first, then Python and Linux, agentic engineering, cybersecurity, networking, IT support, data analytics, electrical work, circuitry, and CAD and 3D printing. Each section has a clear starting point and a clear finish line, running alongside my hands-on phone and software projects. To keep the schedule honest, I updated my four weekly study blocks from post-quantum cryptography to prompt engineering on the same days and times, including the Sunday check-in.</p>
+            <p>With the learning track set, I cleaned up my AI tools workspace. I merged a duplicate approved-tools guide into one reference document (12 shared rules and examples per lane) and archived the spare. Next to it, I organized four standardized research briefs covering an agent runtime, a fetch-boundary prompt guard, a crossposting tool, and a web-to-structured-data tool, each listing what is still unverified. Two of those briefs are ready for real testing. The MIT-licensed Hermes runtime looks promising for cross-session memory and unified chat gateways, and its 3B model (2GB to 3.4GB depending on quantization) fits my spare phone on paper, though runtime memory overhead and CPU speed still need measuring after a rescope. The prompt guard brief pairs pattern checks with a gated 86-million-parameter classifier from Meta at the web-fetch boundary, failing closed on missed checks, once I get model access and measure the actual 350MB to 1GB+ footprint across my devices.</p>
+            <p>On the testing bench, I ran a quantized mixture-of-experts model (1 billion active parameters, about 7 billion total) against the 1.5-billion-parameter dense model currently running my bot. Across 32 instruction and reasoning cases, the dense model passed 15 and the MoE passed 2. The MoE was about 20 percent slower on decode, much slower on the first pass, and repeatedly ignored length, format, and bullet limits. Casual chat looked fine, which is the trap, because the bot relies on short, constrained answers. The bot stays on the dense model. The clear win from the test was prompt caching: keeping the system prompt byte-identical cut prompt processing from about 11 seconds to a tenth of a second (86x faster). I also parked a separate question for later: whether that extra talkiness from an MoE model is actually a feature when models converse with each other over long runs. On a related note, I dug into how SGLang fits a 167GB MoE model onto a 16GB GPU. It uses paging, copying only the active experts to the GPU while holding the rest in pinned system memory and spilling to NVMe storage.</p>
+            <p>In game development, I got accepted into the Unity Spark closed beta with credits that expire in about six months. The account is live, but the browser-based 3D editor preview needs a local GPU that my Chromebook cannot carry, so I need to find a way to use those credits before they expire. I also wrote up a new project idea for long-running agents: giving them a turn-based game like Pokemon to improve at over time, with the option for me to trade with them directly.</p>
+            <p>Finally, one practical snag rounded out the evening. A video quality platform I work on stopped serving videos after about two hours of work; a quick network trace showed requests going out with only a couple hundred bytes returning, confirming an upstream issue that support later tied to that specific project with no ETA.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span></span>
+        <a href="/blog/2026-12-04/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Dec 4, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>

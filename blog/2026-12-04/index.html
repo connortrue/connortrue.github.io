@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Stress-Testing the Job Search System, Checking Our Claims, and Setting Up the Week - Connor</title>
+    <meta name="description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-04/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-04/" />
+    <meta property="og:title" content="Stress-Testing the Job Search System, Checking Our Claims, and Setting Up the Week - Connor" />
+    <meta property="og:description" content="Daily notes on local AI, hardware rebuilds and games, newest first." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-04" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-04" class="hit-y transition-colors hover:text-ink">Dec 4, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Stress-Testing the Job Search System, Checking Our Claims, and Setting Up the Week
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>Much of yesterday went into testing the job search triage system against reality and tightening the rules that keep my projects straight.</p>
+            <p>When the new version of the job search system came back from build, a line-by-line review caught drift that did not show up during construction: three positive-control labels were missing, one sample had been rewritten into a different job, and the guide listed a 30-pound weight limit instead of 50. Sending back three targeted fixes got it corrected in minutes. Then I ran the alternate onboarding test myself on the AI assistant most people use. It asked one question and a city, showed four sample jobs instead of the promised ten, invented three of them outside our set, and hit a full context window before building or confirming a brief. That test gave us two concrete fixes: build and confirm the brief after three or four samples (or when reasons repeat), and use a one-followup, never-judge rule when someone gives a vague pass reason like calling themselves lazy, flagging unusable reasons rather than blocking the pass or pressuring the applicant.</p>
+            <p>I now have three versions of the parents guide to choose between before Friday's live test: one branch teaches families to generate local samples from a worksheet, while the other ships a pinned ten-sample set. Because I kept referencing &quot;the AI most people use&quot; in those tests, I also had that claim verified before posting about it. The 1.2 billion weekly users figure for ChatGPT is real, first announced in late September and restated in early December, while other assistants do not publish matching numbers. Writing the date and metric into a verified reference keeps claims from going stale.</p>
+            <p>Behind the scenes, the workflow itself got sharper. Splitting work between direction, scoping/review, and a second model for building ran three round trips in half an hour, and a small parallel-lane test comparing direct work against a briefed handoff showed similar token costs with the handoff sticking slightly closer to the brief. I also reversed my earlier instinct on versioning: when the work changes, the version number bumps with a dated changelog entry, while the old frozen version stays untouched.</p>
+            <p>Outside the triage system, I published the second post in the vision series (covering 73 resolution tests and a two-and-a-half-minute full-resolution read), approved copy for a plain one-page bio site with my games and links, and updated my 59-entry projects and ideas database (19 coursework, 13 built, 27 ideas) after catching stale counts. On the hardware and learning fronts, a week-three console report showed a new kernel-only jailbreak changes nothing for my setup while public packaged-game support now covers firmware 12 through 13.60, and I noticed my coding app on the Chromebook can now reach into my phone environments, making the failing reasoning and speech test suites an obvious next target.</p>
+            <p>To round out the day, I kicked off an 18-month post-quantum cryptography learning plan focused on migration work (starting with Dan Boneh's Cryptography I and a hybrid TLS handshake), mapped out a one-page weekly schedule pairing background builds with portfolio work, and analyzed six merchandising app offers to set a per-visit rate rule before Friday's trial.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <a href="/blog/2026-12-05/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Newer: Dec 5, 2026</a>
+        <a href="/blog/2026-12-03/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Dec 3, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
