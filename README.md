@@ -1,10 +1,18 @@
 # connortrue.github.io
 
-A mirror of [connortrue.freebuff.site](https://connortrue.freebuff.site), served
-at the domain root: the home page, `/blog/` (10 posts), `/projects/`, `/feed.xml`,
-`/sitemap.xml`, `/robots.txt`, `/og.png`, and a `404.html` that GitHub Pages
-serves for a missing path. Static HTML and one stylesheet, no client JavaScript
-bundle. The freebuff deployment is still the primary copy and is not touched here.
+This is the primary copy of the site, served at the domain root: the home page,
+`/blog/` (10 posts), `/projects/`, `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and
+a `404.html` that GitHub Pages serves for a missing path. Static HTML and one
+stylesheet, no client JavaScript bundle.
+
+The freebuff deployment at [connortrue.freebuff.site](https://connortrue.freebuff.site)
+stays up as the secondary copy.
+
+## Known gap
+
+`/og.png` is not in this repo yet, so link previews for this host have no share
+card. That is accepted for now (Dec 6, 2026): the pages themselves are complete.
+Adding it is a single push of the 57 KB PNG, not a site change.
 
 ## Refresh it
 
@@ -18,6 +26,14 @@ It copies the build output, or the deployed pages when no build is present,
 rewrites the origin in the share card, feed, sitemap and robots links, then
 commits and pushes to `main`. GitHub Pages rebuilds on its own. It needs git
 access to this repo (`gh auth login`, a credential helper, or `GITHUB_TOKEN`).
+
+## Still owned by the site
+
+The freebuff copy still names its own origin in its feed, sitemap, share card and
+robots until its source carries a canonical pointing here, and the `qwen-tests`
+entry on the shipped page has no link yet. Both are edits to the site project
+("Connor — one-page site"), so they need that source on the machine that builds it.
+Until then each host names itself, which is consistent, just not canonical.
 
 ## Removed: the first hand-written posts
 
