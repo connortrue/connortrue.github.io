@@ -51,106 +51,86 @@
       <div class="mt-10">
         <!-- POSTS:ALL:START -->
         <article id="post-2026-12-05" class="border-t border-line pt-8">
-          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-05" class="hit-y transition-colors hover:text-ink">Dec 5, 2026</a></p>
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-12-05/" class="hit-y transition-colors hover:text-ink">Dec 5, 2026</a></p>
           <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
-            Resetting the Learning Plan, Testing Mixture-of-Experts on a Phone, and Hitting Hardware Limits
+            <a href="/blog/2026-12-05/" class="transition-colors hover:text-accent">Resetting the Learning Plan, Testing Mixture-of-Experts on a Phone, and Hitting Hardware Limits</a>
           </h2>
-          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-            <p>I spent the day lining up my learning schedule with a real plan, organizing my AI research briefs, and testing where small phone models hit their limits.</p>
-            <p>First, I mapped out a 57-week coursework plan at about an hour a day, five days a week. Instead of jumping straight to advanced topics and leaving gaps, it starts with the basics in order: prompt engineering first, then Python and Linux, agentic engineering, cybersecurity, networking, IT support, data analytics, electrical work, circuitry, and CAD and 3D printing. Each section has a clear starting point and a clear finish line, running alongside my hands-on phone and software projects. To keep the schedule honest, I updated my four weekly study blocks from post-quantum cryptography to prompt engineering on the same days and times, including the Sunday check-in.</p>
-            <p>With the learning track set, I cleaned up my AI tools workspace. I merged a duplicate approved-tools guide into one reference document (12 shared rules and examples per lane) and archived the spare. Next to it, I organized four standardized research briefs covering an agent runtime, a fetch-boundary prompt guard, a crossposting tool, and a web-to-structured-data tool, each listing what is still unverified. Two of those briefs are ready for real testing. The MIT-licensed Hermes runtime looks promising for cross-session memory and unified chat gateways, and its 3B model (2GB to 3.4GB depending on quantization) fits my spare phone on paper, though runtime memory overhead and CPU speed still need measuring after a rescope. The prompt guard brief pairs pattern checks with a gated 86-million-parameter classifier from Meta at the web-fetch boundary, failing closed on missed checks, once I get model access and measure the actual 350MB to 1GB+ footprint across my devices.</p>
-            <p>On the testing bench, I ran a quantized mixture-of-experts model (1 billion active parameters, about 7 billion total) against the 1.5-billion-parameter dense model currently running my bot. Across 32 instruction and reasoning cases, the dense model passed 15 and the MoE passed 2. The MoE was about 20 percent slower on decode, much slower on the first pass, and repeatedly ignored length, format, and bullet limits. Casual chat looked fine, which is the trap, because the bot relies on short, constrained answers. The bot stays on the dense model. The clear win from the test was prompt caching: keeping the system prompt byte-identical cut prompt processing from about 11 seconds to a tenth of a second (86x faster). I also parked a separate question for later: whether that extra talkiness from an MoE model is actually a feature when models converse with each other over long runs. On a related note, I dug into how SGLang fits a 167GB MoE model onto a 16GB GPU. It uses paging, copying only the active experts to the GPU while holding the rest in pinned system memory and spilling to NVMe storage.</p>
-            <p>In game development, I got accepted into the Unity Spark closed beta with credits that expire in about six months. The account is live, but the browser-based 3D editor preview needs a local GPU that my Chromebook cannot carry, so I need to find a way to use those credits before they expire. I also wrote up a new project idea for long-running agents: giving them a turn-based game like Pokemon to improve at over time, with the option for me to trade with them directly.</p>
-            <p>Finally, one practical snag rounded out the evening. A video quality platform I work on stopped serving videos after about two hours of work; a quick network trace showed requests going out with only a couple hundred bytes returning, confirming an upstream issue that support later tied to that specific project with no ETA.</p>
-          </div>
         </article>
         <article id="post-2026-12-04" class="border-t border-line pt-8">
-          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-04" class="hit-y transition-colors hover:text-ink">Dec 4, 2026</a></p>
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-12-04/" class="hit-y transition-colors hover:text-ink">Dec 4, 2026</a></p>
           <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
-            Stress-Testing the Job Search System, Checking Our Claims, and Setting Up the Week
+            <a href="/blog/2026-12-04/" class="transition-colors hover:text-accent">Stress-Testing the Job Search System, Checking Our Claims, and Setting Up the Week</a>
           </h2>
-          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-            <p>Much of yesterday went into testing the job search triage system against reality and tightening the rules that keep my projects straight.</p>
-            <p>When the new version of the job search system came back from build, a line-by-line review caught drift that did not show up during construction: three positive-control labels were missing, one sample had been rewritten into a different job, and the guide listed a 30-pound weight limit instead of 50. Sending back three targeted fixes got it corrected in minutes. Then I ran the alternate onboarding test myself on the AI assistant most people use. It asked one question and a city, showed four sample jobs instead of the promised ten, invented three of them outside our set, and hit a full context window before building or confirming a brief. That test gave us two concrete fixes: build and confirm the brief after three or four samples (or when reasons repeat), and use a one-followup, never-judge rule when someone gives a vague pass reason like calling themselves lazy, flagging unusable reasons rather than blocking the pass or pressuring the applicant.</p>
-            <p>I now have three versions of the parents guide to choose between before Friday's live test: one branch teaches families to generate local samples from a worksheet, while the other ships a pinned ten-sample set. Because I kept referencing &quot;the AI most people use&quot; in those tests, I also had that claim verified before posting about it. The 1.2 billion weekly users figure for ChatGPT is real, first announced in late September and restated in early December, while other assistants do not publish matching numbers. Writing the date and metric into a verified reference keeps claims from going stale.</p>
-            <p>Behind the scenes, the workflow itself got sharper. Splitting work between direction, scoping/review, and a second model for building ran three round trips in half an hour, and a small parallel-lane test comparing direct work against a briefed handoff showed similar token costs with the handoff sticking slightly closer to the brief. I also reversed my earlier instinct on versioning: when the work changes, the version number bumps with a dated changelog entry, while the old frozen version stays untouched.</p>
-            <p>Outside the triage system, I published the second post in the vision series (covering 73 resolution tests and a two-and-a-half-minute full-resolution read), approved copy for a plain one-page bio site with my games and links, and updated my 59-entry projects and ideas database (19 coursework, 13 built, 27 ideas) after catching stale counts. On the hardware and learning fronts, a week-three console report showed a new kernel-only jailbreak changes nothing for my setup while public packaged-game support now covers firmware 12 through 13.60, and I noticed my coding app on the Chromebook can now reach into my phone environments, making the failing reasoning and speech test suites an obvious next target.</p>
-            <p>To round out the day, I kicked off an 18-month post-quantum cryptography learning plan focused on migration work (starting with Dan Boneh's Cryptography I and a hybrid TLS handshake), mapped out a one-page weekly schedule pairing background builds with portfolio work, and analyzed six merchandising app offers to set a per-visit rate rule before Friday's trial.</p>
-          </div>
         </article>
         <article id="post-2026-12-03" class="border-t border-line pt-8">
-          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-03" class="hit-y transition-colors hover:text-ink">Dec 3, 2026</a></p>
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-12-03/" class="hit-y transition-colors hover:text-ink">Dec 3, 2026</a></p>
           <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
-            Cutting Token Waste, Reorganizing My AI Team, and Shipping a Job Search System
+            <a href="/blog/2026-12-03/" class="transition-colors hover:text-accent">Cutting Token Waste, Reorganizing My AI Team, and Shipping a Job Search System</a>
           </h2>
-          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-            <p>A lot of yesterday's work came down to fixing drift, cutting wasted compute, and putting clear boundaries around how my tools work together.</p>
-            <p>On the hardware side, the spare phone's SSH service wedged overnight with two stuck sessions. A USB reboot from the Chromebook brought the login service, model server, bot, and web UI back cleanly, jumping free memory from 54MB to 260MB (2.6GB available). I synced two updated files from main and verified them byte for byte. Once the phone was reachable, I ran a full review across 47 commits since the last baseline: the deterministic router now catches 22 of 35 real questions in code (up from 27 percent), the health checker runs 15 live checks, the system prompt sits at 1,133 tokens under a 1,200 token ceiling, and all 100 tests pass in a real clone. The review also caught doc drift where the README still listed old tool and test counts. Looking ahead, the local AI plan is shifting from router scripting to running the model itself across multiple devices, matching the stack on my other nodes and testing split inference against single node speed.</p>
-            <p>I also overhauled how my AI tools are organized and metered. First, I shifted roles so the paid agent acts as overseer for work requiring judgment (social media, voice, privacy screening, and job search tailoring) while a free tool handles heavy builds and overnight runs. I documented every AI lane's tasks, limits, and handoffs in one shared roster in Google Drive, and migrated 30 pages of notes and drafts out of Notion into Drive. Per job token metering immediately paid off: joining job runs to token usage showed that a quiet check in job running 288 times a day burned over 10 million input tokens just to report nothing new. That led me to cut routine phone notification checks from around the clock down to four targeted ticks a day, and to split device reference details out of my main memory file, shrinking it by 26 percent (from 77,052 to 56,808 bytes). The 30 message voice learning baseline (about 2,100 words) also ran overnight, capturing sentence patterns while excluding pasted text.</p>
-            <p>On the social side, a month of analytics (41 posts across 32 days, 10,419 views, 169 likes, 60 replies) showed that posting pace was never the problem: almost all engagement sat on one GTA 6 post, and none of it converted into followers. Fixing the bio, adding a GitHub link, and pinning the top post comes before pushing more volume. I also filed a bug report after an assistant defaulted to gendered pronouns for a role with no gender in its definition.</p>
-            <p>Finally, I built and ran the first full cycle of a new job search triage system. It starts with a 10 question brief, searches every few days, and requires a reason in the applicant's own words for every pass so the next search can be rescoped from real counts. Round one reviewed 39 jobs, resulting in one application and 38 passes or closures, with 18 of 34 passes pointing to public facing roles ruled out by the brief. Two product drafts, a website demo flow and a parents guide, came out of it the same night, with no scoring or grading of the applicant.</p>
-          </div>
         </article>
         <article id="post-2026-12-02" class="border-t border-line pt-8">
-          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-02" class="hit-y transition-colors hover:text-ink">Dec 2, 2026</a></p>
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-12-02/" class="hit-y transition-colors hover:text-ink">Dec 2, 2026</a></p>
           <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
-            Clearing a Full Chromebook Drive, Formalizing Privacy Rules, and Learning My Own Voice
+            <a href="/blog/2026-12-02/" class="transition-colors hover:text-accent">Clearing a Full Chromebook Drive, Formalizing Privacy Rules, and Learning My Own Voice</a>
           </h2>
-          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-            <p>After pushing a heavy batch of overnight commits to the spare-phone server, I scheduled a fresh morning review that reads the code as it stands and checks commit messages without burning extra tokens on full diffs unless needed. Before that review ran, though, the Chromebook itself needed attention.</p>
-            <p>Its internal drive hit 100 percent full, with 29GB used and zero free. I scanned for safe cleanup targets without uninstalling anything, cleared rebuildable browser caches (667MB from Chrome and 308MB from Firefox) plus old update packages, and moved 500MB of installer archives to an external drive after checksum verification. That brought usage down to 92 percent (2.2GB free). Later in the day, I removed two unused local models that the nightly benchmark never touches, freeing more space down to 88 percent (3.3GB free). One small snag along the way: the local model server binds to the mesh address rather than localhost, so my first list command returned empty until I pointed it at the right interface.</p>
-            <p>On the writing and automation side, a privacy review of an earlier post showed that while no hard secrets leaked, it still revealed daily routines and internal names. I set five formal privacy and redaction rules for anything public: generalize internal agent and side-business names, generalize specific hardware and test-suite names, replace exact clock times with relative timing, leave out money and errand details, and never describe a live system as missing guardrails. All six recent public posts were rewritten under those rules and verified byte-for-byte against the live files.</p>
-            <p>At the same time, I set up a voice-learning baseline so any assistant writing in my voice learns from my actual messages. It samples about 30 self-written messages for patterns and habits without quoting exact lines, while keeping my written style rules above anything it infers. Elsewhere, the background memory-upkeep job dropped lines six more times, and while restoring them I caught an alert line that had been missing since November 29. Finally, a video task clarified that clear 720p footage is enough rather than 1080p, meaning I can submit with my current setup.</p>
-          </div>
         </article>
         <article id="post-2026-12-01" class="border-t border-line pt-8">
-          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-01" class="hit-y transition-colors hover:text-ink">Dec 1, 2026</a></p>
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-12-01/" class="hit-y transition-colors hover:text-ink">Dec 1, 2026</a></p>
           <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
-            Starting the Vision Chronicle, Auditing Nightly Runs, and Planning the Next Build
+            <a href="/blog/2026-12-01/" class="transition-colors hover:text-accent">Starting the Vision Chronicle, Auditing Nightly Runs, and Planning the Next Build</a>
           </h2>
-          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-            <p>My spare-phone and Chromebook setup spent the day running scheduled work while I focused on cleaning up loose ends and planning the next phase.</p>
-            <p>Early in the morning, the Chromebook spun up for its nightly test cron. It ran the instruction suite against the local model, passing 9 of 13 cases, following a 16-of-16 performance run and a 0-of-10 speech run (where fixture clips were missing) on the previous two nights. Everything worked as scheduled, and the results synced back to the spare phone. Meanwhile, the background memory-upkeep job continued removing pointer lines three more times during the day, including the line documenting the job itself. I restored each line word for word and filed a clearer report explaining that stripping pointer lines breaks the cues telling the system where detailed records live.</p>
-            <p>On the content side, I published the first post in a 12-part vision chronicle, covering why the Chromebook cannot handle vision models (timing out across resolutions, once for 1,700 seconds with zero tokens) and why that work moved to the spare phone. The remaining 11 posts will roll out one per day through mid-December.</p>
-            <p>I also spent time planning what comes next once my main work cycle resumes. I mapped out the RAM constraints for upgrading to a stronger agent runtime: the spare phone has about 3.5GB free after cleanup, the 1.5B model takes 1.6GB, and an 8B model (4.7GB on disk) will not fit, making a 3B model the practical ceiling on the phone while cloud models handle heavier desktop work. I ranked four free ways to watch local movies from my external drive on a TV without waiting on a media-server build, starting with a plain USB stick directly in the TV. To keep all of these threads straight without re-explaining them from scratch, I compiled the mesh layout, test results, repo states, and open questions into a single handoff document.</p>
-          </div>
+        </article>
+        <article id="post-2026-11-30" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-11-30/" class="hit-y transition-colors hover:text-ink">Nov 30, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            <a href="/blog/2026-11-30/" class="transition-colors hover:text-accent">The Mini PC Post-Mortem, Tracing Memory Loss, and What Actually Drove Engagement</a>
+          </h2>
+        </article>
+        <article id="post-2026-11-29" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-11-29/" class="hit-y transition-colors hover:text-ink">Nov 29, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            <a href="/blog/2026-11-29/" class="transition-colors hover:text-accent">Fixing Vision Bugs, Building a Deterministic Router, and Moving Off an Unplugged Drive</a>
+          </h2>
+        </article>
+        <article id="post-2026-11-28" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-11-28/" class="hit-y transition-colors hover:text-ink">Nov 28, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            <a href="/blog/2026-11-28/" class="transition-colors hover:text-accent">When the Spare Phone Wiped, One Model at a Time, and Why the Fan Lost</a>
+          </h2>
+        </article>
+        <article id="post-2026-11-27" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-11-27/" class="hit-y transition-colors hover:text-ink">Nov 27, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            <a href="/blog/2026-11-27/" class="transition-colors hover:text-accent">Fixing Phone Vision, Building a Torrent Sync Tool, and Measuring Network Bottlenecks</a>
+          </h2>
+        </article>
+        <article id="post-2026-11-26" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-11-26/" class="hit-y transition-colors hover:text-ink">Nov 26, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            <a href="/blog/2026-11-26/" class="transition-colors hover:text-accent">Running Local AI on Spare Hardware: Speed, Vision, and Building Search From Scratch</a>
+          </h2>
         </article>
         <!-- POSTS:ALL:END -->
       </div>
-
-      <nav aria-label="Blog pagination" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
-        <span class="flex items-baseline gap-x-4">
-          <a href="/blog/" aria-current="page" class="text-ink">1</a>
-          <a href="/blog/page/2/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">2</a>
-        </span>
-        <a href="/blog/page/2/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older posts</a>
-      </nav>
-
-      <p class="mt-12 text-[14px]">
-        <a
-          href="/"
-          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
-          >Back to the site</a
-        >
-      </p>
     </main>
 
     <script>
-      // Old links point at a post by its id. When that post sits on a later
-      // page, send the visitor there with the hash intact. One line per post
-      // on a later page; nothing else has to change when a page is added.
+      // Old links named a post by its id, and each post now has its own page.
+      // One line per post; nothing else needs to change when one is added.
       const postPages = {
-        '2026-11-30': '/blog/page/2/',
-        '2026-11-29': '/blog/page/2/',
-        '2026-11-28': '/blog/page/2/',
-        '2026-11-27': '/blog/page/2/',
-        '2026-11-26': '/blog/page/2/'
+        'post-2026-12-05': '/blog/2026-12-05/',
+        'post-2026-12-04': '/blog/2026-12-04/',
+        'post-2026-12-03': '/blog/2026-12-03/',
+        'post-2026-12-02': '/blog/2026-12-02/',
+        'post-2026-12-01': '/blog/2026-12-01/',
+        'post-2026-11-30': '/blog/2026-11-30/',
+        'post-2026-11-29': '/blog/2026-11-29/',
+        'post-2026-11-28': '/blog/2026-11-28/',
+        'post-2026-11-27': '/blog/2026-11-27/',
+        'post-2026-11-26': '/blog/2026-11-26/',
       }
       const postHash = location.hash.slice(1)
-      if (postHash.startsWith('post-') && !document.getElementById(postHash)) {
-        const postPage = postPages[postHash.slice(5)]
-        if (postPage) location.replace(postPage + '#' + postHash)
-      }
+      if (postPages[postHash]) location.replace(postPages[postHash])
     </script>
 
     <script>
