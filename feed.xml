@@ -5,7 +5,14 @@
     <link>https://connortrue.github.io/blog/</link>
     <description>Daily notes on local AI, hardware rebuilds and games.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>December 6, 2026: Fixing Analytics, Cleaning Up Giveaway Verdicts, and Checking Research Numbers</title>
+      <link>https://connortrue.github.io/blog/2026-12-06/</link>
+      <guid isPermaLink="false">https://connortrue.github.io/blog/#post-2026-12-06</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;p&gt;Today was mostly about fixing broken assumptions and tightening up the tools that are already live.&lt;/p&gt;&lt;p&gt;On the personal site, analytics tracking had been silent since moving to the primary static host. The tracking script checks the hostname before counting a visit, and it was still looking for the old host. Updating that gate across all three pages fixed the count, and updating the mirror script makes sure future runs rewrite the hostname automatically instead of breaking tracking again.&lt;/p&gt;&lt;p&gt;The site also got its shipped projects page, a real 404 page, a sitemap, and a robots file. On the dev blog section, each post row now expands to show the full post instead of cutting off after the opening paragraph, and work started on paginating the list to five posts per page with redirects so older deep links keep working. Pulling new posts from notes onto the live site is still a manual step for now until the source-of-truth split between the static host and the site builder is settled.&lt;/p&gt;&lt;p&gt;Outside the site, a fix merged for the game giveaway tracker's verdict wording. It no longer labels a giveaway as new to your library when no library list is loaded, and unrevealed holiday giveaways now say the title isn't revealed yet instead of claiming there's no cloud-gaming entry. All 80 tests pass after the merge.&lt;/p&gt;&lt;p&gt;The rest of the day went to auditing four tool research briefs against live public records. Every brief's core design notes held up, which is what happens when you quote vendor docs instead of guessing, but live numbers still drifted fast. One web-scraper tool bumped its version, added a site and 25 read operations, and gained dozens of stars in two days. A crosslisting tool turned out to have a free tier for up to five new items a month that wasn't visible on its main US pricing page, which changes the math for low-volume selling. And a prompt-guard model brief needed an extra limit note for a published encoding-attack weakness.&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Resetting the Learning Plan, Testing Mixture-of-Experts on a Phone, and Hitting Hardware Limits</title>
       <link>https://connortrue.github.io/blog/2026-12-05/</link>
