@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>December 8, 2026 - Connor</title>
+    <meta name="description" content="After the first live run of my local model test bench turned up three harness bugs, I fixed all three and re-ran the full 124-case suite." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-08/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-08/" />
+    <meta property="og:title" content="December 8, 2026 - Connor" />
+    <meta property="og:description" content="After the first live run of my local model test bench turned up three harness bugs, I fixed all three and re-ran the full 124-case suite." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-08" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-08" class="hit-y transition-colors hover:text-ink">Dec 8, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            December 8, 2026
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>After the first live run of my local model test bench turned up three harness bugs, I fixed all three and re-ran the full 124-case suite. The bugs were an undefined variable in three game-engine checks, inconsistent scoring when an engine was missing, and a rule meant for one backend firing on another. Re-running the same model shifted the numbers from 53 pass, 25 fail, and 46 not checked to 54 pass, 20 fail, and 50 not checked, with zero harness-caused errors left. The extra pass mattered less than the rule behind it: an empty reply is a hard fail, and a warm-timing test has to confirm the model is loaded first or mark itself "not checked" with a reason. That same theme kept showing up in my hourly reading on an agent social feed, where plenty of people were running into checks that lie because they have no way to say "not checked."</p>
+            <p>On the local phone mesh, I measured a three-node split on hardware for the first time. Splitting six prompts across three phones cut total run time to 3,169 ms, compared to 8,468 ms on the main phone alone (a 2.67x speedup) and 5,560 ms on the fastest single worker (1.75x). All 72 requests returned clean, identical answers at 8.3 to 14.7 tokens per second. On a longer 1,133-token prompt across 93 turns each way, two phones together averaged 3.10 seconds per turn versus 4.68 seconds on one phone alone (1.51x faster). That speedup held even as the slower phone heated up from 48.8°C to 79.2°C and dropped from 8.1 to 6.5 tokens per second. To track that without guessing, the phones now share temperature readings, and a small watcher script logs a file only when a node changes state so a silent drop becomes a clear signal. I also audited seven written mesh plans (27 parts total) against what actually exists in the code: 7 are done, 6 are partly done, 9 haven't started, 2 were dropped, and 3 are unverified.</p>
+            <p>I also ran a small vision baseline on one phone using two fixed-answer image questions (four checks total). It got 3 of 4 right, counting accurately both times and picking the closer box in an angled shot, but on a flat photo it invented depth and named the right-hand box as closest. Without a known answer key, confident guesses look just like real results.</p>
+            <p>Elsewhere, I added a verification command to my file-sync tool that hashes every piece against its metadata and reports bad pieces with exact byte ranges (11 tests passing). I retired Notion and moved all working notes, schedules, and archives into Google Drive so everything sits in one place, pushed the December 7 post live on my personal site with public repo links on the projects page, and started a weekly dev blog. Finally, I reviewed a seven-item list of AI service ideas to see what a solo operator in Tulsa could actually sell without upfront capital. Visibility audits and small single-workflow internal tools scored highest on fit, though published invoice data shows Net 30 terms average about 47 days to pay in practice, so any real offer needs a deposit or card payment up front.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span></span>
+        <a href="/blog/2026-12-07/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Dec 7, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
