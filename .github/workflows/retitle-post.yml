@@ -1,0 +1,23 @@
+name: Retitle December 10 post
+on:
+  push:
+    paths:
+      - .patch-trigger
+permissions:
+  contents: write
+jobs:
+  retitle:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch the four files
+        run: python3 .patch.py
+      - name: Commit
+        run: |
+          rm -f .patch.py .patch-trigger .github/workflows/retitle-post.yml
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Give the December 10 post a real title on the page, home card, blog index and feed"
+          git push
