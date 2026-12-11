@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
-    <title>December 9, 2026 - Connor</title>
+    <title>December 9, 2026: Testing Five Small Models, Growing the Bench, and Pulling Back an Unverified Score - Connor</title>
     <meta name="description" content="I spent part of today comparing five small quantized models on a single handheld node to see which one actually holds up under strict formatting rules." />
     <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-09/" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-09/" />
-    <meta property="og:title" content="December 9, 2026 - Connor" />
+    <meta property="og:title" content="December 9, 2026: Testing Five Small Models, Growing the Bench, and Pulling Back an Unverified Score - Connor" />
     <meta property="og:description" content="I spent part of today comparing five small quantized models on a single handheld node to see which one actually holds up under strict formatting rules." />
     <meta property="og:image" content="https://connortrue.github.io/og.png" />
     <meta property="og:image:width" content="1200" />
@@ -53,7 +53,7 @@
         <article id="post-2026-12-09" class="border-t border-line pt-8">
           <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-09" class="hit-y transition-colors hover:text-ink">Dec 9, 2026</a></p>
           <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
-            December 9, 2026
+            December 9, 2026: Testing Five Small Models, Growing the Bench, and Pulling Back an Unverified Score
           </h2>
           <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
             <p>I spent part of today comparing five small quantized models on a single handheld node to see which one actually holds up under strict formatting rules. Each model ran 15 prompts across three tasks: a game-move vote, a strict JSON action, and a one-sentence state summary, all capped at 80 tokens. LFM2.5-1.2B-Instruct (Q5_K_M, 0.84 GB) was the only model that passed all 15 runs, hitting 5 of 5 on every task at 8.26 tokens per second and 1.65 GiB peak memory. That makes it about 4.5 times faster than the older 1.5B Q4_K_M baseline, which managed 1 of 5 on votes and 0 of 5 on strict JSON because it kept wrapping answers in markdown fences. Smaller models had their own quirks: LFM2.5-350M ran at 25.75 tokens per second but pressed start on every single vote, while Qwen3.5-0.8B burned its entire 80-token budget thinking and returned empty answers.</p>
