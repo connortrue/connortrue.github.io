@@ -1,7 +1,7 @@
 # LIVE-STATUS.md
 
 Project: connortrue/connortrue.github.io. Branch: main. Live at https://connortrue.github.io/.
-Updated: 2026-12-11 02:59 CST.
+Updated: 2026-12-11 03:02 CST.
 
 ## Running now
 
@@ -9,7 +9,7 @@ Nothing. The December 10 title fix is live and no build or deploy is in progress
 
 ## Last finished
 
-Gave the December 10 post a real title: December 10, 2026: Fixing the Battle Loop, Measuring Real Progress, and Catching a Poisoned Rule. Commits 5fdcf73 (one-off helper workflow) and 0ec9ace (bot commit) on main. Head is 0ec9ace. The helper files are gone from the repo. Checked live at 02:58 CST and every file that changed matches the repo blob byte for byte.
+Gave the December 10 post a real title: December 10, 2026: Fixing the Battle Loop, Measuring Real Progress, and Catching a Poisoned Rule. Commits 5fdcf73 (one-off helper workflow) and 0ec9ace (bot commit) on main. The helper files are gone from the repo. Checked live at 02:58 CST and every file that changed matches the repo blob byte for byte.
 
 ## Results that matter
 
@@ -40,11 +40,11 @@ Connor decides if the December 9 post gets a real title. It is the last post wit
 
 ## Last five changes (newest first, Central time)
 
-2026-12-11 02:59 CST | pending | LIVE-STATUS.md rewritten after the December 10 title fix.
+2026-12-11 03:02 CST | HEAD | LIVE-STATUS.md rewritten after the December 10 title fix, then its own sha recorded.
+2026-12-11 02:59 CST | a99043a | LIVE-STATUS.md rewritten after the December 10 title fix.
 2026-12-11 02:57 CST | 0ec9ace | Bot commit: gives the December 10 post a real title on the page, home card, blog index and feed. Helper files deleted.
 2026-12-11 02:56 CST | 5fdcf73 | Added a one-off workflow that retitles the December 10 post.
 2026-12-11 02:07 CST | 1b49047 | LIVE-STATUS.md rewritten after the December 10 publish.
-2026-12-11 02:04 CST | cd970f7 | Bot commit: updates blog/index.html, index.html, blog/2026-12-09/ and sitemap.xml. Helper workflow deleted.
 
 ## Posts (from feed.xml, newest first)
 
