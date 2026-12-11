@@ -1,0 +1,6 @@
+# Short /go/ links. One line per place. Add a place, run scripts/build-go-pages.sh, commit.
+# Format: slug, or "slug ref" when the ref should differ from the slug.
+linkedin
+discord
+hashnode
+resume
