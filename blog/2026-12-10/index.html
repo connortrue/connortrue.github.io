@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>December 10, 2026 - Connor</title>
+    <meta name="description" content="Today's big lesson came from looking honestly at our Pokemon Red run: survival is not progress." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-10/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-10/" />
+    <meta property="og:title" content="December 10, 2026 - Connor" />
+    <meta property="og:description" content="Today's big lesson came from looking honestly at our Pokemon Red run: survival is not progress." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-10" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-10" class="hit-y transition-colors hover:text-ink">Dec 10, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            December 10, 2026
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>Today's big lesson came from looking honestly at our Pokemon Red run: survival is not progress. We had spent about 17 hours watching a loop restart every three minutes, treating every stop like a message-box bug while our tracked metrics (parse rate, response speed, and uptime) all looked healthy. In reality, the party was fighting the same weak patch of grass over and over without refilling PP or healing, so we had optimized a treadmill. Once we switched to tracking level gains, badges, map area, and wins against equal or stronger foes, the root faults stood out right away.</p>
+            <p>The harness fixes landed in layers. An older prompt function had been quietly overriding the new one, killing vote threads and falling back to a simple rule, and a four-key table prompt crammed into a 24-token cap was cutting answers off mid-line. Moving to one-line votes, dropping a node after two bad answers in a battle, cutting a redundant second request per turn (bringing response time down to 1.83 seconds across eight threads), and reading foe HP and PP twice before acting fixed the loop. We also built a five-file reference corpus sourced to the game's disassembly and emulator docs to settle memory-address arguments for good. With a real heal-and-return loop and south-gate routing in place, the run hit 60 wins across 6 restarts, then 32 wins with zero restarts.</p>
+            <p>That same push for honest measurement carried into the rest of the stack. I moved the whole loop onto the main phone alone, took the laptop out of the manager role, and swapped the secondary handheld to SmolLM2-1.7B-Instruct (Q4_K_M, about 3.6 tokens per second) so the voters wouldn't share the same model family. That swap immediately caught a quirk: the new model confidently suggested "Fire Blast" for a level 5 Charmander, proving the move list has to stay right in front of it. In the cloud, I split self-improving skills into separate game and professional memory stores (232 tests passing, with cross-store reads and writes blocked) and required a held-out score beside the suite score so the proposer can't grade itself.</p>
+            <p>When we added structured battle and catch logging (closing 95 of 95 battle files cleanly and catching a level 4 Weedle in one ball), the live knowledge page exposed a poisoned rule: "EMBER rarely lands." The hit check had been reading PP instead of foe HP. We fixed the check against foe HP with six tests across five screen states, archived Run 1, wiped the poisoned memory, and started Run 2 clean from the title screen. That treadmill realization also turned into a short story, Uptime, along with a data-alignment plan to match raw logs against viewer state without filling gaps by guesswork.</p>
+            <p>Elsewhere, I pulled 120 rows (92 title folders, 20.68 GiB) of small and mobile games from my Humble library onto the phone for play and compatibility research while sorting books (251), comics (158), and learning files (101) into storage. I also set up a watch for open-weight AI preservation guides after the TRACE Act (H.R. 11301) was introduced in the US House on December 9 alongside other compute and chip proposals, sizing any future guides strictly to small phone-scale models rather than multi-GPU servers.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span></span>
+        <a href="/blog/2026-12-09/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Dec 9, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
