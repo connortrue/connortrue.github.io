@@ -19,6 +19,7 @@ Pages built: 17 URLs in sitemap.xml, no /go/ URL in it
 Redirect pages: 4 of 4 live and byte identical to the repo (1,874, 1,870, 1,874 and 1,866 bytes)
 Pages checked live: 11 of 11 returned 200 (the 4 redirect pages, /, /blog/, /blog/2026-12-09/, /projects/, /feed.xml, /sitemap.xml, /robots.txt)
 go/ in feed.xml: 0 matches
+Pages build: success for commits 4e9a95a and 9617fb5 (GitHub Pages runs 48736523817 and 48736904987)
 Unknown: the build time of the last GitHub Pages run. GitHub Pages does not report it from this repo.
 Unknown: whether a tagged visit shows a row in the GoatCounter Campaigns widget. The dashboard needs a login, so this was not checked.
 
