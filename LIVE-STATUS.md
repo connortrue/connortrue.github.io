@@ -1,49 +1,52 @@
 # LIVE-STATUS.md
 
 Project: connortrue/connortrue.github.io. Branch: main. Live at https://connortrue.github.io/.
-Updated: 2026-12-11 01:31 CST.
+Updated: 2026-12-11 02:10 CST.
 
 ## Running now
 
-Nothing. The /go/ redirect pages are live and no build or deploy is in progress.
+Nothing. The December 10 post is live and no build or deploy is in progress.
 
 ## Last finished
 
-Added four /go/ redirect pages in commit 4e9a95a at 01:27 CST, then checked the live site at 01:29 CST: /go/linkedin/, /go/discord/, /go/hashnode/ and /go/resume/ all returned 200, each live copy matches the repo file byte for byte, and a browser landed each one on /?ref=<place>.
+Published the December 10 post, post 15, in commits 14856b3 to cd970f7 on main. Head is cd970f7. Checked live at 02:06 CST: all six pages and files fetched for this job match the repo copy byte for byte.
 
 ## Results that matter
 
-Posts published: 14
-Feeds valid: 1 of 1 (parses, 14 items, live copy equals repo copy)
-Pages built: 17 URLs in sitemap.xml, no /go/ URL in it
-Redirect pages: 4 of 4 live and byte identical to the repo (1,874, 1,870, 1,874 and 1,866 bytes)
-Pages checked live: 11 of 11 returned 200 (the 4 redirect pages, /, /blog/, /blog/2026-12-09/, /projects/, /feed.xml, /sitemap.xml, /robots.txt)
-go/ in feed.xml: 0 matches
-Pages build: success for commits 4e9a95a and 9617fb5 (GitHub Pages runs 48736523817 and 48736904987)
+Posts published: 15
+Post body: 5 paragraphs. Paragraphs 1 to 4 match the handoff file word for word. Paragraph 5 matches word for word, plus the missing full stop.
+Feeds valid: 1 of 1 (parses, 15 items, first item is December 10, 2026, live copy equals the repo copy)
+Pages built: 18 URLs in sitemap.xml, first post entry is /blog/2026-12-10/
+/go/ in sitemap.xml: 0 matches. /go/ in feed.xml: 0 matches. freebuff host in sitemap, feed or pages: 0 matches
+Pages checked live: 6 of 6 returned 200 (/, /blog/, /blog/2026-12-10/, /blog/2026-12-09/, /feed.xml, /sitemap.xml)
+Live equals repo (git blob sha, byte size): / 1220529 (13,842), /blog/ 2775986 (13,565), /blog/2026-12-10/ 1484a8d (8,613), /blog/2026-12-09/ fd99dcf (8,583), /feed.xml f863d60 (48,080), /sitemap.xml be6b5ed (3,243)
+December 9 page links forward: yes, "Newer: Dec 10, 2026" sits beside its older link
+The home page latest block and the first /blog/ row point at the December 10 post
+Pages build: success for cd970f7 (GitHub Pages run 48741656580)
 Unknown: the build time of the last GitHub Pages run. GitHub Pages does not report it from this repo.
-Unknown: whether a tagged visit shows a row in the GoatCounter Campaigns widget. The dashboard needs a login, so this was not checked.
 
 ## Blocked
 
 Nothing for this job.
-Older finding, not caused by this change: /og.png returns 404 and index.html points og:image at https://connortrue.github.io/og.png. The file is not in the repo. The share card has no image until it is added. Unblocks with one 1200 by 630 PNG committed at og.png. It was left alone because this job only adds pages under /go/.
+Older finding, not caused by this change: /og.png returns 404 and every page points og:image at https://connortrue.github.io/og.png. The file is not in the repo, so the share card has no image until one is added.
 
 ## Next step
 
-Wait for the December 10 post. When it comes, add the post page, the /blog/ index link, the home page latest block, the feed item, the sitemap line and the forward link on the December 9 page, then rerun the live checks. To add a place to the /go/ links, add one line to go/refs.txt, run scripts/build-go-pages.sh and commit.
+Wait for the December 11 post. When it comes, add the post page, the /blog/ index row, the home page latest block, the feed item, the sitemap line and the forward link on the December 10 page, then rerun the live checks. To add a place to the /go/ links, add one line to go/refs.txt, run scripts/build-go-pages.sh and commit.
 
 ## Last five changes (newest first, Central time)
 
-2026-12-11 01:27 CST | 4e9a95a | Added go/refs.txt, scripts/build-go-pages.sh and four /go/ redirect pages: linkedin, discord, hashnode, resume. No other file changed.
-2026-12-10 02:22 CST | 1f98572 | LIVE-STATUS.md rewritten after the December 9 publish.
-2026-12-10 02:20 CST | d2dd719 | Bot commit: adds blog/2026-12-09/, updates blog/index.html, index.html, blog/2026-12-08/ and sitemap.xml and feed.xml. Helper workflow deleted.
-2026-12-10 02:20 CST | 6581c7a | Added the one-off publisher workflow that runs the post script.
-2026-12-10 00:52 CST | dfc2b4c | Added LIVE-STATUS.md.
+2026-12-11 02:04 CST | cd970f7 | Bot commit: updates blog/index.html, index.html, blog/2026-12-09/ and sitemap.xml. Helper workflow deleted.
+2026-12-11 02:04 CST | 4513fb7 | Fixed the one-off link workflow so its sitemap match uses the real indentation.
+2026-12-11 02:02 CST | e9a9159 | Added blog/2026-12-10/index.html, the December 10 post.
+2026-12-11 02:02 CST | 0162934 | Bot commit: adds the December 10 item to feed.xml. Helper workflow deleted.
+2026-12-11 02:01 CST | 14856b3 | Added a one-off workflow that adds the December 10 item to feed.xml.
 
 ## Posts (from feed.xml, newest first)
 
 | Date | Title |
 | --- | --- |
+| 2026-12-10 | December 10, 2026 |
 | 2026-12-09 | December 9, 2026 |
 | 2026-12-08 | December 8, 2026: Fixing the Bench, Measuring the Phone Mesh, and Auditing the Plans |
 | 2026-12-07 | December 7, 2026: Settling the Weekly Blog Flow, Updating LinkedIn, and Writing Machine Guardrails |
