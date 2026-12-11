@@ -1,0 +1,91 @@
+name: Add the December 10 links
+on:
+  push:
+    branches: [main]
+    paths:
+      - .patch-trigger
+permissions:
+  contents: write
+jobs:
+  patch:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch the site files
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+
+          post = Path('blog/2026-12-10/index.html').read_text()
+          i = post.index('<div class="mt-4')
+          j = post.index('</div>', i) + len('</div>')
+          div = post[i:j]
+
+          idx = Path('index.html')
+          t = idx.read_text()
+          s = t.index('<!-- POSTS:LATEST:START -->')
+          e = t.index('<!-- POSTS:LATEST:END -->')
+          block = t[s:e]
+          a = block.index('<div class="mt-4')
+          b = block.rindex('</div>') + len('</div>')
+          block = block.replace('2026-12-09', '2026-12-10').replace('December 9, 2026', 'December 10, 2026').replace('Dec 9, 2026', 'Dec 10, 2026')
+          assert '2026-12-10' in block
+          idx.write_text(t[:s] + block[:a] + div + block[b:] + t[e:])
+
+          bi = Path('blog/index.html')
+          t = bi.read_text()
+          article = '''        <article id="post-2026-12-10" class="border-t border-line pt-8">
+                    <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="/blog/2026-12-10/" class="hit-y transition-colors hover:text-ink">Dec 10, 2026</a></p>
+                    <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+                      <a href="/blog/2026-12-10/" class="transition-colors hover:text-accent">December 10, 2026</a>
+                    </h2>
+                  </article>
+          '''
+          marker = '        <!-- POSTS:ALL:START -->\n'
+          assert marker in t
+          t = t.replace(marker, marker + article, 1)
+          pm = '      const postPages = {\n'
+          assert pm in t
+          t = t.replace(pm, pm + "        'post-2026-12-10': '/blog/2026-12-10/',\n", 1)
+          bi.write_text(t)
+
+          nine = Path('blog/2026-12-09/index.html')
+          t = nine.read_text()
+          old = '        <span></span>\n        <a href="/blog/2026-12-08/"'
+          new = '        <a href="/blog/2026-12-10/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Newer: Dec 10, 2026</a>\n        <a href="/blog/2026-12-08/"'
+          assert old in t
+          nine.write_text(t.replace(old, new, 1))
+
+          sm = Path('sitemap.xml')
+          t = sm.read_text()
+          old = '''  <url>
+                    <loc>https://connortrue.github.io/blog/</loc>
+                    <lastmod>2026-12-09</lastmod>
+                    <changefreq>weekly</changefreq>
+                    <priority>0.9</priority>
+                  </url>
+          '''
+          new = '''  <url>
+                    <loc>https://connortrue.github.io/blog/</loc>
+                    <lastmod>2026-12-10</lastmod>
+                    <changefreq>weekly</changefreq>
+                    <priority>0.9</priority>
+                  </url>
+                  <url>
+                    <loc>https://connortrue.github.io/blog/2026-12-10/</loc>
+                    <lastmod>2026-12-10</lastmod>
+                    <changefreq>monthly</changefreq>
+                    <priority>0.7</priority>
+                  </url>
+          '''
+          assert old in t
+          sm.write_text(t.replace(old, new, 1))
+          print('patched 4 files')
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html blog/index.html blog/2026-12-09/index.html sitemap.xml
+          git rm -q .patch-trigger .github/workflows/site-patch.yml
+          git commit -m "Bot commit: updates blog/index.html, index.html, blog/2026-12-09/ and sitemap.xml. Helper workflow deleted."
+          git push
