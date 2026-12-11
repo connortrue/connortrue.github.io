@@ -1,39 +1,43 @@
 # LIVE-STATUS.md
 
 Project: connortrue/connortrue.github.io. Branch: main. Live at https://connortrue.github.io/.
-Updated: 2026-12-10 02:22 CST.
+Updated: 2026-12-11 01:31 CST.
 
 ## Running now
 
-Nothing. The December 9 publish finished and no build or deploy is in progress.
+Nothing. The /go/ redirect pages are live and no build or deploy is in progress.
 
 ## Last finished
 
-Published the December 9 post in commit d2dd719 at 02:20 CST, then checked the live site at 02:21 CST: /blog/2026-12-09/ returned 200 at 8,431 bytes and matches the repo file, /feed.xml returned 200 at 44,463 bytes and matches the repo file, /blog/ and / returned 200 with the new post first, /sitemap.xml returned 200.
+Added four /go/ redirect pages in commit 4e9a95a at 01:27 CST, then checked the live site at 01:29 CST: /go/linkedin/, /go/discord/, /go/hashnode/ and /go/resume/ all returned 200, each live copy matches the repo file byte for byte, and a browser landed each one on /?ref=<place>.
 
 ## Results that matter
 
 Posts published: 14
 Feeds valid: 1 of 1 (parses, 14 items, live copy equals repo copy)
-Pages built: 17 URLs in sitemap.xml
-Pages checked live: 5 of 5 returned 200 (post, /blog/, /, /feed.xml, /sitemap.xml)
+Pages built: 17 URLs in sitemap.xml, no /go/ URL in it
+Redirect pages: 4 of 4 live and byte identical to the repo (1,874, 1,870, 1,874 and 1,866 bytes)
+Pages checked live: 11 of 11 returned 200 (the 4 redirect pages, /, /blog/, /blog/2026-12-09/, /projects/, /feed.xml, /sitemap.xml, /robots.txt)
+go/ in feed.xml: 0 matches
 Unknown: the build time of the last GitHub Pages run. GitHub Pages does not report it from this repo.
+Unknown: whether a tagged visit shows a row in the GoatCounter Campaigns widget. The dashboard needs a login, so this was not checked.
 
 ## Blocked
 
-Nothing. The freebuff.site mirror was not run for this post, as Connor asked.
+Nothing for this job.
+Older finding, not caused by this change: /og.png returns 404 and index.html points og:image at https://connortrue.github.io/og.png. The file is not in the repo. The share card has no image until it is added. Unblocks with one 1200 by 630 PNG committed at og.png. It was left alone because this job only adds pages under /go/.
 
 ## Next step
 
-Wait for the December 10 post. When it comes, add the post page, the /blog/ index link, the home page latest block, the feed item, the sitemap line and the forward link on the December 9 page, then rerun the live checks.
+Wait for the December 10 post. When it comes, add the post page, the /blog/ index link, the home page latest block, the feed item, the sitemap line and the forward link on the December 9 page, then rerun the live checks. To add a place to the /go/ links, add one line to go/refs.txt, run scripts/build-go-pages.sh and commit.
 
 ## Last five changes (newest first, Central time)
 
+2026-12-11 01:27 CST | 4e9a95a | Added go/refs.txt, scripts/build-go-pages.sh and four /go/ redirect pages: linkedin, discord, hashnode, resume. No other file changed.
+2026-12-10 02:22 CST | 1f98572 | LIVE-STATUS.md rewritten after the December 9 publish.
 2026-12-10 02:20 CST | d2dd719 | Bot commit: adds blog/2026-12-09/, updates blog/index.html, index.html, blog/2026-12-08/ and sitemap.xml and feed.xml. Helper workflow deleted.
 2026-12-10 02:20 CST | 6581c7a | Added the one-off publisher workflow that runs the post script.
 2026-12-10 00:52 CST | dfc2b4c | Added LIVE-STATUS.md.
-2026-12-09 09:58 CST | 6a030c9 | feed.xml: December 8 item title set to the full title.
-2026-12-09 03:58 CST | 7263dbd | Added the one-off helper script and workflow for the feed title.
 
 ## Posts (from feed.xml, newest first)
 
