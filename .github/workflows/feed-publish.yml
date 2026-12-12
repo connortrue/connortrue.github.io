@@ -1,0 +1,41 @@
+name: feed-publish
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    if: contains(github.event.head_commit.message, 'Publish the December 11 daily post')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add the December 11 item to the feed
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          p = pathlib.Path('feed.xml')
+          s = p.read_text()
+          old = '    <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>\n'
+          assert 'post-2026-12-11' not in s
+          assert old in s
+          item = '''    <item>
+                <title>December 11, 2026: Teaching the phone loop to shop, catch, and swap</title>
+                <link>https://connortrue.github.io/blog/2026-12-11/</link>
+                <guid isPermaLink="false">https://connortrue.github.io/blog/#post-2026-12-11</guid>
+                <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+                <description>&lt;p&gt;The Pokemon Red run picked up Viridian Mart Poke Ball shopping and wild catching in Beta 0.5.0 (T-04, T-07), alongside a vote parser fix so answers without a reason still count (T-03). Three model seats voted live across two devices after the handheld passed its heat test at an average of 65.8 C, a peak of 72.5 C, and 36 of 36 votes answered, while closing Godot on the main phone freed 342 MB to leave 1,447 MB free (T-08, T-09, T-13). To keep logs readable from the cloud, a 15-minute Drive push went live (T-10) with an audit gate of 516 plus 122 tests that closed five log faults in 0.5.1 (T-11). The runner also switched to loading its restart state by party strength instead of file age after an older save overwrote a level 23 Charmeleon (T-23).&lt;/p&gt;&lt;p&gt;Reading the logs past 2,357 recorded battle ends (422 in the latest stretch) showed Charmeleon at level 27 with 0 recorded losses because the logger still omits loss rows (T-46). No agent personality has formed yet: battle lines come from harness templates, one seat voted Scratch 193 of 195 times, and another voted Ember 312 of 422 times with 110 status-move votes (T-46). Checking why only one Pokemon was leveling up settled the blame on the harness, which offered moves only on 5,839 of 5,839 recorded turns with 0 swaps, giving the starter line 96.6 percent of 5,833 turns (T-51). Merging the four seat logs from a one-way copy produced 7 distinct lessons from 22 entries, dropped 15 repeats, and flagged 2 contradicted Scratch lessons whose own rows show 1,051 hits in 1,228 uses and 1,028 hits in 1,204 uses (T-06).&lt;/p&gt;&lt;p&gt;Work on the codebase removed 139 duplicate files into one tree, moving the suite from 720 tests with 38 errors to 771 with 5 errors (T-47). The 0.6.0 build restored the missing helper to turn those 5 tests green, wired swap and bench reads, and fixed a fight-button crash (T-55, T-39). A new Drive job poller landed with 37 passing tests, a 5-command allowlist, and a 60-second to 900-second backoff (T-56), while the phone's local chat page was locked to its own seat files so it returned 6 real records in testing and &quot;not recorded&quot; on missing facts instead of inventing answers (T-37). Work also moved forward on a four-action vocabulary covering route, fight, heal, and catch (T-17).&lt;/p&gt;&lt;h3&gt;Games, launch research, and site cleanup&lt;/h3&gt;&lt;p&gt;On the game side, a one-screen arcade game cleared 20 of 20 test seeds across 10 waves and 3 lives with a median score of 7,010 across 6 headless tests, producing Linux and Android builds that ran with a Bluetooth controller (T-27). A racing prototype hit an 18.98-second lap across 6 tests (T-14), and a slide puzzle with a headless solver was added to the board (T-24). Two research notes backed up the launch planning: one reviewed Curiosity's roughly 5 million downloads to show why a pre-funded fixed cash prize beats an unfunded future revenue share (T-25), and the other laid out why a closed credit backed 1:1 by cash avoids token and money-transmission traps (T-26).&lt;/p&gt;&lt;p&gt;The personal site got a design pass that trimmed desktop body line length from 84 characters to 62, cut mobile home page height from 4,545 px to 2,857 px at 390 px width, raised the title ratio from 1.33 to 1.94, and deployed 15 live feed items with the newest post showing one paragraph and a read-more link (T-45, T-50, T-49).&lt;/p&gt;&lt;h3&gt;Inbox tooling, bundle pulls, and board hygiene&lt;/h3&gt;&lt;p&gt;Outside the games, an inbox triage design split incoming mail into four routes (draft, ask, verify separately, and FYI) while keeping send permissions out of the setup (T-35), and a tool audit narrowed 55 possible coding installs down to 6 worth testing one at a time over 6 weeks (T-36). Pulling 120 signed bundle links into Drive landed 20.68 GiB of games and soundtracks (T-21), and a review of the ticket board itself turned up 20 inconsistencies and proposed trimming 17 columns down to 13 with two priority levels and three states (T-53).&lt;/p&gt;</description>
+                </item>
+                '''
+          s = s.replace(old, '    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>\n' + item, 1)
+          p.write_text(s)
+          PY
+          git config user.name "$(git log -1 --format=%an)"
+          git config user.email "$(git log -1 --format=%ae)"
+          git add feed.xml
+          git rm -q .github/workflows/feed-publish.yml
+          git commit -m "Add the December 11 daily post to the feed"
+          git push
