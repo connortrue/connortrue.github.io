@@ -42,6 +42,10 @@
       .page-home .t50-measure {
         max-width: 32em;
       }
+      /* T-50: tight rows in the home page link list. */
+      .page-home #links li a {
+        padding-block: 6px;
+      }
     </style>
   </head>
   <body class="page-home">
@@ -132,54 +136,48 @@
 
       <section id="links" class="mt-16 scroll-mt-6 sm:mt-24">
         <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Links</h2>
-        <ul class="mt-7 border-t border-line">
-          <li class="border-b border-line py-4">
-            <p class="text-[15.5px] leading-relaxed text-prose">
-              Email:
-              <a
-                href="mailto:ctrue.att@gmail.com"
-                class="break-all text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
-                >ctrue.att@gmail.com</a
-              >, the quickest way to reach me.
-            </p>
+        <ul class="t50-measure mt-4 border-t border-line text-[15.5px]">
+          <li class="border-b border-line">
+            <a
+              href="mailto:ctrue.att@gmail.com"
+              class="flex items-baseline justify-between gap-4 transition-colors hover:text-accent"
+            >
+              <span class="text-prose underline decoration-[1.5px] underline-offset-[3px]">email</span>
+              <span class="font-mono text-[12.5px] text-muted">ctrue.att@gmail.com</span>
+            </a>
           </li>
-          <li class="border-b border-line py-4">
-            <p class="text-[15.5px] leading-relaxed text-prose">
-              GitHub:
-              <a
-                href="https://github.com/connortrue"
-                class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
-                target="_blank"
-                rel="noreferrer"
-                >github.com/connortrue</a
-              >
-              Where public work lives.
-            </p>
+          <li class="border-b border-line">
+            <a
+              href="https://github.com/connortrue"
+              class="flex items-baseline justify-between gap-4 transition-colors hover:text-accent"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class="text-prose underline decoration-[1.5px] underline-offset-[3px]">github</span>
+              <span class="font-mono text-[12.5px] text-muted">github.com/connortrue</span>
+            </a>
           </li>
-          <li class="border-b border-line py-4">
-            <p class="text-[15.5px] leading-relaxed text-prose">
-              Threads:
-              <a
-                href="https://www.threads.com/@bingergeard64"
-                class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
-                target="_blank"
-                rel="noreferrer"
-                >@bingergeard64</a
-              >
-            </p>
+          <li class="border-b border-line">
+            <a
+              href="https://www.threads.com/@bingergeard64"
+              class="flex items-baseline justify-between gap-4 transition-colors hover:text-accent"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class="text-prose underline decoration-[1.5px] underline-offset-[3px]">threads</span>
+              <span class="font-mono text-[12.5px] text-muted">@bingergeard64</span>
+            </a>
           </li>
-          <li class="border-b border-line py-4">
-            <p class="text-[15.5px] leading-relaxed text-prose">
-              Horizon:
-              <a
-                href="https://horizon.meta.com/profile/103125911028879/"
-                class="break-all text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
-                target="_blank"
-                rel="noreferrer"
-                >https://horizon.meta.com/profile/103125911028879/</a
-              >
-              Profile "Connor", @bingergeard.
-            </p>
+          <li class="border-b border-line">
+            <a
+              href="https://horizon.meta.com/profile/103125911028879/"
+              class="flex items-baseline justify-between gap-4 transition-colors hover:text-accent"
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class="text-prose underline decoration-[1.5px] underline-offset-[3px]">horizon profile</span>
+              <span class="font-mono text-[12.5px] text-muted">@bingergeard</span>
+            </a>
           </li>
         </ul>
       </section>
