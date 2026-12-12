@@ -29,6 +29,17 @@ Cache: GitHub Pages sends cache-control max-age=600, so a browser that loaded a 
 Pages build: success for 12bce4b (GitHub Pages run 48750326855). Retitle helper workflow run 48750308289: success.
 Unknown: the build time of the last GitHub Pages run. GitHub Pages does not report it from this repo.
 
+## Line type scale
+
+Four steps, largest first: 32, 22, 17, 13 (pixels).
+
+32: heading step, weight 700. 32 px on the phone, 46 px at desktop. The home page post title moved to this step in T-50.
+22: home page post title step before T-50.
+17: body text. 16.5 px on the phone, 17 px at desktop.
+13: small labels, dates and the all posts link, 12 to 13.5 px.
+
+T-50 (branch design/t-50-hierarchy) is not merged to main and not deployed.
+
 ## Blocked
 
 Nothing for this job.
