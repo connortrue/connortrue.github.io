@@ -1,0 +1,46 @@
+name: Blog lists
+
+# T-149: /blog/ and the home page are built from feed.xml. A publish that adds a
+# post page and a feed item gets both pages in the same push; a publish that
+# skips the feed fails here, so no post can go live in only one place.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - feed.xml
+      - index.html
+      - blog/**
+      - scripts/build-blog-lists.mjs
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the lists from feed.xml
+        run: node scripts/build-blog-lists.mjs
+
+      - name: Test the lists
+        run: node --test tests/*.test.mjs
+
+      - name: Commit the rebuilt pages
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Pages already match feed.xml."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html blog/index.html
+          git commit -m "Build the blog index and home page from feed.xml"
+          git push
