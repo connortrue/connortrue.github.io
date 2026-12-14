@@ -18,7 +18,7 @@ Commit 3281986 added a one-off helper workflow to make that publish. Commit 1da9
 Posts published: 18. feed.xml holds 18 items and /blog/ holds 18 rows. Both are newest first, and both start with December 13, 2026: What Counts as Proof.
 The December 13 post page holds 7 paragraphs, no ticket id and no link.
 Sitemap: 21 URLs, including https://connortrue.github.io/blog/2026-12-13/.
-Newer link: /blog/2026-12-12/ now links forward to /blog/2026-12-13/. The pages for Dec 10 and Dec 11 still have no newer link.
+Newer link: every post page from November 26 to December 12 has a newer link. December 13 has none, because it is the newest post.
 
 ## Blocked
 
