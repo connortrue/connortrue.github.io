@@ -1,0 +1,29 @@
+name: publish 2026-12-13
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-2026-12-13.yml
+      - .github/tmp/publish_2026_12_13.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Write the post page, blog index row, home page block, feed item and sitemap entry
+        run: python3 .github/tmp/publish_2026_12_13.py
+      - name: Commit to main and drop the helper
+        run: |
+          git config user.name "connortrue"
+          git config user.email "connortrue@users.noreply.github.com"
+          git rm --quiet .github/workflows/publish-2026-12-13.yml
+          git rm -r --quiet .github/tmp
+          git add blog/2026-12-13/index.html blog/index.html index.html feed.xml sitemap.xml
+          git status --short
+          git commit -m "Publish the December 13 daily post"
+          git push origin HEAD:main
