@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>December 13, 2026: What Counts as Proof - Connor</title>
+    <meta name="description" content="The 13th started with a scare." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-13/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-13/" />
+    <meta property="og:title" content="December 13, 2026: What Counts as Proof - Connor" />
+    <meta property="og:description" content="The 13th started with a scare." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-13" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-13" class="hit-y transition-colors hover:text-ink">Dec 13, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            December 13, 2026: What Counts as Proof
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>The 13th started with a scare. The morning check said the Pokemon run had stopped sending frames, and for a minute it looked like another silent failure. So I looked in the folder myself. Frames were there for the 12th and the 13th, next to the battle log and the journal. The check was wrong and the run was fine.</p>
+            <p>That set the tone for the day.</p>
+            <p>By the afternoon I had four phone apps that had passed their tests in the cloud and none of them installed on the phone. A dashboard, a status endpoint, a camera panel and three new routes. Each one had a green run behind it and a number I could have quoted. None of them had been held in a hand. So the honest thing to write down was that they were built and not yet proven.</p>
+            <p>The same gap showed up in how the work was tracked. A blind read of the task list checked 138 rows and found 75 that described work instead of showing it. Another 31 were closed on a story with nothing behind it. A lot of those rows were mine, so this one is my fault as much as anyone's. The rule that came out of it is simple. The state is one plain word, and the notes carry something real: a commit, a file path, a test exit code, actual output. If none of that exists, the row stays open.</p>
+            <p>On the handheld the gap is easier to see, because the device tells you. The first car combat build steered like a tank and felt wrong the moment it was in my hands, and no test in the cloud could have told me that. Each build after it fixed one thing I could feel: aiming that rotates in place, a camera that stays on the car, enemy cars that chase and hit. The check counts went up with each one, and they only mattered because the next time I held it, the car drove better.</p>
+            <p>The day closed with testing rules, which sounds dull and was the point of the whole day. A test may not swap a fake value in for a real setting. A test caught lying goes into a permanent log instead of being quietly patched. A public write-up gets checked for code that only lives on a phone and for docs that have gone stale.</p>
+            <p>None of that is exciting. It is the difference between a number that came from a real run and a number that came from my own summary of a run. The cloud can show that code does what the test says. Only the phone shows that code does what I need. Most of what went wrong on the 13th came from forgetting that, and most of what improved came from someone looking in the folder instead of trusting the check.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span></span>
+        <a href="/blog/2026-12-12/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: Dec 12, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
