@@ -1,0 +1,29 @@
+name: newer 2026-12-14
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/newer-2026-12-14.yml
+      - .github/tmp/newer_2026_12_14.py
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  newer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Add the newer link to the December 10 and December 11 pages
+        run: python3 .github/tmp/newer_2026_12_14.py
+      - name: Commit to main and drop the helper
+        run: |
+          git config user.name "connortrue"
+          git config user.email "connortrue@users.noreply.github.com"
+          git rm --quiet .github/workflows/newer-2026-12-14.yml
+          git rm -r --quiet .github/tmp
+          git add blog/2026-12-10/index.html blog/2026-12-11/index.html
+          git status --short
+          git commit -m "Link the December 10 and December 11 pages forward"
+          git push origin HEAD:main
