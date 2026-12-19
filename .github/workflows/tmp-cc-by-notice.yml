@@ -1,0 +1,21 @@
+name: tmp-cc-by-notice
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  notice:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Add CC BY 4.0 notices
+        run: python3 .github/tmp_cc_by_notice.py
+      - name: Commit and push
+        run: |
+          git config user.name "Connor True"
+          git config user.email "132416663+connortrue@users.noreply.github.com"
+          git add blog feed.xml
+          git commit -m "Add CC BY 4.0 notice to the blog posts and feed"
+          git push
