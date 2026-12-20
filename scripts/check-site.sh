@@ -1,0 +1,85 @@
+#!/usr/bin/env bash
+# T-413 site scope checks. Runs without Pillow. Exit 0 only if every check passes.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+python3 - "$ROOT" <<'PY'
+import base64,json,os,re,struct,sys,zlib
+os.chdir(sys.argv[1]);F=0
+def C(n,ok,d=''):
+ global F
+ print(('PASS' if ok else 'FAIL')+': '+n+((' ['+d+']') if d else ''));F+=0 if ok else 1
+h=open('index.html').read();p=open('projects/index.html').read();r=open('README.md').read();l=open('LICENSE').read();s=open('sitemap.xml').read();f=open('feed.xml').read();v=open('LIVE-STATUS.md').read();b=open('blog/2026-12-11-weekly/index.html').read()
+C('home names Rust Rally','Rust Rally' in h);C('home marks Rust Rally review state','in review' in h and 'Stage 1' in h)
+C('home keeps Salvage Run and Run Santa Run','Salvage Run' in h and 'Run Santa Run' in h);C('home removed the unqualified Flip Tycoon claim','Flip Tycoon is next' not in h);C('home uses neutral engine wording','build games in Horizon Studio' not in h)
+def png(fn):
+ d=open(fn,'rb').read()
+ if d[:8]!=b'\x89PNG\r\n\x1a\n':raise ValueError()
+ q,I,P=8,b'',None;w=hh=bd=ct=None
+ while q<len(d):
+  n,t=struct.unpack('>I4s',d[q:q+8]);x=d[q+8:q+8+n];q+=12+n
+  if t==b'IHDR':w,hh,bd,ct,_,_,_=struct.unpack('>IIBBBBB',x)
+  elif t==b'PLTE':P=x
+  elif t==b'IDAT':I+=x
+  elif t==b'IEND':break
+ if (bd,ct)!=(1,3) or P is None:raise ValueError()
+ raw,st,pr,rs,q=zlib.decompress(I),(w+7)//8,bytes((w+7)//8),[],0
+ def pa(a,b,c):
+  z=a+b-c;x,y,t=abs(z-a),abs(z-b),abs(z-c);return a if x<=y and x<=t else (b if y<=t else c)
+ for y in range(hh):
+  ft,ln=raw[q],raw[q+1:q+1+st];q+=1+st;o=bytearray(st)
+  for i in range(st):
+   a=o[i-1] if i else 0;u=pr[i];c=pr[i-1] if i else 0
+   v=ln[i] if ft==0 else (ln[i]+a)&255 if ft==1 else (ln[i]+u)&255 if ft==2 else (ln[i]+((a+u)//2))&255 if ft==3 else (ln[i]+pa(a,u,c))&255 if ft==4 else (_ for _ in ()).throw(ValueError())
+   o[i]=v
+  pr=bytes(o);rs.append([(o[x>>3]>>(7-(x&7)))&1 for x in range(w)])
+ if sum(P[:3])>sum(P[3:6]):rs=[[1-v for v in z] for z in rs]
+ return w,hh,rs
+def gl(rs):
+ w,hh=len(rs[0]),len(rs);ys=[y for y in range(hh) if any(rs[y])];gs=[]
+ for y in ys:
+  if gs and y==gs[-1][-1]+1:gs[-1].append(y)
+  else:gs.append([y])
+ bd=None
+ for g in gs:
+  if not 12<=g[-1]-g[0]+1<=32:continue
+  xs=[x for x in range(w) if any(rs[y][x] for y in g)]
+  if xs and xs[-1]-xs[0]+1>=200 and g[0]<250:bd=(g[0],g[-1],xs[0],xs[-1]);break
+ if not bd:raise ValueError()
+ y0,y1,x0,x1=bd;cs=[x for x in range(x0,x1+1) if any(rs[y][x] for y in range(y0,y1+1))];rn=[]
+ for x in cs:
+  if rn and x==rn[-1][-1]+1:rn[-1].append(x)
+  else:rn.append([x])
+ o=[]
+ for a in rn:
+  x,y=a[0],a[-1];yy=[j for j in range(y0,y1+1) if any(rs[j][i] for i in range(x,y+1))];o.append((y-x+1,max(yy)-min(yy)+1,tuple(''.join(str(rs[j][i]) for i in range(x,y+1)) for j in range(min(yy),max(yy)+1))))
+ return o
+T='eNqNkkFOxDAMRe/SdYXs8Sh2WYIQsAEJwQqxwfhfAnF37LZMIwY0E1lV4jovPz/+HK6Hy1fmcUfjwDBgCgVpkDqBqBE5sZF0U2OQBAXkAyD48DYOjz2FkuKqRYHnkoPESY36qcl8TIRMRbGiPGwU/Ox2gaUiKEcTd50MPIWIN7XIfCwlCw1FeSrKbqGUFg8Op4zWRWQyf2WBK7lYBXsFLcVaqOdCyYqqkQVlQ5mRlqQb5y+K97Jd8MiQ82266Wyah/16pyAG3oGj13OSeUNRLpKyH/fj0LKwErfndQIjBKu4Pzrhvii0iUsxUltPfOyg6+6UR/nM8/jXuaJc9R6VG6ZtvsmqWYNTs5RHqOyBUt0EaF3m6xtYhM6o'
+tpl={}
+for ch,(gw,gh,hx) in json.loads(zlib.decompress(base64.b64decode(T))).items():
+ bits=bin(int(hx,16))[2:].zfill(gw*gh);tpl[(gw,gh,tuple(bits[i*gw:(i+1)*gw] for i in range(gh)))]=ch
+ok=False;lab='?'
+try:
+ w,hh,rs=png('og.png');ok=(w==1200 and hh==630);lab=''.join(tpl.get(g,'?') for g in gl(rs))
+except Exception:ok=False;lab='?'
+C('og.png is a 1200x630 PNG (IHDR read without Pillow)',ok);C('og.png label reads connortrue.github.io',lab.lower()=='connortrue.github.io',lab)
+C('projects qwen-tests facts are 1.6.3 / 15 suites / 184 cases','184 cases' in p and '15 suites' in p and '1.6.3' in p)
+C('no stale qwen-tests fact on home or projects',not re.search(r'124 cases|9 suites|nine suites|v1\.5\.0|run nightly',p+h))
+C('home test-suite numbers match projects','184 cases' in h and '15 suites' in h);C('TorrentSync does not imply a GitHub link','Synced to GitHub' not in p)
+rv=re.search(r'Revvl Local AI Mesh.*?</li>',p,re.S);C('Revvl Local AI Mesh has no wrong Results link',not (rv and 'local-ai-mesh-benchmarks' in rv.group(0)))
+C('Dec 11 recap left alone','workroom camera' not in b.lower())
+lm=dict(re.findall(r'<loc>(https://connortrue\.github\.io[^<]*)</loc>\s*<lastmod>([^<]+)</lastmod>',s))
+for path,n in [('/','home'),('/projects/','projects')]:C(f'sitemap {n} lastmod is 2026-12-20',lm.get('https://connortrue.github.io'+path)=='2026-12-20')
+for path,n in [('/blog/','blog index'),('/blog/2026-12-11-weekly/','2026-12-11 post')]:C(f'sitemap {n} lastmod is 2026-12-11',lm.get('https://connortrue.github.io'+path)=='2026-12-11')
+for path,d in [('/blog/2026-12-04-weekly/','2026-12-04'),('/blog/2026-11-27-weekly/','2026-11-27')]:C(f'sitemap {d} post keeps real lastmod {d}',lm.get('https://connortrue.github.io'+path)==d)
+C('feed lastBuildDate is 20 Dec 2026','<lastBuildDate>Sun, 20 Dec 2026 00:00:00 GMT</lastBuildDate>' in f)
+fi={re.search(r'<link>([^<]+)</link>',x).group(1):re.search(r'<pubDate>([^<]+)</pubDate>',x).group(1) for x in re.findall(r'<item>(.*?)</item>',f,re.S)}
+C('feed Dec 11 item pubDate is 11 Dec 2026',fi.get('https://connortrue.github.io/blog/2026-12-11-weekly/')=='Fri, 11 Dec 2026 00:00:00 GMT')
+C('feed Dec 04 and Nov 27 items keep real pubDates','https://connortrue.github.io/blog/2026-12-04-weekly/' in fi and fi.get('https://connortrue.github.io/blog/2026-12-04-weekly/')=='Fri, 04 Dec 2026 00:00:00 GMT' and fi.get('https://connortrue.github.io/blog/2026-11-27-weekly/')=='Fri, 27 Nov 2026 00:00:00 GMT')
+AL='Connor True: Rebuilds, local AI, games.'
+for fn in ['index.html','blog/index.html','blog/2026-12-11-weekly/index.html','blog/2026-12-04-weekly/index.html','blog/2026-11-27-weekly/index.html','projects/index.html']:C(f'og:image:alt describes the card on {fn}',re.findall(r'<meta property="og:image:alt" content="([^"]*)"',open(fn).read())==[AL])
+C('LIVE-STATUS no longer says og.png is not in the repo','The file is not in the repo' not in v)
+C('LIVE-STATUS says og.png is on branch and on main after merge, 404 until deploy, keeps deployed check','og.png is on the branch' in v and 'on main after merge' in v and '404 until deploy' in v and 'curl -I' in v and 'https://connortrue.github.io/og.png' in v and 'confirm it returns 200' in v)
+C('LICENSE keeps All Rights Reserved','all rights reserved' in l.lower());C('LICENSE scopes CC BY 4.0 to blog posts','CC BY 4.0' in l and 'blog posts' in l)
+C('README states the licence rule','All Rights Reserved' in r and 'CC BY 4.0' in r);C('home states the licence rule','All Rights Reserved' in h and 'CC BY 4.0' in h)
+C('blog post keeps CC BY 4.0 for the writing','Text of this post: Copyright (c) 2026 Connor True, licensed under' in b)
+sys.exit(1 if F else 0)
+PY
