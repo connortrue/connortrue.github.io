@@ -22,4 +22,4 @@ Sitemap: 6 URLs (home, /blog/, three weekly posts, /projects/).
 
 ## Blocked
 
-/og.png returns 404 on the live site, and every page points og:image at it. The file is not in the repo, so the share card has no image.
+/og.png returns 404 on the live site, and every page points og:image at it. og.png is on the branch now and on main after merge. The live URL returns 404 until deploy. After deploy, run `curl -I` against https://connortrue.github.io/og.png and confirm it returns 200.
