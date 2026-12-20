@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Building in 3D, Untangling Loops, and Keeping the Logs Honest - Connor</title>
+    <meta name="description" content="Much of the week went into getting the local Pokemon Red run playing honestly instead of spinning in circles." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-11-weekly/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-11-weekly/" />
+    <meta property="og:title" content="Building in 3D, Untangling Loops, and Keeping the Logs Honest - Connor" />
+    <meta property="og:description" content="Much of the week went into getting the local Pokemon Red run playing honestly instead of spinning in circles." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="I rebuild dead hardware, run local AI on spare phones, and build games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-11-weekly" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-11-weekly" class="hit-y transition-colors hover:text-ink">December 11 to 18, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Building in 3D, Untangling Loops, and Keeping the Logs Honest
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>Much of the week went into getting the local Pokemon Red run playing honestly instead of spinning in circles. Early on, the loop picked up ball shopping, wild catching, and bench swapping, then slid into ugly stall loops and mid-battle save reloads that wiped out progress. When the external voter devices dropped off the network, a fallback rule quietly stepped in and pressed Tackle every turn, making the run look busy even though no local model was making the choices. Fixing the save picker and bringing the handheld voter back finally broke that cycle, giving the run a clean stretch without restarts and letting Bulbasaur evolve into Ivysaur.</p>
+            <p>A big part of fixing the game loop was admitting when our own tools were hiding the truth. Code checks settled that the game voters only ever read text pulled straight from memory rather than looking at screenshots, which clarified how much weight we could put on the setup. Log audits also caught status pages stripping move and reason fields so accepted votes showed up as blank or abstained, along with empty vote rows, contradicted notes in shared lessons, and duplicate files scattered across the tree. We cleaned out the duplicates, built a read-only status checker, and put together a preview of the fixed status page, though the underlying field fix and a new set of catch and heal rules still need to go live on the main phone.</p>
+            <p>Running local models on spare phones without a laptop babysitting them exposed a few stubborn hardware and plumbing problems. Battery and charger tests showed why charging stalled with the screen on and which wall bricks actually kept up under load, and a vision server crash caused by overlapping library versions led to a strict isolation rule so every service keeps its own startup, health check, and files. Voice testing got a similar reality check when an audit showed the old checks weren't really scoring speech; fixing those defects brought recognition back to accurate results on clean audio. Several newer phone interface builds and network routes passed checks in the cloud, though they're still waiting to be installed and proven on actual phones.</p>
+            <p>Game development took over the back half of the week, shifting from early car-combat tweaks into four straight passes on Rust Rally. After pulling together terrain research and splitting vehicles into shared body, wheel, and hydraulic suspension parts, blind code review caught problems that automated tests missed, including suspension that wasn't affecting handling and a soft-lock where a wrecked player couldn't restart. Adding an ATV with a rider and side kicks finished out the old approach, until looking at the game honestly made it clear a flat top-down loop wasn't the right foundation. We froze the 2D code and built a fresh Stage 1 slice in 3D with a Red Canyon track, a chase camera, ramps, a hood gun, and controller support. That build is still sitting on a review hold because blind review flagged unclear hood shaping, uncoupled suspension, and dead recover controls, and nobody has played it on a phone yet.</p>
+            <p>Between the two main threads, several smaller public pieces got tightened up. The personal site got shorter line lengths, a cleaner mobile layout, and updated feed items so new posts read more easily on a phone. The free game tracker shed bloated copy and fixed misleading wording when no library list is loaded, an open-source update path made installing handheld game builds easier, and checking older design docs against non-touch screens produced a controller-first layout guide.</p>
+            <p>The week's biggest shift was raising the bar for what counts as done. Auditing the project board turned up too many closed rows describing work in prose instead of pointing to real proof, which led to stricter evidence rules, blind second-opinion reviews, and a ban on tests that fake real settings. Next up is clearing the three Stage 1 review holds on Rust Rally and getting it onto a real phone, finishing the live status-page field fix and mesh app installs, and running a live recovery test on the handheld voter instead of trusting setup checks alone.</p>
+            <p>Text of this post: Copyright (c) 2026 Connor True, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">CC BY 4.0</a>.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span></span>
+        <a href="/blog/2026-12-04-weekly/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: December 4 to 10, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
