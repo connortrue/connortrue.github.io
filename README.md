@@ -11,11 +11,19 @@ is the secondary copy. Each host names itself in its feed, sitemap, share card a
 robots by design: a visitor who has the freebuff link stays on that version and its
 servers. There is deliberately no canonical tag pointing one host at the other.
 
-## Known gap
+## Share card
 
-`/og.png` is not in this repo yet, so link previews for this host have no share
-card. That is accepted for now (Dec 6, 2026): the pages themselves are complete.
-Adding it is a single push of the 57 KB PNG, not a site change.
+`/og.png` is the 1200x630 share image at the repo root, used by every page's
+`og:image` tag.
+
+## Licence
+
+All Rights Reserved for this repository: code, text, images and other assets,
+except the blog post writing. The blog posts in `blog/`, and the same post text
+in `feed.xml` and excerpts on the home page and blog index, are licensed under
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This matches
+`LICENSE`: CC BY 4.0 covers only the blog writing, and everything else stays
+All Rights Reserved.
 
 ## Analytics
 
