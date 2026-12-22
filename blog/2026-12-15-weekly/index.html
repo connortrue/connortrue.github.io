@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Chasing Steady Votes, Shipping Signed Test Builds, and Skipping Unneeded Bundles - Connor</title>
+    <meta name="description" content="Getting the local Pokemon Red run playing honestly stayed at the center of the week." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-15-weekly/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-15-weekly/" />
+    <meta property="og:title" content="Chasing Steady Votes, Shipping Signed Test Builds, and Skipping Unneeded Bundles - Connor" />
+    <meta property="og:description" content="Getting the local Pokemon Red run playing honestly stayed at the center of the week." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Connor True: Rebuilds, local AI, games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-15-weekly" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-15-weekly" class="hit-y transition-colors hover:text-ink">December 15 to 21, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Chasing Steady Votes, Shipping Signed Test Builds, and Skipping Unneeded Bundles
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>Getting the local Pokemon Red run playing honestly stayed at the center of the week. Early on, save-picker fixes and bringing the handheld voter back broke the worst stall loops, letting Bulbasaur evolve into Ivysaur during a clean stretch without restarts. Over the weekend, though, new snags appeared: a quiet spare phone needed a manual restart, and when a local voter stopped answering, fallback logic kept picking Tail Whip and losing fights against weak Pidgey. We merged a voter fallback fix and got batch log uploads flowing again after clearing a hung lock, yet the live run is still hanging without healing or getting past the gym gate while voters drop in and out, making steady local voting and a working heal rule the next fixes in line.</p>
+            <p>Alongside the game run, we kept closing gaps between what tools report and what's actually happening. A vision server crash caused by overlapping library versions led to a strict isolation rule so each service keeps its own startup, health check, and files, and we built a preview of the fixed status page to stop missing vote fields from showing up as blank or abstained. To keep small-device benchmarks in perspective, I added desktop reference rows from Sebastian Raschka's December LLM roundup and marked them plainly as author-reported and untested on my own hardware. On the asset side, a quick polygon-reduction script was tested to trim high-detail 3D models down while keeping textures and normal maps intact, though the real models still need to be measured.</p>
+            <p>Game development swung from four straight passes on Rust Rally's old flat setup to freezing that 2D code and rebuilding a fresh Stage 1 slice in 3D with a Red Canyon track, a chase camera, ramps, a hood gun, and controller support. Rather than packing every future experiment into one racing game, I started planning a separate Godot test-map lab using Jolt physics to try out vehicles, flight, water, and physics ideas one at a time. Signed Android test builds are now ready for the playground and a drag-racer build, though both still need real phone playtests (with the older apps removed first because of updated signing keys), and the earlier Stage 1 racing slice remains held in review for hood shaping, suspension coupling, and working recover controls.</p>
+            <p>To keep projects lightweight and avoid impulse buys, I added a small Humble Bundle scanner to my free-game watchlist that checks public bundle pages and flags whether free or official routes already cover the same ground, ranking each bundle as buy, watch, or skip. Game bundles stay on watch until I write down a plain text list of the genres and backlog I actually plan to play. I also put together a links-only shelf of free game-dev tools and asset sources instead of mirroring packs onto storage, alongside a free-tier GitHub Actions blueprint for exporting Godot projects straight to itch.io or static web hosts with signing keys kept out of the repository.</p>
+            <p>Rounding out the week, I settled clear license terms across public work so readers know what they can reuse: MIT for public code, all rights reserved for closed projects, and CC BY 4.0 credit lines on published writing. I also read through public store terms across itch.io, Google Play, Steam, and s&amp;box without opening accounts or uploading anything yet. Next up is getting steady local voting and a working heal rule onto the live Pokemon Red run, installing and playtesting the new signed Android builds on real phones, and deciding what to tighten up next inside the playground's living-town design.</p>
+            <p>Text of this post: Copyright (c) 2026 Connor True, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">CC BY 4.0</a>.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span></span>
+        <a href="/blog/2026-12-11-weekly/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: December 11 to 18, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 # LIVE-STATUS.md
 
 Project: connortrue/connortrue.github.io. Branch: main. Live at https://connortrue.github.io/.
-Updated: 2026-12-20.
+Updated: 2026-12-22.
 
 ## Running now
 
@@ -9,16 +9,17 @@ Nothing. No build or deploy is in progress.
 
 ## Last finished
 
-Replaced all daily posts with the three weekly recap posts, published 2026-12-20.
+Published the weekly recap for December 15 to 21, 2026, 2026-12-22.
 
 ## What is live
 
-Posts published: 3 weekly recaps. feed.xml holds 3 items and /blog/ holds 3 rows. Both are newest first:
+Posts published: 4 weekly recaps. feed.xml holds 4 items and /blog/ holds 4 rows. Both are newest first:
+- Chasing Steady Votes, Shipping Signed Test Builds, and Skipping Unneeded Bundles — December 15 to 21, 2026 — /blog/2026-12-15-weekly/
 - Building in 3D, Untangling Loops, and Keeping the Logs Honest — December 11 to 18, 2026 — /blog/2026-12-11-weekly/
 - Getting Honest Metrics, Testing Small Models, and Cleaning Up the Writing Flow — December 4 to 10, 2026 — /blog/2026-12-04-weekly/
 - Rebuilding After a Reset, Fixing Phone Vision, and Cutting Wasted Work — November 27 to December 3, 2026 — /blog/2026-11-27-weekly/
 
-Sitemap: 6 URLs (home, /blog/, three weekly posts, /projects/).
+Sitemap: 7 URLs (home, /blog/, four weekly posts, /projects/).
 
 ## Blocked
 
