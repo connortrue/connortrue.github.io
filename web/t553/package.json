@@ -1,0 +1,11 @@
+{
+  "name": "t553-bingerforge-dev-blog",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/bundle.mjs"
+  },
+  "dependencies": {
+    "@freebuff/auth": "latest"
+  }
+}
