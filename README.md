@@ -19,8 +19,9 @@ servers. There is deliberately no canonical tag pointing one host at the other.
 ## Licence
 
 All Rights Reserved for this repository: code, text, images and other assets,
-except the blog post writing. The blog posts in `blog/`, and the same post text
-in `feed.xml` and excerpts on the home page and blog index, are licensed under
+except the blog post writing. The blog posts in `blog/`, the public writing in
+`ai-privacy/`, and the same text in `feed.xml` and excerpts on the home page,
+blog index and projects page, are licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This matches
 `LICENSE`: CC BY 4.0 covers only the blog writing, and everything else stays
 All Rights Reserved.
