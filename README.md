@@ -23,7 +23,7 @@ except the blog post writing. The blog posts in `blog/`, the public writing in
 `ai-privacy/`, and the same text in `feed.xml` and excerpts on the home page,
 blog index and projects page, are licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This matches
-`LICENSE`: CC BY 4.0 covers only the blog writing, and everything else stays
+`LICENSE`: CC BY 4.0 covers only the public writing, and everything else stays
 All Rights Reserved.
 
 ## Analytics
