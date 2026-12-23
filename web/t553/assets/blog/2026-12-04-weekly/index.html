@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Getting Honest Metrics, Testing Small Models, and Cleaning Up the Writing Flow - Bingerforge Dev Blog</title>
+    <meta name="description" content="By the end of the week, the local Pokemon Red run taught a blunt lesson: staying alive isn&#x27;t the same as making progress." />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Bingerforge</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/">Dev blog</a>
+          <a href="/#about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <nav aria-label="Breadcrumb">
+        <a class="back-link" href="/">All posts</a>
+      </nav>
+
+      <article class="card post" id="post-2026-12-04-weekly">
+        <p class="post-meta"><time datetime="2026-12-10">December 4 to 10, 2026</time></p>
+        <h1>Getting Honest Metrics, Testing Small Models, and Cleaning Up the Writing Flow</h1>
+        <div class="post-body">
+            <p>By the end of the week, the local Pokemon Red run taught a blunt lesson: staying alive isn't the same as making progress. After long stretches of restarts, surface metrics looked healthy while the party kept fighting weak grass encounters without healing or refilling moves. Switching to real progress checks exposed the faults fast, including an old prompt function overriding the new one, truncated votes, and a poisoned rule claiming Ember rarely hit because the checker was reading move points instead of enemy health. Once we fixed those checks, added a proper heal-and-return loop, archived the messy first run, and wiped the bad memory, the fresh run started moving cleanly.</p>
+            <p>We also put several small local models through strict formatting and multi-device tests to see what actually works on spare phones. A quantized mixture-of-experts model looked fine in casual chat but ignored length and format limits under pressure, so the bot stayed on the smaller dense model while prompt caching gave a big jump on repeated prefixes. Splitting work across multiple phones cut run times noticeably even as heat slowed one device down, so we added temperature sharing and a quiet watcher that flags when a node drops. Later in the week, a small instruction model passed strict formatting checks where older baselines kept wrapping replies in markdown fences, while another tiny model burned its whole token budget thinking and returned blanks.</p>
+            <p>A recurring theme across the week was refusing to trust green checks that can't actually fail. Fixing harness bugs on the local model test bench established a simple rule: empty replies fail outright, and warm timing checks mark themselves not checked unless the model is confirmed loaded. A small vision check got counting and angled depth right, yet guessed depth wrong on a flat photo because confident mistakes look just like right answers without an answer key. We added new behavior suites, a weakness-tracking ledger, and a separate cloud split for game and professional memory stores so nothing grades its own homework. On real-world writing tests, when phone logs didn't back up a promising scripted score, we marked that claim unverified instead of pretending it held up.</p>
+            <p>On the public writing side, the personal site got its analytics hostname check fixed so visits started counting again, along with a shipped-projects page, a real 404 page, a sitemap, and expandable full-length blog posts. We retired the old notes app and moved drafts, plans, and archives into shared cloud storage so everything sits in one place, updated the LinkedIn profile to reflect current local AI and testing work, and set up the public post pipeline with safety guardrails covering destructive commands, network rollbacks, and local secrets.</p>
+            <p>Smaller projects got cleaned up along the way. The free game giveaway tracker stopped marking unknown titles as missing from the library and explained unrevealed holiday giveaways honestly. Four tool research briefs were checked against live public records, catching fast-moving version changes and an encoding-attack limit on a prompt-guard model brief. I also started a structured learning plan focused on fundamentals, organized a newly unpacked library of small games and books onto storage, and set up a lightweight watch for open-weight preservation guides sized specifically for phone-scale hardware.</p>
+            <p>A few promising threads stayed parked on hardware limits or open checks. Getting accepted into a browser-based 3D engine beta was nice news, though the editor needs a dedicated GPU my current laptop can't provide, so testing it will wait for stronger hardware. Next up is keeping real progress metrics honest on the fresh Pokemon Red run, proving the unverified copy-repair pass on live phone logs, and checking which planned mesh pieces are actually built in code before starting new ones.</p>
+            <p>Text of this post: Copyright (c) 2026 Connor True, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </div>
+        <div class="post-tools">
+          <button type="button" class="copy-btn">Copy post link</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <nav class="post-nav" aria-label="Post navigation">
+        <a href="/blog/2026-12-11-weekly/">Newer: December 11 to 18, 2026</a>
+        <a href="/blog/2026-11-27-weekly/">Older: November 27 to December 3, 2026</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>Bingerforge</strong> is the studio of Connor True. This is the weekly dev blog: notes from the workbench, newest first.</p>
+        <p>Blog text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Everything else stays All Rights Reserved.</p>
+        <p class="private-note">Private preview. Sign in required. Not for public posting.</p>
+      </div>
+    </footer>
+  </body>
+</html>

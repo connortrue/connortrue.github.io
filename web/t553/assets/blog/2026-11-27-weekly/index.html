@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Rebuilding After a Reset, Fixing Phone Vision, and Cutting Wasted Work - Bingerforge Dev Blog</title>
+    <meta name="description" content="The week opened with a hard reminder of why backups matter when the spare phone stopped responding and needed a full factory reset." />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Bingerforge</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/">Dev blog</a>
+          <a href="/#about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <nav aria-label="Breadcrumb">
+        <a class="back-link" href="/">All posts</a>
+      </nav>
+
+      <article class="card post" id="post-2026-11-27-weekly">
+        <p class="post-meta"><time datetime="2026-12-03">November 27 to December 3, 2026</time></p>
+        <h1>Rebuilding After a Reset, Fixing Phone Vision, and Cutting Wasted Work</h1>
+        <div class="post-body">
+            <p>The week opened with a hard reminder of why backups matter when the spare phone stopped responding and needed a full factory reset. Having fresh backups let me rebuild the setup quickly on an external drive and add regular archive backups so future resets don't wipe progress. Keeping it stable afterward turned up a memory trap: killing background apps didn't help because loading text and vision models together left no room for the operating system. Switching to one model at a time, turning on Always-on VPN after a silent reboot outage, and moving live project files off an unplugged external drive onto the device itself finally kept the setup running reliably.</p>
+            <p>Vision on the spare phone finally started working after tracking down mismatched app builds that had been writing empty files. Once real photos landed, three bugs showed up right away: a hardcoded prompt ignoring what I asked, a stale image staying on disk when the camera failed silently, and an out-of-memory crash when vision spun up beside text. Fixing the capture checks, tuning threads for faster image reads, and running a head-to-head thermal test proved the spare phone stayed cool and steady where an actively cooled handheld throttled hard under sustained load.</p>
+            <p>Testing the small local model on the phone made its limits impossible to ignore. It handled simple recall well enough, yet stumbled on multi-step math, dates, conversions, sorting, and counting, ignoring available tools in the prompt and guessing in its head. Putting a deterministic code router in front of the model fixed those cases directly, while parser and guard updates stopped the web search path from leaking raw tool calls instead of normal answers. I also finished embedding the local design-doc search index and found plain keyword matching still beat vector search on structured docs, plus started a small command-line download manager and measured why parallel transfers solved our home-network bottleneck.</p>
+            <p>I published the post-mortem for a dead mini PC whose soldered memory pointed straight to a board-level failure, locking in replaceable RAM as the rule for my next machine. Meanwhile, the laptop's internal drive filled up completely until clearing browser caches, moving archives off to external storage, and deleting unused models gave it breathing room again. Checking per-job usage also exposed a quiet polling loop burning millions of tokens just to report nothing new, so routine check-ins got pared back sharply and bulky device notes moved out of the main memory file.</p>
+            <p>A frustrating automation glitch kept quietly deleting lines from my memory file, including the line documenting the glitch itself. Tracing timestamps pointed to a background upkeep job consolidating notes with no off switch, so I restored the missing lines and filed a report asking for pinned entries. On the writing side, a review of earlier posts led to formal public privacy rules covering internal names, routine times, and personal details, along with a baseline that learns writing patterns from my own messages without overriding my style rules.</p>
+            <p>Looking back at recent social analytics made one pattern clear: near-duplicate posts split the audience and stalled out, while one real debate about game systems pulled most of the attention without yet turning views into followers. Fixing the profile links and pinning stronger work comes before posting more often, alongside rolling out a multi-part write-up on why vision moved off the laptop onto the phone. Moving notes out of the old workspace into shared cloud storage and organizing roles across tools set up a cleaner base, leaving search routing, a stronger local runtime, and multi-device model splitting as the next big tests.</p>
+            <p>Text of this post: Copyright (c) 2026 Connor True, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </div>
+        <div class="post-tools">
+          <button type="button" class="copy-btn">Copy post link</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <nav class="post-nav" aria-label="Post navigation">
+        <a href="/blog/2026-12-04-weekly/">Newer: December 4 to 10, 2026</a>
+        <span></span>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>Bingerforge</strong> is the studio of Connor True. This is the weekly dev blog: notes from the workbench, newest first.</p>
+        <p>Blog text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Everything else stays All Rights Reserved.</p>
+        <p class="private-note">Private preview. Sign in required. Not for public posting.</p>
+      </div>
+    </footer>
+  </body>
+</html>
