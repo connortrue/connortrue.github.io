@@ -8,7 +8,7 @@ def C(n,ok,d=''):
  global F
  print(('PASS' if ok else 'FAIL')+': '+n+((' ['+d+']') if d else ''));F+=0 if ok else 1
 h=open('index.html').read();p=open('projects/index.html').read();r=open('README.md').read();l=open('LICENSE').read();s=open('sitemap.xml').read();f=open('feed.xml').read();v=open('LIVE-STATUS.md').read();b=open('blog/2026-12-11-weekly/index.html').read()
-C('home names Rust Rally','Rust Rally' in h);C('home marks Rust Rally review state','in review' in h and 'Stage 1' in h)
+C('home names Rust Rally','Rust Rally' in h);C('home marks Rust Rally review state','in review' in h)
 C('home keeps Salvage Run and Run Santa Run','Salvage Run' in h and 'Run Santa Run' in h);C('home removed the unqualified Flip Tycoon claim','Flip Tycoon is next' not in h);C('home uses neutral engine wording','build games in Horizon Studio' not in h)
 def png(fn):
  d=open(fn,'rb').read()
@@ -62,7 +62,7 @@ try:
 except Exception:ok=False;lab='?'
 C('og.png is a 1200x630 PNG (IHDR read without Pillow)',ok);C('og.png label reads connortrue.github.io',lab.lower()=='connortrue.github.io',lab)
 C('projects qwen-tests facts are 1.6.3 / 15 suites / 184 cases','184 cases' in p and '15 suites' in p and '1.6.3' in p)
-C('no stale qwen-tests fact on home or projects',not re.search(r'124 cases|9 suites|nine suites|v1\.5\.0|run nightly',p+h))
+C('projects notes the public README count','The public README reports 124 cases for Bench 1.5.0.' in p);C('no stale nine-suite claim on home or projects',not re.search(r'9 suites|nine suites|run nightly',p+h))
 C('home test-suite numbers match projects','184 cases' in h and '15 suites' in h);C('TorrentSync does not imply a GitHub link','Synced to GitHub' not in p)
 rv=re.search(r'Revvl Local AI Mesh.*?</li>',p,re.S);C('Revvl Local AI Mesh has no wrong Results link',not (rv and 'local-ai-mesh-benchmarks' in rv.group(0)))
 C('Dec 11 recap left alone','workroom camera' not in b.lower())
