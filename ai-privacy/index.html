@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Six AI privacy policies, and how I read them - Connor</title>
+    <meta name="description" content="Six AI privacy policies compared: what is the same everywhere, what is different, how I use them, and a short checklist. Checked on 22 December 2026." />
+    <link rel="canonical" href="https://connortrue.github.io/ai-privacy/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/ai-privacy/" />
+    <meta property="og:title" content="Six AI privacy policies, and how I read them - Connor" />
+    <meta property="og:description" content="Six AI privacy policies compared: what is the same everywhere, what is different, how I use them, and a short checklist. Checked on 22 December 2026." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Connor True: Rebuilds, local AI, games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <div class="mt-8">
+        <article id="post-ai-privacy">
+          <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20"><a href="#post-ai-privacy" class="hit-y transition-colors hover:text-ink">22 December 2026</a></p>
+          <h1 class="mt-2 max-w-[34ch] text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:text-[40px]">
+            Six AI privacy policies, and how I read them
+          </h1>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>I compared the privacy policies of six AI platforms I use or watch: Freebuff, Meta AI and Muse, Google Gemini, Anthropic Claude, GitHub Copilot and OpenAI. The full side by side page is here: <a href="https://sites.google.com/view/ai-privacy-policies-compared" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">https://sites.google.com/view/ai-privacy-policies-compared</a>. It was checked on 22 December 2026. That page is a policy comparison, not legal advice.</p>
+
+            <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">What is the same everywhere</h2>
+            <p>Every free tier in the list trains on what you type by default. ChatGPT Free, Claude Free, Copilot Free and Gemini all use your chats or interactions to train models unless you turn it off or move to a paid tier. Some of that data is held for years. Claude keeps a 5 year hold on trained data even after you opt out. AI Studio on the free tier trains too.</p>
+            <p>Every clean tier costs money. GitHub Copilot Business is $19 per seat per month, Claude Team Standard and ChatGPT Business are $20 per seat per month on annual billing, or $25 on monthly. Paid API access with no training is billed per token. Two platforms in the list, Freebuff and Meta, have no published consumer tier that stays out of training.</p>
+
+            <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">What is different</h2>
+            <p>The opt-out controls are uneven. OpenAI has a clear switch under Data controls. Claude has one under Privacy. GitHub hides its switch at the bottom of a Copilot settings page. Freebuff has no in app switch and asks for an email. Meta AI in the US uses an objection form. Google&#x27;s only simple switch is turning off Gemini history, and that loses your history and extensions.</p>
+            <p>Some tools read more than the prompt. Copilot Free, Pro, Pro+ and Max train on interactions, not on repositories at rest. Freebuff builds a profile of your projects from config and documentation files, and its policy covers typing activity and text before you send it. Muse runs in a cloud machine with optional local app and screen access.</p>
+
+            <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">How I use it</h2>
+            <p>I treat a free tier as a trade. I get a free model and I pay with data. That is fine for public things, throwaway questions and work I would put in a public post anyway. I do not paste private code, keys, client material or anything about people close to me into a tier that trains by default.</p>
+            <p>So my private work stays off the free tiers. I keep private code and personal notes on my own machines and in my own storage, inside a firewall I set up myself. When a tool needs a paid seat or an API key to keep my data out of training, that cost is part of using the tool. When a free tool trains on the data, I pick what goes into the prompt the same way I would pick what goes into a public chat.</p>
+            <p>I also check the exact wording before I trust a summary. Policies change. Freebuff&#x27;s own update takes effect on 26 December 2026. A page like this is useful only if it is dated and the dates are checked again.</p>
+
+            <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">How other people might use it</h2>
+            <p>A person who chats with an assistant about recipes, travel or email wording gives up very little. Their free tier is a fair deal for them, and the opt out switch plus a habit of turning off chat history covers most of it.</p>
+            <p>A developer at a company should not paste employer code into a personal free tier. The clean work tier is the cheap answer there, and $19 to $20 a seat is small next to one leaked client project.</p>
+            <p>Someone building with a local model or a private mesh cares more about what leaves the machine than about price. For them the policy matters at the edge: which tools read local files, which connect to cloud accounts, and what leaves the device when a tool runs.</p>
+            <p>Someone writing in public already gives their words away. The risk for them is the extra material around the post: drafts, notes, and the personal details a model picks up along the way.</p>
+
+            <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">A short checklist</h2>
+            <ul class="list-disc space-y-1.5 pl-5 marker:text-muted">
+              <li>Does the tier train on your prompts by default?</li>
+              <li>Is there a switch, and what do you lose when you flip it?</li>
+              <li>What does the tool read outside the prompt?</li>
+              <li>What is the retention period after you delete or opt out?</li>
+              <li>What is the cheapest tier that stays out of training?</li>
+              <li>When was the policy last updated?</li>
+            </ul>
+
+            <p>That is the whole method. Read the terms, match them to what you are about to type, and pick the tier that fits.</p>
+
+            <p>Text of this post: Copyright (c) 2026 Connor True, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">CC BY 4.0</a>.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
