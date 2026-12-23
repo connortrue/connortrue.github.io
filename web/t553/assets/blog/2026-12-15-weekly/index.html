@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b1020" />
+    <title>Chasing Steady Votes, Shipping Signed Test Builds, and Skipping Unneeded Bundles - Bingerforge Dev Blog</title>
+    <meta name="description" content="Getting the local Pokemon Red run playing honestly stayed at the center of the week." />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href="/">Bingerforge</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/">Dev blog</a>
+          <a href="/#about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="wrap" tabindex="-1">
+      <nav aria-label="Breadcrumb">
+        <a class="back-link" href="/">All posts</a>
+      </nav>
+
+      <article class="card post" id="post-2026-12-15-weekly">
+        <p class="post-meta"><time datetime="2026-12-21">December 15 to 21, 2026</time></p>
+        <h1>Chasing Steady Votes, Shipping Signed Test Builds, and Skipping Unneeded Bundles</h1>
+        <div class="post-body">
+            <p>Getting the local Pokemon Red run playing honestly stayed at the center of the week. Early on, save-picker fixes and bringing the handheld voter back broke the worst stall loops, letting Bulbasaur evolve into Ivysaur during a clean stretch without restarts. Over the weekend, though, new snags appeared: a quiet spare phone needed a manual restart, and when a local voter stopped answering, fallback logic kept picking Tail Whip and losing fights against weak Pidgey. We merged a voter fallback fix and got batch log uploads flowing again after clearing a hung lock, yet the live run is still hanging without healing or getting past the gym gate while voters drop in and out, making steady local voting and a working heal rule the next fixes in line.</p>
+            <p>Alongside the game run, we kept closing gaps between what tools report and what's actually happening. A vision server crash caused by overlapping library versions led to a strict isolation rule so each service keeps its own startup, health check, and files, and we built a preview of the fixed status page to stop missing vote fields from showing up as blank or abstained. To keep small-device benchmarks in perspective, I added desktop reference rows from Sebastian Raschka's December LLM roundup and marked them plainly as author-reported and untested on my own hardware. On the asset side, a quick polygon-reduction script was tested to trim high-detail 3D models down while keeping textures and normal maps intact, though the real models still need to be measured.</p>
+            <p>Game development swung from four straight passes on Rust Rally's old flat setup to freezing that 2D code and rebuilding a fresh Stage 1 slice in 3D with a Red Canyon track, a chase camera, ramps, a hood gun, and controller support. Rather than packing every future experiment into one racing game, I started planning a separate Godot test-map lab using Jolt physics to try out vehicles, flight, water, and physics ideas one at a time. Signed Android test builds are now ready for the playground and a drag-racer build, though both still need real phone playtests (with the older apps removed first because of updated signing keys), and the earlier Stage 1 racing slice remains held in review for hood shaping, suspension coupling, and working recover controls.</p>
+            <p>To keep projects lightweight and avoid impulse buys, I added a small Humble Bundle scanner to my free-game watchlist that checks public bundle pages and flags whether free or official routes already cover the same ground, ranking each bundle as buy, watch, or skip. Game bundles stay on watch until I write down a plain text list of the genres and backlog I actually plan to play. I also put together a links-only shelf of free game-dev tools and asset sources instead of mirroring packs onto storage, alongside a free-tier GitHub Actions blueprint for exporting Godot projects straight to itch.io or static web hosts with signing keys kept out of the repository.</p>
+            <p>Rounding out the week, I settled clear license terms across public work so readers know what they can reuse: MIT for public code, all rights reserved for closed projects, and CC BY 4.0 credit lines on published writing. I also read through public store terms across itch.io, Google Play, Steam, and s&amp;box without opening accounts or uploading anything yet. Next up is getting steady local voting and a working heal rule onto the live Pokemon Red run, installing and playtesting the new signed Android builds on real phones, and deciding what to tighten up next inside the playground's living-town design.</p>
+            <p>Text of this post: Copyright (c) 2026 Connor True, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+        </div>
+        <div class="post-tools">
+          <button type="button" class="copy-btn">Copy post link</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+      </article>
+
+      <nav class="post-nav" aria-label="Post navigation">
+        <span></span>
+        <a href="/blog/2026-12-11-weekly/">Older: December 11 to 18, 2026</a>
+      </nav>
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p><strong>Bingerforge</strong> is the studio of Connor True. This is the weekly dev blog: notes from the workbench, newest first.</p>
+        <p>Blog text is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Everything else stays All Rights Reserved.</p>
+        <p class="private-note">Private preview. Sign in required. Not for public posting.</p>
+      </div>
+    </footer>
+  </body>
+</html>
