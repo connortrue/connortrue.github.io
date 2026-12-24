@@ -2,6 +2,21 @@
 (function () {
   'use strict';
 
+  // T-560: back link to the Bingerforge Studios main site (T-557).
+  // Change BINGERFORGE_STUDIOS_URL once here to update every page on this site.
+  var BINGERFORGE_STUDIOS_URL = 'https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site';
+  var siteHeader = document.querySelector('.site-header');
+  if (siteHeader) {
+    var backHome = document.createElement('a');
+    backHome.className = 'back-home';
+    backHome.href = BINGERFORGE_STUDIOS_URL;
+    backHome.textContent = 'Back to Bingerforge Studios';
+    backHome.style.cssText = 'display:block;max-width:820px;margin:0 auto;padding:10px 20px 0;color:#7fffd4;font-size:14px;font-weight:600;line-height:1.4;text-decoration:none';
+    backHome.addEventListener('mouseenter', function () { backHome.style.textDecoration = 'underline'; });
+    backHome.addEventListener('mouseleave', function () { backHome.style.textDecoration = 'none'; });
+    siteHeader.insertBefore(backHome, siteHeader.firstChild);
+  }
+
   // Mark the current section in the header navigation for screen readers.
   var path = location.pathname;
   var links = document.querySelectorAll('.site-nav a[href]');
