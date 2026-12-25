@@ -1,0 +1,18 @@
+{
+  "name": "t661-bingerforge-studio-shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/bundle.mjs",
+    "pretest": "npm run build && npm run pack",
+    "test": "node --test tests/*.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "pack": "node scripts/make-wallpapers.mjs"
+  },
+  "dependencies": {
+    "@freebuff/auth": "0.1.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
