@@ -10,7 +10,12 @@ panel.
   each with one short card and a Play button. Each Play link opens its private game
   preview, which asks for a Freebuff sign-in first.
 - Shop: Series 1: Small Town Grit, six made-to-order PLA minis in lineup order with
-  names, rarities, phases, sizes, print colours and starter prices. Two digital picks:
+  names, rarities, phases, sizes, print colours and prices: $11.99 each ($12 list).
+  Any set of 2 or more figs gets the set price: 2 figs $19.99, 3 figs $29.99, 4 figs
+  $39.99, 5 figs $49.99, all 6 figs $59.99. The set price is $10 a fig (the $9.60 a fig
+  set rate rounded up) minus one cent on the total. The order tray applies it as soon
+  as the order holds 2 or more figs, and an "Add all 6 figs" button adds the full set.
+  Two digital picks:
   the Flikk Series 1 Wallpaper Pack ($6, sent by email) and the Supporter Tip Jar
   ($3, $5, $10, $20). Neither needs stock, printing or shipping. `npm run pack`
   builds the wallpaper pack into `pack/` (six 1920x1080 PS1-style PNGs and a zip).
@@ -37,16 +42,25 @@ Production is never deployed or published until Connor says yes.
    Placeholder mode cannot take money: no payment link is built and the checkout
    button stays off.
    - Paste your PayPal.me link, for example `https://paypal.me/YourName`. The shop
-     appends the order total, for example `https://paypal.me/YourName/23USD`.
+     appends the order total, for example `https://paypal.me/YourName/19.99USD`.
    - A full `https://www.paypal.com/...` payment link also works; it opens as-is and
      the buyer enters the order total shown on the page.
    - Only `https` links on `paypal.com` or `paypal.me` are accepted. Anything else
      stays in placeholder mode.
+2. `SHIPPING_INCLUDED` in `assets/config.js`. It is `false` now because Connor has
+   not confirmed the US shipping line. Set it to `true` to show `SHIPPING_LINE`
+   ("Fig prices include standard shipping in the US; ask before ordering from
+   outside the US.") in the order box. Edit `SHIPPING_LINE` to change the words.
 
-Starter values to confirm before a real sale (all easy to edit in `assets/index.html`):
-prices (`data-unit-cents` on each Add button), the "fig prices include standard
-shipping in the US" line, and the two digital picks. The wallpaper pack is the
-digital item that needs an email after payment; the tip jar needs nothing.
+Starter values to confirm before a real sale:
+- Single fig price: `$11.99` with a `$12` list price. Edit `data-unit-cents` and
+  `data-list-cents` on each fig Add button and the price text in `assets/index.html`.
+- Set price: `$10` a fig minus one cent on the total, in `assets/shop.js`
+  (`SET_FIG_CENTS`). It gives 2 figs $19.99, 3 figs $29.99, 4 figs $39.99, 5 figs
+  $49.99 and all 6 figs $59.99. The set card and "Add all 6 figs" button are in
+  `assets/index.html`.
+- Digital picks: the wallpaper pack ($6, emailed after payment) and the tip jar
+  ($3, $5, $10, $20). Neither needs stock or shipping.
 
 ## Build, test, local preview
 

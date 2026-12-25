@@ -6,6 +6,8 @@ import {
   buildOrderNote,
   buildPayPalUrl,
   changeQuantity,
+  figCount,
+  figSetSavingCents,
   formatUsd,
   isPlaceholderMode,
   lineTotalCents,
@@ -17,12 +19,16 @@ const $ = (id) => document.getElementById(id)
 
 const ui = {
   addButtons: Array.from(document.querySelectorAll('[data-add-product]')),
+  setButtons: Array.from(document.querySelectorAll('[data-add-set]')),
   shopMode: $('shop-mode'),
   shopModeText: $('shop-mode-text'),
   orderEmpty: $('order-empty'),
   orderLines: $('order-lines'),
   orderTotal: $('order-total'),
   orderTotalValue: $('order-total-value'),
+  orderSaving: $('order-saving'),
+  orderSavingLabel: $('order-saving-label'),
+  orderSavingValue: $('order-saving-value'),
   orderNoteWrap: $('order-note-wrap'),
   orderNote: $('order-note'),
   copyNote: $('copy-note'),
@@ -32,6 +38,7 @@ const ui = {
   paypalLink: $('paypal-link'),
   orderHelp: $('order-help'),
   orderStatus: $('order-status'),
+  shippingLine: $('shipping-line'),
   signedInUser: $('signed-in-user'),
 }
 
@@ -139,14 +146,25 @@ function renderLine(line) {
 function render() {
   const total = orderTotalCents(state.lines)
   const empty = state.lines.length === 0
+  const figQty = figCount(state.lines)
+  const saving = figSetSavingCents(state.lines)
   if (ui.orderEmpty) ui.orderEmpty.hidden = !empty
   if (ui.orderLines) ui.orderLines.replaceChildren(...state.lines.map(renderLine))
+  if (ui.orderSaving) ui.orderSaving.hidden = saving <= 0
+  if (ui.orderSavingLabel) ui.orderSavingLabel.textContent = saving > 0 ? `Set price (${figQty} figs)` : ''
+  if (ui.orderSavingValue) ui.orderSavingValue.textContent = saving > 0 ? `−${formatUsd(saving)}` : ''
   if (ui.orderTotal) ui.orderTotal.hidden = empty
   if (ui.orderTotalValue) ui.orderTotalValue.textContent = formatUsd(total)
   if (ui.orderNoteWrap) ui.orderNoteWrap.hidden = empty
   if (ui.orderNote) ui.orderNote.textContent = buildOrderNote(state.lines)
   if (ui.copyNote) ui.copyNote.disabled = empty
   if (ui.copyStatus && empty) ui.copyStatus.textContent = ''
+  if (ui.shippingLine) {
+    const shipping = typeof SHOP_CONFIG.SHIPPING_LINE === 'string' ? SHOP_CONFIG.SHIPPING_LINE.trim() : ''
+    const showShipping = SHOP_CONFIG.SHIPPING_INCLUDED === true && shipping !== ''
+    ui.shippingLine.hidden = !showShipping
+    ui.shippingLine.textContent = showShipping ? `${shipping} ` : ''
+  }
   setCheckoutState(total)
 }
 
@@ -157,6 +175,16 @@ for (const button of ui.addButtons) {
     state.lines = addToOrder(state.lines, product)
     render()
     announce(`Added ${product.name} (${formatUsd(product.unitCents)}) to your order.`)
+  })
+}
+
+for (const button of ui.setButtons) {
+  button.addEventListener('click', () => {
+    const figs = ui.addButtons.filter((addButton) => addButton.dataset.kind === 'fig')
+    if (figs.length === 0) return
+    for (const figButton of figs) state.lines = addToOrder(state.lines, productFromButton(figButton))
+    render()
+    announce(`Added all ${figs.length} Series 1 minis to your order.`)
   })
 }
 

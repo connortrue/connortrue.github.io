@@ -77,8 +77,39 @@ export function lineTotalCents(line) {
   return line.unitCents * line.qty
 }
 
+/** Total number of minifigs in the order, counting each copy. */
+export function figCount(lines) {
+  return lines.filter((line) => line.kind === 'fig').reduce((n, line) => n + line.qty, 0)
+}
+
+/** Fig subtotal at the single-fig price, before any set saving. */
+export function figsSubtotalCents(lines) {
+  return lines.filter((line) => line.kind === 'fig').reduce((sum, line) => sum + lineTotalCents(line), 0)
+}
+
+/**
+ * Set price for a set of figQty figs: $10 a fig (the $9.60 a fig set rate
+ * rounded up), then one cent off the total.
+ * 2 figs -> $19.99, 3 -> $29.99, 4 -> $39.99, 5 -> $49.99, all 6 -> $59.99.
+ * Returns null for fewer than 2 figs; those pay the single-fig price.
+ */
+export const SET_FIG_CENTS = 1000
+export function figSetPriceCents(figQty) {
+  if (!Number.isInteger(figQty) || figQty < 2) return null
+  return figQty * SET_FIG_CENTS - 1
+}
+
+/** Money off from the set price. Zero for fewer than 2 figs. */
+export function figSetSavingCents(lines) {
+  const setPrice = figSetPriceCents(figCount(lines))
+  if (setPrice === null) return 0
+  return Math.max(0, figsSubtotalCents(lines) - setPrice)
+}
+
 export function orderTotalCents(lines) {
-  return lines.reduce((sum, line) => sum + lineTotalCents(line), 0)
+  const setPrice = figSetPriceCents(figCount(lines))
+  const rest = lines.filter((line) => line.kind !== 'fig').reduce((sum, line) => sum + lineTotalCents(line), 0)
+  return rest + (setPrice === null ? figsSubtotalCents(lines) : setPrice)
 }
 
 /** Add one unit of a product to the order. Returns a new array. */
@@ -109,10 +140,13 @@ export function buildOrderNote(lines) {
     const kind = line.kind === 'fig' ? 'made to order' : line.kind === 'pack' ? 'digital' : 'tip'
     return `${line.qty}x ${line.name} (${formatUsd(line.unitCents)} each, ${kind})`
   })
+  const figs = figCount(lines)
+  const setPrice = figSetPriceCents(figs)
+  const setNote = setPrice === null ? '' : ` Fig set price (${figs} figs): ${formatUsd(setPrice)}.`
   const parts = [
-    `Bingerforge Studio order: ${items.join('; ')}. Total: ${formatUsd(orderTotalCents(lines))}.`,
+    `Bingerforge Studio order: ${items.join('; ')}.${setNote} Total: ${formatUsd(orderTotalCents(lines))}.`,
   ]
-  if (lines.some((line) => line.kind === 'fig')) parts.push('Shipping address: [write your address here].')
+  if (figs > 0) parts.push('Shipping address: [write your address here].')
   if (lines.some((line) => line.kind === 'pack')) parts.push('Wallpaper pack email: [write your email here].')
   return parts.join(' ')
 }
