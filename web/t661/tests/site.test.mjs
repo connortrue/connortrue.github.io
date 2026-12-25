@@ -96,12 +96,12 @@ test('Series 1: Small Town Grit lists all six figs in lineup order with names an
   const cards = [...html.matchAll(/<article class="card fig-card"[\s\S]*?<\/article>/g)].map((m) => m[0])
   assert.equal(cards.length, 6)
   const expected = [
-    ['Shed Dog Duke', 'Common', 'Back Shed', '55 mm tall', 'PLA · tan', '$18', '1800', 'fig-shed-dog-duke'],
-    ['Bolt Bucket Sal', 'Common', 'Back Shed', '60 mm tall', 'PLA · denim blue', '$18', '1800', 'fig-bolt-bucket-sal'],
-    ['Blue Ribbon Bea', 'Uncommon', 'County Fair', '65 mm tall', 'PLA · cream', '$22', '2200', 'fig-blue-ribbon-bea'],
-    ['Tractor Pull Ty', 'Uncommon', 'County Fair', '70 mm tall', 'PLA · tractor green', '$22', '2200', 'fig-tractor-pull-ty'],
-    ['Graveyard Gus', 'Rare', 'Night Shift', '70 mm tall', 'PLA · safety yellow', '$28', '2800', 'fig-graveyard-gus'],
-    ['Dispatch Dot', 'Epic', 'Night Shift', '75 mm tall', 'PLA · cream', '$34', '3400', 'fig-dispatch-dot'],
+    ['Shed Dog Duke', 'Common', 'Back Shed', '55 mm tall', 'PLA · tan', '$11.99', '1199', 'fig-shed-dog-duke'],
+    ['Bolt Bucket Sal', 'Common', 'Back Shed', '60 mm tall', 'PLA · denim blue', '$11.99', '1199', 'fig-bolt-bucket-sal'],
+    ['Blue Ribbon Bea', 'Uncommon', 'County Fair', '65 mm tall', 'PLA · cream', '$11.99', '1199', 'fig-blue-ribbon-bea'],
+    ['Tractor Pull Ty', 'Uncommon', 'County Fair', '70 mm tall', 'PLA · tractor green', '$11.99', '1199', 'fig-tractor-pull-ty'],
+    ['Graveyard Gus', 'Rare', 'Night Shift', '70 mm tall', 'PLA · safety yellow', '$11.99', '1199', 'fig-graveyard-gus'],
+    ['Dispatch Dot', 'Epic', 'Night Shift', '75 mm tall', 'PLA · cream', '$11.99', '1199', 'fig-dispatch-dot'],
   ]
   let last = -1
   expected.forEach(([name, rarity, phase, size, print, price, cents, id], i) => {
@@ -112,6 +112,7 @@ test('Series 1: Small Town Grit lists all six figs in lineup order with names an
     assert.ok(card.includes(`<li>${size}</li>`), `${name} size`)
     assert.ok(card.includes(`<li>${print}</li>`), `${name} print colour`)
     assert.ok(card.includes(`<span class="price-num">${price}</span>`), `${name} price`)
+    assert.ok(card.includes('<s>$12</s> list'), `${name} $12 list price`)
     assert.ok(card.includes('made to order'), `${name} made to order note`)
     assert.ok(card.includes(`data-product-id="${id}"`), `${name} id`)
     assert.ok(card.includes(`data-unit-cents="${cents}"`), `${name} cents`)
@@ -146,6 +147,35 @@ test('two digital picks need no printing or shipping', () => {
   ])
 })
 
+test('set pricing is on the page: $59.99 full set and the set rule for any size', () => {
+  const start = html.indexOf('<div class="card set-card" id="set">')
+  const end = html.indexOf('<h3 class="shop-subhead" id="digital-title">')
+  assert.ok(start > 0 && end > start, 'set card sits above the digital picks')
+  const set = html.slice(start, end)
+  assert.match(set, /Any 2 or more figs get the set price\./)
+  assert.ok(set.includes('<span class="price-num">$59.99</span>'), 'full set price')
+  assert.ok(set.includes('all 6 figs · full set'), 'full set label')
+  assert.ok(
+    set.includes('2 figs $19.99 · 3 figs $29.99 · 4 figs $39.99 · 5 figs $49.99 · all 6 $59.99'),
+    'set price list',
+  )
+  assert.match(set, /<button[^>]*type="button"[^>]*data-add-set[^>]*>[\s\S]*?Add all 6 figs[\s\S]*?<\/button>/)
+  assert.match(set, /aria-label="Add all six Series 1 minis to order"/)
+})
+
+test('the US shipping line is a setting and is off until Connor confirms it', () => {
+  assert.match(configJs, /SHIPPING_INCLUDED:\s*false/)
+  assert.match(
+    configJs,
+    /SHIPPING_LINE:\s*'Fig prices include standard shipping in the US; ask before ordering from outside the US\.'/,
+  )
+  assert.doesNotMatch(text, /include standard shipping/i)
+  assert.match(
+    html,
+    /Prices in USD\. <span id="shipping-line" hidden><\/span>PayPal only — no card details are entered on this site\./,
+  )
+})
+
 test('every add-to-order button carries valid product data', () => {
   const buttons = [...html.matchAll(/<button\b[^>]*data-add-product[^>]*>/g)].map((m) => m[0])
   assert.equal(buttons.length, 11)
@@ -160,7 +190,13 @@ test('every add-to-order button carries valid product data', () => {
     assert.ok(['fig', 'pack', 'tip'].includes(attr(button, 'data-kind')), `${id} kind`)
     assert.match(button, /type="button"/, `${id} is a plain button`)
     assert.ok(attr(button, 'aria-label').length > 3, `${id} aria-label`)
+    if (attr(button, 'data-kind') === 'fig') {
+      assert.equal(cents, 1199, `${id} sale price`)
+      assert.equal(attr(button, 'data-list-cents'), '1200', `${id} list price`)
+    }
   }
+  const setButtons = [...html.matchAll(/<button\b[^>]*data-add-set[^>]*>/g)].map((m) => m[0])
+  assert.equal(setButtons.length, 1)
 })
 
 test('footer carries the referral link and All Rights Reserved', () => {
