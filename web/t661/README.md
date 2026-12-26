@@ -1,32 +1,59 @@
-# Bingerforge Studio Shop (T-661)
+# Bingerforge studio hub (T-661)
 
-The studio home and small storefront for Bingerforge. Plain HTML, CSS and JavaScript
-inside a Cloudflare Worker. It follows the Bingerforge dev blog look (dark navy,
-mint, mono labels) with PS1-era touches: hard shadows, pixel art and a memory-card
-panel.
+One private hub page for Bingerforge. Plain HTML, CSS and JavaScript inside a
+Cloudflare Worker. It follows the Bingerforge dev blog look (dark navy, mint,
+mono labels) with PS1-era touches: hard shadows, pixel art and a memory-card
+panel. It folds the studio front page, the Flikk lineup, the shop and the studio
+links into one page with a sticky top nav: Home, Games, Shop, Links.
 
-- Front page: short studio intro (small-town grit, PS1-era style, serious about games).
-- Flikk lineup: Flikk Minis (mini fig idle game) and Flikk Chess (PS1-style chess),
-  each with one short card and a Play button. Each Play link opens its private game
-  preview, which asks for a Freebuff sign-in first.
-- Shop: Series 1: Small Town Grit, six made-to-order PLA minis in lineup order with
-  names, rarities, phases, sizes, print colours and prices: $11.99 each ($12 list).
-  Any set of 2 or more figs gets the set price: 2 figs $19.99, 3 figs $29.99, 4 figs
-  $39.99, 5 figs $49.99, all 6 figs $59.99. The set price is $10 a fig (the $9.60 a fig
-  set rate rounded up) minus one cent on the total. The order tray applies it as soon
-  as the order holds 2 or more figs, and an "Add all 6 figs" button adds the full set.
-  Two digital picks:
-  the Flikk Series 1 Wallpaper Pack ($6, sent by email) and the Supporter Tip Jar
-  ($3, $5, $10, $20). Neither needs stock, printing or shipping. `npm run pack`
-  builds the wallpaper pack into `pack/` (six 1920x1080 PS1-style PNGs and a zip).
-  `pack/` is ignored by git and sits outside `assets/`, so the site does not serve
-  it: email `pack/flikk-series-1-wallpapers.zip` to the buyer's PayPal email after
-  payment.
-- Order tray: add items, change quantities, see the total, copy a plain-text order
-  note, then continue to PayPal.
+- Home: the studio front page (small-town grit, PS1-era style, serious about
+  games) and the memory-card panel. The tab bar highlights the section in view.
+- Games: the Flikk lineup. Flikk Minis (mini fig idle game) and Flikk Chess
+  (PS1-style chess), each with one short card and a Play button that opens its
+  private game preview in a new tab. Each preview asks for a Freebuff sign-in
+  first.
+- Shop: Series 1: Small Town Grit, six made-to-order PLA minis in lineup order
+  with names, rarities, phases, sizes, print colours and prices: $11.99 each
+  ($12 list). Any set of 2 or more figs gets the set price: 2 figs $19.99,
+  3 figs $29.99, 4 figs $39.99, 5 figs $49.99, all 6 figs $59.99. The set price
+  is $10 a fig minus one cent on the total (`SET_FIG_CENTS`). The order tray
+  applies it as soon as the order holds 2 or more figs, and an "Add all 6 figs"
+  button adds the full set. Two digital picks: the Flikk Series 1 Wallpaper Pack
+  ($6, sent by email) and the Supporter Tip Jar ($3, $5, $10, $20). Neither
+  needs stock, printing or shipping. `npm run pack` builds the wallpaper pack
+  into `pack/` (six 1920x1080 PS1-style PNGs and a zip). `pack/` is ignored by
+  git and sits outside `assets/`, so the site does not serve it: email
+  `pack/flikk-series-1-wallpapers.zip` to the buyer's PayPal email after payment.
+- Links: the 18 launcher links from the Bingerforge Studios launch site
+  (T-557), in the same five groups and order: Games (10), Ports (4), Arcade (2),
+  Tools (1) and Blogs (1). Every link opens in a new tab. Ticket numbers and
+  other rough notes from the old launcher are stripped from the page copy; the
+  names, groups and URLs stay. Pages that lived on the launch site (Portal
+  Chamber 2, Crash Mania, Convoy Leap, Aetherfall, the one-shot arcade and the
+  Studio Tools page) point at the launch site's live preview so they keep
+  working while it is up.
+- Order tray: add items, change quantities, see the total, copy a plain-text
+  order note, then continue to PayPal.
 - PayPal only. No card forms, no card fields and no payment scripts.
-- Footer: All Rights Reserved line, private preview note, Freebuff referral link and
-  sign out.
+- Footer: All Rights Reserved line, private preview note, Freebuff referral link
+  and sign out.
+
+## What this hub can replace
+
+The hub carries the content of these preview sites, so they can be unpublished
+once Connor says yes:
+
+- Bingerforge Studio Shop T-661 (private) — this site's own preview slot.
+- Bingerforge Mini Fig Shop T-661 (private) — the earlier T-661 shop preview in
+  the forge project.
+- Bingerforge Studios Launch T-557 (private) — only after the Links section is
+  checked signed in, or keep it up as the host of the six in-site prototype
+  pages (Portal Chamber 2, Crash Mania, Convoy Leap, Aetherfall, the one-shot
+  arcade and the Studio Tools page).
+
+The Flikk Minis, Flikk Chess, Rust Rally, Rust Rally Rumble, Belfry, Forge
+Playground, Portal Web, HTML5 Game Ports, Aetherfall & One-shot Arcade and the
+Dev Blog previews are linked from the hub and must stay published.
 
 ## Private preview only
 
@@ -61,6 +88,8 @@ Starter values to confirm before a real sale:
   `assets/index.html`.
 - Digital picks: the wallpaper pack ($6, emailed after payment) and the tip jar
   ($3, $5, $10, $20). Neither needs stock or shipping.
+- Links: the 18 launcher links live in the Links section of `assets/index.html`.
+  `tests/site.test.mjs` pins every name, group and URL.
 
 ## Build, test, local preview
 
@@ -82,7 +111,8 @@ auth-gated Worker deployed from `sites.manifest.json`.
 - `site.js` signed-in handler: 401 sign-in page, private headers, `/api/me`.
 - `worker.js` auth wrapper with Sign in with Freebuff, bundled to `dist/worker.js`.
 - `sites.manifest.json` deploy manifest for the preview environment.
-- `tests/` node:test checks for the shop logic, the Worker gate, the page and the pack.
+- `tests/` node:test checks for the shop logic, the Worker gate, the page, the
+  hub nav, the Links section and the pack.
 - `scripts/make-wallpapers.mjs` builds the Flikk Series 1 Wallpaper Pack into
   `pack/` with no dependencies: six 1920x1080 PNGs and a zip. `pack/` is ignored
   by git and is not uploaded with the site. `npm run pack` (also run by `npm test`)
