@@ -1,12 +1,26 @@
-// Bingerforge Studio Shop — the signed-in site handler.
-// Every page, asset and API route needs a signed-in Freebuff user.
-// The auth wrapper in worker.js handles /auth/freebuff/* before this runs.
+// Bingerforge Studio hub — request handlers.
+//
+// createPublicHandler serves the public hub in production: no sign-in, the
+// static assets, and a live /config.js built from the PAYPAL_LINK secret.
+// createSiteHandler keeps the Sign in with Freebuff gate for a private
+// preview environment that has the auth env vars set.
 
-const BASE_HEADERS = {
+import { SHOP_CONFIG } from './assets/config.js'
+import { parsePayPalLink } from './assets/shop.js'
+
+const CONFIG_PATH = '/config.js'
+
+const PRIVATE_HEADERS = {
   'Cache-Control': 'private, no-store',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'same-origin',
+}
+
+const PUBLIC_HEADERS = {
+  'X-Robots-Tag': 'noindex, nofollow, noarchive',
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
 }
 
 const PAGE_CSP = [
@@ -15,7 +29,7 @@ const PAGE_CSP = [
   "style-src 'self'",
   "img-src 'self' data:",
   "connect-src 'self'",
-  "form-action 'self'",
+  "form-action 'none'",
   "base-uri 'none'",
 ].join('; ')
 
@@ -63,6 +77,67 @@ export function loginPage(returnPath = '/') {
 </html>`
 }
 
+/** The live shop settings: repo config plus the PAYPAL_LINK secret when valid. */
+export function shopConfig(env) {
+  const raw = env && typeof env.PAYPAL_LINK === 'string' ? env.PAYPAL_LINK.trim() : ''
+  const link = parsePayPalLink(raw) ? raw : ''
+  return { ...SHOP_CONFIG, PAYPAL_LINK: link }
+}
+
+/** Browser module for /config.js, built at request time from the environment. */
+export function configJs(env) {
+  return `export const SHOP_CONFIG = ${JSON.stringify(shopConfig(env), null, 2)}\n`
+}
+
+function configResponse(env, baseHeaders) {
+  return new Response(configJs(env), {
+    status: 200,
+    headers: {
+      ...baseHeaders,
+      'Cache-Control': 'no-store',
+      'Content-Type': 'text/javascript; charset=utf-8',
+    },
+  })
+}
+
+function methodNotAllowed(baseHeaders) {
+  return new Response(null, { status: 405, headers: { ...baseHeaders, Allow: 'GET, HEAD' } })
+}
+
+function isConfigRead(request, url) {
+  return url.pathname === CONFIG_PATH && (request.method === 'GET' || request.method === 'HEAD')
+}
+
+/** Public production handler: every visitor gets the hub, with no sign-in. */
+export function createPublicHandler() {
+  return async (request, env) => {
+    const url = new URL(request.url)
+
+    if (url.pathname === CONFIG_PATH) {
+      if (!isConfigRead(request, url)) return methodNotAllowed(PUBLIC_HEADERS)
+      return configResponse(env, PUBLIC_HEADERS)
+    }
+
+    if (url.pathname.startsWith('/api/')) {
+      return Response.json(
+        { error: 'Not found' },
+        { status: 404, headers: { ...PUBLIC_HEADERS, 'Cache-Control': 'no-store' } },
+      )
+    }
+
+    const res = await env.ASSETS.fetch(request)
+    const headers = new Headers(res.headers)
+    for (const [name, value] of Object.entries(PUBLIC_HEADERS)) headers.set(name, value)
+    const type = (headers.get('Content-Type') || '').toLowerCase()
+    if (type.includes('text/html')) {
+      headers.set('Content-Security-Policy', PAGE_CSP)
+      headers.set('Cache-Control', 'public, max-age=0, must-revalidate')
+    }
+    return new Response(res.body, { status: res.status, headers })
+  }
+}
+
+/** Private preview handler: Sign in with Freebuff is required for everything. */
 export function createSiteHandler(auth) {
   return auth.wrap(async (request, env) => {
     const url = new URL(request.url)
@@ -73,29 +148,34 @@ export function createSiteHandler(auth) {
         return new Response(loginPage(localReturnPath(url)), {
           status: 401,
           headers: {
-            ...BASE_HEADERS,
+            ...PRIVATE_HEADERS,
             'Content-Type': 'text/html; charset=utf-8',
             'Content-Security-Policy': LOGIN_CSP,
           },
         })
       }
-      return Response.json({ error: 'Sign in required' }, { status: 401, headers: { ...BASE_HEADERS } })
+      return Response.json({ error: 'Sign in required' }, { status: 401, headers: { ...PRIVATE_HEADERS } })
+    }
+
+    if (url.pathname === CONFIG_PATH) {
+      if (!isConfigRead(request, url)) return methodNotAllowed(PRIVATE_HEADERS)
+      return configResponse(env, PRIVATE_HEADERS)
     }
 
     if (url.pathname === '/api/me') {
       if (request.method !== 'GET') {
-        return Response.json({ error: 'Method not allowed' }, { status: 405, headers: { ...BASE_HEADERS, Allow: 'GET' } })
+        return Response.json({ error: 'Method not allowed' }, { status: 405, headers: { ...PRIVATE_HEADERS, Allow: 'GET' } })
       }
-      return Response.json({ user }, { headers: { ...BASE_HEADERS } })
+      return Response.json({ user }, { headers: { ...PRIVATE_HEADERS } })
     }
 
     if (url.pathname.startsWith('/api/')) {
-      return Response.json({ error: 'Not found' }, { status: 404, headers: { ...BASE_HEADERS } })
+      return Response.json({ error: 'Not found' }, { status: 404, headers: { ...PRIVATE_HEADERS } })
     }
 
     const res = await env.ASSETS.fetch(request)
     const headers = new Headers(res.headers)
-    for (const [name, value] of Object.entries(BASE_HEADERS)) headers.set(name, value)
+    for (const [name, value] of Object.entries(PRIVATE_HEADERS)) headers.set(name, value)
     const type = (headers.get('Content-Type') || '').toLowerCase()
     if (type.includes('text/html')) headers.set('Content-Security-Policy', PAGE_CSP)
     return new Response(res.body, { status: res.status, headers })
