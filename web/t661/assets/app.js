@@ -39,7 +39,6 @@ const ui = {
   orderHelp: $('order-help'),
   orderStatus: $('order-status'),
   shippingLine: $('shipping-line'),
-  signedInUser: $('signed-in-user'),
 }
 
 const KIND_LABEL = { fig: 'made to order', pack: 'digital', tip: 'tip' }
@@ -60,7 +59,7 @@ function announce(message) {
 
 function setCheckoutState(totalCents) {
   if (ui.shopMode && ui.shopModeText) {
-    ui.shopModeText.textContent = placeholder ? 'Preview mode — payments off' : 'PayPal checkout on'
+    ui.shopModeText.textContent = placeholder ? 'PayPal checkout off' : 'PayPal checkout on'
     ui.shopMode.classList.toggle('is-live', !placeholder)
   }
   if (ui.previewOff) ui.previewOff.hidden = !placeholder
@@ -70,7 +69,7 @@ function setCheckoutState(totalCents) {
     if (ui.paypalOff) {
       ui.paypalOff.hidden = false
       ui.paypalOff.disabled = true
-      ui.paypalOff.textContent = 'Payments off — preview'
+      ui.paypalOff.textContent = 'Payments off'
     }
     if (ui.paypalLink) {
       ui.paypalLink.hidden = true
@@ -235,26 +234,6 @@ if (ui.copyNote) {
   })
 }
 
-async function showSignedInUser() {
-  if (!ui.signedInUser) return
-  try {
-    const res = await fetch('/api/me', {
-      headers: { accept: 'application/json' },
-      credentials: 'same-origin',
-    })
-    if (!res.ok) return
-    const data = await res.json()
-    const user = data && data.user
-    if (!user) return
-    const name = typeof user.name === 'string' ? user.name.trim() : ''
-    const email = typeof user.email === 'string' ? user.email.trim() : ''
-    ui.signedInUser.textContent = `Signed in as ${name || email || 'Freebuff user'}`
-    ui.signedInUser.hidden = false
-  } catch {
-    // Display only. The server still gates every request.
-  }
-}
-
 function initHubNav() {
   const navLinks = Array.from(document.querySelectorAll('[data-hub-nav]'))
   if (navLinks.length === 0) return
@@ -310,4 +289,3 @@ function initHubNav() {
 
 render()
 initHubNav()
-showSignedInUser()
