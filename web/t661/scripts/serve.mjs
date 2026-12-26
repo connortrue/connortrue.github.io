@@ -1,4 +1,4 @@
-// Local static preview only. The real preview is the auth-gated Worker on Sites.
+// Local static preview only. The real site is the Worker on Sites.
 import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'

@@ -1,18 +1,12 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// BINGERFORGE STUDIO — SETTINGS CONNOR FILLS IN BEFORE A REAL SALE
+// BINGERFORGE STUDIO — SHOP SETTINGS
 //
 // PAYPAL_LINK
-//   Paste your PayPal.me link here, for example:
-//       PAYPAL_LINK: 'https://paypal.me/YourName',
-//   The shop adds the order total to a PayPal.me link, like
-//   https://paypal.me/YourName/19.99USD, so the buyer sees the exact amount.
-//   A full https://www.paypal.com/... payment link also works; it opens as-is
-//   and the buyer checks the order total shown on the page.
-//
-//   Leave it as '' to stay in placeholder mode. Placeholder mode cannot take
-//   money: the checkout button stays off and no payment link is built.
-//   Only https links on paypal.com or paypal.me are accepted. No card details
-//   are ever collected on this site.
+//   Keep this '' in the repo. The live link comes from the Worker secret
+//   PAYPAL_LINK (Sites → Secrets); the Worker serves it at /config.js.
+//   With '' the shop stays in placeholder mode: no payment link is built and
+//   the checkout button stays off. Only https links on paypal.com or
+//   paypal.me are accepted. No card details are ever collected on this site.
 //
 // SHIPPING_INCLUDED
 //   Shows the US shipping line in the order box only when set to true.
