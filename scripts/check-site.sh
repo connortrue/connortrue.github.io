@@ -81,5 +81,13 @@ C('LIVE-STATUS says og.png is on branch and on main after merge, 404 until deplo
 C('LICENSE keeps All Rights Reserved','all rights reserved' in l.lower());C('LICENSE scopes CC BY 4.0 to blog posts','CC BY 4.0' in l and 'blog posts' in l)
 C('README states the licence rule','All Rights Reserved' in r and 'CC BY 4.0' in r);C('home states the licence rule','All Rights Reserved' in h and 'CC BY 4.0' in h)
 C('blog post keeps CC BY 4.0 for the writing','Text of this post: Copyright (c) 2026 Connor True, licensed under' in b)
+t=open('terms/index.html').read();pv=open('privacy/index.html').read()
+for name,doc,heading in [('terms',t,'Terms of Service'),('privacy',pv,'Privacy Policy')]:
+ C(f'{name} page has the heading and effective date 2026-12-26',heading in doc and 'Effective date: December 26, 2026' in doc)
+ C(f'{name} page links back to the site header and footer',doc.count('href="/projects/"')>=1 and 'href="/terms/"' in doc and 'href="/privacy/"' in doc)
+ C(f'{name} page has the contact email','mailto:connor.true.94@gmail.com' in doc)
+C('home footer links both policy pages','href="/terms/"' in h and 'href="/privacy/"' in h)
+C('sitemap lists terms and privacy with lastmod 2026-12-26',lm.get('https://connortrue.github.io/terms/')=='2026-12-26' and lm.get('https://connortrue.github.io/privacy/')=='2026-12-26')
+C('policy pages keep the site origin and no church language',not re.search(r'church|faith|jesus|god\b|bible|pray',(t+pv).lower()))
 sys.exit(1 if F else 0)
 PY
