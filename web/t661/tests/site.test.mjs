@@ -29,52 +29,11 @@ function attr(tag, name) {
   return m ? m[1] : ''
 }
 
-const MINIS_URL = 'https://minifig-idler-t-659-private-2gdy7i-preview.freebuff.site'
-const CHESS_URL = 'https://flikk-chess-t-634-private-vzynvh-preview.freebuff.site'
+const MINIS_URL = 'https://minifig-idler-t-659-private-2gdy7i.freebuff.site'
 const REF_URL = 'https://freebuff.com/?ref=ref-73635b0c-3f75-4d77-8998-00a740d82abc'
 
-// The 18 launcher links from the launch site (T-557), in their five groups and order.
-// Pages that lived on the launch site point at its live preview so they keep working.
-const LINKS_BASE = 'https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site'
-const PORTS_BASE = 'https://forge-html5-ports-t-540-private-60qv5y-preview.freebuff.site'
-const LAUNCHER_GROUPS = [
-  [
-    'Games',
-    [
-      ['Rust Rally', 'https://rust-rally-private-lgoq7e-preview.freebuff.site'],
-      ['Rust Rally Rumble (RRR)', 'https://rust-rally-rumble-t-547-private-hjxd03-preview.freebuff.site'],
-      ['Belfry', 'https://belfry-private-d6demx-preview.freebuff.site'],
-      ['Belfry 2D expanded', 'https://pv-129be6ddeb7f-agent37-659a5e2f-8cb2-4597-bb51-8dec3c055904.freebuff.site/'],
-      ['Forge Playground', 'https://forge-playground-private-52jkwa-preview.freebuff.site'],
-      ['Portal Web', 'https://portal-web-t-509-private-7x2lly-preview.freebuff.site'],
-      ['Portal Chamber 2', `${LINKS_BASE}/play/portal-chamber-2/`],
-      ['Crash Mania', `${LINKS_BASE}/play/crash-mania/`],
-      ['Convoy Leap', `${LINKS_BASE}/play/convoy-leap/`],
-      ['Aetherfall', `${LINKS_BASE}/play/everything-game/`],
-    ],
-  ],
-  [
-    'Ports',
-    [
-      ['HTML5 Game Ports', PORTS_BASE],
-      ['Slate Shift', `${PORTS_BASE}/play/slate-shift.html`],
-      ['Ember Edge', `${PORTS_BASE}/play/ember-edge.html`],
-      ['Belfry town layer', `${PORTS_BASE}/play/belfry.html`],
-    ],
-  ],
-  [
-    'Arcade',
-    [
-      ['One-shot arcade', `${LINKS_BASE}/arcade/`],
-      ['Combined Aetherfall & One-shot Arcade preview', 'https://aetherfall-oneshot-arcade-private-xfpd5l-preview.freebuff.site'],
-    ],
-  ],
-  ['Tools', [['Studio Tools', `${LINKS_BASE}/sites/studio-tools/`]]],
-  ['Blogs', [['Bingerforge Dev Blog', 'https://bingerforge-dev-blog-t-553-private-9llq88-preview.freebuff.site']]],
-]
-const LAUNCHER_LINKS = LAUNCHER_GROUPS.flatMap(([, links]) => links)
 
-test('private preview markers and no public indexing', () => {
+test('public page keeps noindex markers and carries no tracking', () => {
   assert.match(html, /<meta name="robots" content="noindex, nofollow, noarchive" \/>/)
   assert.equal(robotsTxt.trim(), 'User-agent: *\nDisallow: /')
   assert.doesNotMatch(html, /rel="canonical"|og:url|sitemap/i)
@@ -93,45 +52,49 @@ test('page is self-contained with no third-party fonts, scripts or images', () =
   assert.doesNotMatch(css, /@import|url\(\s*['"]?https?:/i)
 })
 
-test('payments start in placeholder mode and cannot take money', () => {
+test('the PayPal link stays out of the repo and payments start off without it', () => {
+  // The repo copy is placeholder only. The Worker reads PAYPAL_LINK as a
+  // secret and serves it at /config.js, so no link is committed.
   assert.match(configJs, /PAYPAL_LINK:\s*''/)
-  assert.match(html, /Preview mode — payments off/)
-  assert.match(
-    html,
-    /Payments are off in this preview\. This shop cannot take money until the studio sets its PayPal link\./,
-  )
-  assert.match(html, /<button[^>]*id="paypal-off"[^>]*disabled/)
+  assert.match(html, /<span id="shop-mode-text">PayPal checkout on<\/span>/)
+  assert.match(html, /<p class="preview-off" id="preview-off">\s*Payments are off right now\.\s*<\/p>/)
+  assert.match(html, /<button[^>]*id="paypal-off"[^>]*disabled>Payments off<\/button>/)
   assert.doesNotMatch(html, /href="https?:\/\/(?:www\.)?paypal\./i)
   assert.doesNotMatch(html, /paypal\.me/i)
+  assert.doesNotMatch(configJs, /PAYPAL_LINK:\s*'https?:/i)
   assert.doesNotMatch(html, /<input\b|<textarea\b|<select\b/i)
-  const forms = [...html.matchAll(/<form\b[^>]*>/g)].map((m) => m[0])
-  assert.equal(forms.length, 1)
-  assert.match(forms[0], /method="post"/)
-  assert.match(forms[0], /action="\/auth\/freebuff\/signout"/)
+  assert.doesNotMatch(html, /<form\b/i)
+  assert.doesNotMatch(html, /\/auth\/|\/api\//)
   assert.doesNotMatch(text, /\bCVV\b|\bCVC\b|card number|credit card/i)
   assert.match(text, /PayPal only — no card details are entered on this site\./)
 })
 
-test('Flikk lineup cards have one Play link each and the hub carries only its own external links', () => {
-  assert.equal(html.split(MINIS_URL).length - 1, 1)
-  assert.equal(html.split(CHESS_URL).length - 1, 1)
+test('Games: Flikk Minis has the one Play link and Flikk Chess shows Coming soon with no link', () => {
+  assert.equal(html.split(MINIS_URL).length - 1, 2, 'Flikk Minis is linked once in Games and once in Links')
+  assert.equal((html.match(/class="btn btn-primary btn-play"/g) || []).length, 1, 'only one Play button')
   assert.match(
     html,
     new RegExp(`<a\\s+class="btn btn-primary btn-play"\\s+href="${MINIS_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"\\s+target="_blank"\\s+rel="noopener noreferrer"`),
   )
-  assert.match(
-    html,
-    new RegExp(`<a\\s+class="btn btn-primary btn-play"\\s+href="${CHESS_URL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"\\s+target="_blank"\\s+rel="noopener noreferrer"`),
-  )
   assert.match(html, /Mini fig idle game[\s\S]{0,200}Flikk Minis/)
   assert.match(html, /PS1-style chess game[\s\S]{0,200}Flikk Chess/)
-  assert.match(text, /Play Flikk Minis/)
-  assert.match(text, /Play Flikk Chess/)
-  assert.match(text, /Private preview · Sign in with Freebuff/)
+  assert.match(html, /aria-label="Play Flikk Minis \(opens in a new tab\)"/)
+  const gamesText = html
+    .slice(html.indexOf('<section id="games"'), html.indexOf('<section id="shop"'))
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+  assert.match(gamesText, /Play Flikk Minis/)
+  assert.doesNotMatch(gamesText, /Play Flikk Chess/)
+  assert.equal((text.match(/Opens in a new tab/g) || []).length, 1)
+  assert.ok(html.includes('<li><span>Flikk Chess</span><span class="badge badge-amber">Soon</span></li>'), 'memory card marks Chess as Soon')
+  const chessCard = (html.match(/<article class="card game-card" aria-labelledby="game-chess-title">[\s\S]*?<\/article>/) || [''])[0]
+  assert.ok(chessCard.length > 0, 'chess card exists')
+  assert.match(chessCard, /<p class="game-status"><span class="dot" aria-hidden="true"><\/span>Coming soon<\/p>/)
+  assert.doesNotMatch(chessCard, /<a\b|href=|btn-play|Play Flikk Chess/i, 'chess card has no link and no Play button')
+  // No private preview URL or old launcher link is left anywhere on the public page.
+  assert.doesNotMatch(html, /-preview\.freebuff\.site|flikk-chess|rust-rally|belfry|forge-playground|portal-web|bingerforge-studios-launch|forge-html5-ports|aetherfall-oneshot|bingerforge-dev-blog/i)
   const external = [...html.matchAll(/<a\b[^>]*href="(https?:\/\/[^"]+)"/g)].map((m) => m[1]).sort()
-  const expected = [CHESS_URL, REF_URL, MINIS_URL, ...LAUNCHER_LINKS.map(([, url]) => url)].sort()
-  assert.equal(external.length, 21)
-  assert.deepEqual(external, expected)
+  assert.deepEqual(external, [MINIS_URL, MINIS_URL, REF_URL].sort())
 })
 
 test('the hub has a top nav with four tabs and four sections in nav order', () => {
@@ -162,7 +125,7 @@ test('the hub has a top nav with four tabs and four sections in nav order', () =
   assert.match(home, /href="#links"/)
   // Games comes before Shop, and Shop still holds the six figs, set card and order tray.
   const games = html.slice(html.indexOf('<section id="games"'), html.indexOf('<section id="shop"'))
-  assert.equal((games.match(/class="btn btn-primary btn-play"/g) || []).length, 2)
+  assert.equal((games.match(/class="btn btn-primary btn-play"/g) || []).length, 1)
   const shop = html.slice(html.indexOf('<section id="shop"'), html.indexOf('<section id="links"'))
   assert.equal((shop.match(/<article class="card fig-card"/g) || []).length, 6)
   assert.ok(shop.includes('id="set"'))
@@ -225,7 +188,7 @@ test('two digital picks need no printing or shipping', () => {
   ])
 })
 
-test('Links section carries the 18 launcher links in five groups', () => {
+test('Links section lists only public sites and never a private preview', () => {
   const start = html.indexOf('<section id="links"')
   const end = html.indexOf('<footer class="site-footer">')
   assert.ok(start > 0 && end > start, 'links section sits before the footer')
@@ -233,23 +196,20 @@ test('Links section carries the 18 launcher links in five groups', () => {
   const groups = [
     ...linksHtml.matchAll(/<section class="card link-group[^"]*" aria-labelledby="link-group-([a-z]+)-title">[\s\S]*?<\/section>/g),
   ].map((m) => m[0])
-  assert.equal(groups.length, 5)
-  LAUNCHER_GROUPS.forEach(([label, links], i) => {
-    const group = groups[i]
-    assert.ok(group.includes(`id="link-group-${label.toLowerCase()}-title">${label}</h3>`), `${label} heading`)
-    const anchors = [
-      ...group.matchAll(
-        /<a class="hub-link" href="([^"]+)" target="_blank" rel="noopener noreferrer">[\s\S]*?<span class="hub-link-name">([^<]+?) <span class="go"/g,
-      ),
-    ].map((m) => [m[2].replace(/&amp;/g, '&'), m[1]])
-    assert.deepEqual(anchors, links, `${label} links keep their names, URLs and order`)
-  })
-  assert.equal(groups.reduce((n, group) => n + (group.match(/class="hub-link"/g) || []).length, 0), 18)
-  assert.equal(linksHtml.split('target="_blank" rel="noopener noreferrer"').length - 1, 18)
-  for (const [name, url] of LAUNCHER_LINKS) {
-    assert.match(url, /^https:\/\/[a-z0-9.-]+\.freebuff\.site(\/|$)/, `${name} URL`)
-    assert.equal(html.split(`href="${url.replace(/&/g, '&amp;')}"`).length - 1, 1, `one link to ${url}`)
-  }
+  assert.equal(groups.length, 1, 'one public link group')
+  const group = groups[0]
+  assert.ok(group.includes('id="link-group-games-title">Games</h3>'), 'Games heading')
+  const anchors = [
+    ...group.matchAll(
+      /<a class="hub-link" href="([^"]+)" target="_blank" rel="noopener noreferrer">[\s\S]*?<span class="hub-link-name">([^<]+?) <span class="go"/g,
+    ),
+  ].map((m) => [m[2].replace(/&amp;/g, '&'), m[1]])
+  assert.deepEqual(anchors, [['Flikk Minis', MINIS_URL]])
+  assert.equal(linksHtml.split('class="hub-link"').length - 1, 1, 'one public studio link')
+  assert.deepEqual([...linksHtml.matchAll(/href="([^"]+)"/g)].map((m) => m[1]), [MINIS_URL])
+  // No link on the page goes to a private preview, a sign-in path or an old launcher site.
+  assert.doesNotMatch(linksHtml, /-preview\.|private-[a-z0-9]+-preview|\/auth\/|\/signin|\/login/i)
+  assert.doesNotMatch(text, /Opens in a new tab[\s\S]{0,80}Opens in a new tab/)
 })
 
 test('set pricing is on the page: $59.99 full set and the set rule for any size', () => {
@@ -310,8 +270,8 @@ test('footer carries the referral link and All Rights Reserved', () => {
   assert.match(footer, /rel="noopener"/)
   assert.match(footer, /All Rights Reserved/)
   assert.match(footer, /© 2026 Connor True/)
-  assert.match(footer, /Private preview\. Sign in required\. Not indexed\./)
-  assert.match(footer, /action="\/auth\/freebuff\/signout"/)
+  assert.doesNotMatch(footer, /private|preview|sign in|sign out|not indexed|\/auth\//i)
+  assert.doesNotMatch(html, /\/auth\/|\/api\//)
   for (const rel of [
     '../assets/index.html',
     '../assets/config.js',
@@ -324,6 +284,16 @@ test('footer carries the referral link and All Rights Reserved', () => {
   ]) {
     assert.doesNotMatch(read(rel), /\bCC BY\b/i, `${rel} must not claim CC BY`)
   }
+})
+
+test('no-login rule: no sign-in prompt, login button, account form or gate on the public page', () => {
+  assert.doesNotMatch(
+    text,
+    /\b(sign[ -]?in|signin|sign[ -]?up|signup|log[ -]?in|login|logout|account|accounts|register|password|username)\b/i,
+  )
+  assert.doesNotMatch(html, /<form\b|<input\b|<textarea\b|<select\b/i)
+  assert.doesNotMatch(html + appJs, /\/auth\/|\/login\b|\/signin|\/oidc|FREEBUFF_|createFreebuffAuth|signInWith/i)
+  assert.doesNotMatch(appJs, /\bfetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie/i)
 })
 
 test('page copy is plain, clean and says nothing about other projects or tickets outside Links', () => {
@@ -353,8 +323,10 @@ test('page copy is plain, clean and says nothing about other projects or tickets
   assert.match(coreText, /small-town grit/i)
   assert.match(coreText, /PS1-era/i)
   assert.match(coreText, /Serious about games/i)
-  assert.match(linksText, /Rust Rally/)
-  assert.match(linksText, /Bingerforge Dev Blog/)
+  assert.match(linksText, /Flikk Minis/)
+  assert.doesNotMatch(linksText, /rust rally|belfry|aetherfall|dev blog|portal|arcade|studio tools/i)
+  assert.doesNotMatch(text, /\bprivate\b|\bpreview\b|sign in|sign out|sign-in|not indexed/i, 'public copy has no private notes')
+  assert.doesNotMatch(appJs, /\/api\/|signedIn|signed-in/, 'no auth API calls in the public script')
 })
 
 test('page structure, ids and local assets are consistent', () => {
@@ -417,7 +389,7 @@ test('build output, manifest and docs are present', () => {
   assert.match(pkg.scripts.test, /node --test/)
   assert.match(pkg.scripts.pretest, /npm run build/)
   assert.ok(existsSync(path('../package-lock.json')), 'package-lock.json is committed')
-  for (const needle of ['PAYPAL_LINK', 'placeholder mode', 'All Rights Reserved', 'private preview', 'Sign in with Freebuff']) {
+  for (const needle of ['PAYPAL_LINK', 'placeholder mode', 'All Rights Reserved', 'public hub', 'sign-in gate']) {
     assert.match(readme, new RegExp(needle, 'i'), `README covers ${needle}`)
   }
 })
