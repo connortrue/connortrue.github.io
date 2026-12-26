@@ -255,5 +255,59 @@ async function showSignedInUser() {
   }
 }
 
+function initHubNav() {
+  const navLinks = Array.from(document.querySelectorAll('[data-hub-nav]'))
+  if (navLinks.length === 0) return
+  const sections = navLinks
+    .map((link) => document.getElementById(link.dataset.hubNav))
+    .filter((section) => section !== null)
+  if (sections.length === 0) return
+
+  function setActive(id) {
+    for (const link of navLinks) {
+      const on = link.dataset.hubNav === id
+      link.classList.toggle('is-active', on)
+      if (on) link.setAttribute('aria-current', 'true')
+      else link.removeAttribute('aria-current')
+    }
+  }
+
+  function currentId() {
+    const doc = document.documentElement
+    if (window.innerHeight + window.scrollY >= doc.scrollHeight - 2) {
+      return sections[sections.length - 1].id
+    }
+    const line = window.scrollY + Math.min(window.innerHeight * 0.35, 260)
+    let active = sections[0].id
+    for (const section of sections) {
+      const top = section.getBoundingClientRect().top + window.scrollY
+      if (top <= line) active = section.id
+    }
+    return active
+  }
+
+  let ticking = false
+  function update() {
+    setActive(currentId())
+  }
+  function onScroll() {
+    if (ticking) return
+    ticking = true
+    window.requestAnimationFrame(() => {
+      ticking = false
+      update()
+    })
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true })
+  window.addEventListener('resize', onScroll, { passive: true })
+  window.addEventListener('hashchange', update)
+  for (const link of navLinks) {
+    link.addEventListener('click', () => setActive(link.dataset.hubNav))
+  }
+  update()
+}
+
 render()
+initHubNav()
 showSignedInUser()
