@@ -6,10 +6,10 @@
     <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#0b1020" />
-    <title>Bingerforge — small-town games with PS1 grit</title>
+    <title>Bingerforge — small-town games, minis and studio links</title>
     <meta
       name="description"
-      content="Bingerforge is a small game studio with small-town grit and a PS1-era heart. Meet the Flikk lineup and shop Series 1: Small Town Grit minis, made to order."
+      content="Bingerforge is a small game studio with small-town grit and a PS1-era heart. Play the Flikk lineup, shop Series 1: Small Town Grit minis, and open every studio preview from one hub."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="stylesheet" href="/styles.css" />
@@ -31,64 +31,68 @@
           </svg>
           <span>Bingerforge</span>
         </a>
-        <nav class="site-nav" aria-label="Main">
-          <a href="#games">Games</a>
-          <a href="#shop">Shop</a>
-          <a href="#about">Studio</a>
-          <a href="#order">Order</a>
+        <nav class="site-nav hub-tabs" aria-label="Main">
+          <a href="#home" data-hub-nav="home" class="is-active" aria-current="true">Home</a>
+          <a href="#games" data-hub-nav="games">Games</a>
+          <a href="#shop" data-hub-nav="shop">Shop</a>
+          <a href="#links" data-hub-nav="links">Links</a>
         </nav>
       </div>
     </header>
 
     <main id="main" class="wrap" tabindex="-1">
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-copy">
-          <p class="eyebrow">Bingerforge Studio · Small town · PS1 era</p>
-          <h1 id="hero-title">Saturday-morning games, built with <span class="hl">small-town grit.</span></h1>
-          <p class="lead">
-            Bingerforge is a small game studio with a PS1-era heart. Chunky shapes, warm colors and honest rules. Games and little
-            collectible figures, made one at a time.
-          </p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#games">See the Flikk lineup</a>
-            <a class="btn btn-ghost" href="#shop">Visit the shop</a>
+      <section id="home" class="hub-section" aria-labelledby="hero-title">
+        <div class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Bingerforge Studio · Home · Small town · PS1 era</p>
+            <h1 id="hero-title">Saturday-morning games, built with <span class="hl">small-town grit.</span></h1>
+            <p class="lead">
+              Bingerforge is a small game studio with a PS1-era heart. Chunky shapes, warm colors and honest rules. Play the games, shop
+              the minis, and open every studio preview from one place.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#games">See the Flikk lineup</a>
+              <a class="btn btn-ghost" href="#shop">Visit the shop</a>
+              <a class="btn btn-ghost" href="#links">Open the links</a>
+            </div>
           </div>
+
+          <aside class="card hero-card" aria-label="Studio memory card">
+            <div class="mc-head">
+              <span class="mc-slot">Slot 1</span>
+              <span>Studio memory card</span>
+            </div>
+            <div class="mc-blocks" aria-hidden="true">
+              <span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <ul class="mc-list">
+              <li><span>Flikk Minis</span><span class="badge badge-mint">Preview</span></li>
+              <li><span>Flikk Chess</span><span class="badge badge-mint">Preview</span></li>
+              <li><span>Series 1 minis</span><span class="badge badge-amber">Shop</span></li>
+              <li><span>Studio links</span><span class="badge badge-mint">Links</span></li>
+            </ul>
+            <p class="mc-note">Two games in private preview. Six minis on the bench. One hub for the whole studio.</p>
+          </aside>
         </div>
 
-        <aside class="card hero-card" aria-label="Studio memory card">
-          <div class="mc-head">
-            <span class="mc-slot">Slot 1</span>
-            <span>Studio memory card</span>
+        <div id="about" class="section" aria-labelledby="about-title">
+          <p class="eyebrow">01 · The studio</p>
+          <h2 id="about-title">Small town. Low polygons. Serious about games.</h2>
+          <div class="prose">
+            <p>
+              Bingerforge runs on small-town habits: get up early, fix what breaks, finish what you started. The games look back to the
+              PS1 era, when polygons were chunky, colors were bold, and a game had to be fun before it was anything else.
+            </p>
+            <p>
+              Serious about games does not mean gloomy. It means the controls feel right, the rules are honest, and what you buy is what
+              you get. Flikk is the games label. Everything in it is clean, plain-spoken fun for any player.
+            </p>
           </div>
-          <div class="mc-blocks" aria-hidden="true">
-            <span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <ul class="mc-list">
-            <li><span>Flikk Minis</span><span class="badge badge-mint">Preview</span></li>
-            <li><span>Flikk Chess</span><span class="badge badge-mint">Preview</span></li>
-            <li><span>Series 1 minis</span><span class="badge badge-amber">Shop</span></li>
-          </ul>
-          <p class="mc-note">Two games in private preview. Six minis on the bench. One small studio.</p>
-        </aside>
-      </section>
-
-      <section id="about" class="section" aria-labelledby="about-title">
-        <p class="eyebrow">01 · The studio</p>
-        <h2 id="about-title">Small town. Low polygons. Serious about games.</h2>
-        <div class="prose">
-          <p>
-            Bingerforge runs on small-town habits: get up early, fix what breaks, finish what you started. The games look back to the
-            PS1 era, when polygons were chunky, colors were bold, and a game had to be fun before it was anything else.
-          </p>
-          <p>
-            Serious about games does not mean gloomy. It means the controls feel right, the rules are honest, and what you buy is what
-            you get. Flikk is the games label. Everything in it is clean, plain-spoken fun for any player.
-          </p>
         </div>
       </section>
 
-      <section id="games" class="section" aria-labelledby="games-title">
-        <p class="eyebrow">02 · The Flikk lineup</p>
+      <section id="games" class="section hub-section" aria-labelledby="games-title">
+        <p class="eyebrow">02 · Games · The Flikk lineup</p>
         <h2 id="games-title">Two games in private preview.</h2>
         <p class="section-lead">
           Both are playable now in a private preview. The links open a sign-in page first: sign in with Freebuff to play.
@@ -205,7 +209,7 @@
         </div>
       </section>
 
-      <section id="shop" class="section" aria-labelledby="shop-title">
+      <section id="shop" class="section hub-section" aria-labelledby="shop-title">
         <p class="eyebrow">03 · The shop</p>
         <h2 id="shop-title">Series 1: Small Town Grit</h2>
         <p class="section-lead">
@@ -577,6 +581,160 @@
           <noscript>
             <p class="order-fineprint">Adding items and copying the order note need JavaScript. The shop list above still shows every item and price.</p>
           </noscript>
+        </div>
+      </section>
+
+      <section id="links" class="section hub-section" aria-labelledby="links-title">
+        <p class="eyebrow">04 · Links</p>
+        <h2 id="links-title">Studio links</h2>
+        <p class="section-lead">
+          Every live preview and project page in one place, in five groups: Games, Ports, Arcade, Tools and Blogs. Each link opens in a
+          new tab. Project previews need Sign in with Freebuff.
+        </p>
+
+        <div class="link-groups">
+          <section class="card link-group link-group-wide" aria-labelledby="link-group-games-title">
+            <h3 class="link-group-title" id="link-group-games-title">Games</h3>
+            <p class="link-group-note">Engine builds, web previews and playable prototypes.</p>
+            <ul class="link-list link-list-2col">
+              <li>
+                <a class="hub-link" href="https://rust-rally-private-lgoq7e-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Rust Rally <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Private preview · Godot engine racer</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://rust-rally-rumble-t-547-private-hjxd03-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Rust Rally Rumble (RRR) <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Private preview · FlatOut-style demolition derby</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://belfry-private-d6demx-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Belfry <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Private preview · living town and city builder</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://pv-129be6ddeb7f-agent37-659a5e2f-8cb2-4597-bb51-8dec3c055904.freebuff.site/" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Belfry 2D expanded <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Four cities · 20x speed</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://forge-playground-private-52jkwa-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Forge Playground <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Private preview · 3D movement and controller bench</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://portal-web-t-509-private-7x2lly-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Portal Web <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Private preview · Portal-style test chamber</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site/play/portal-chamber-2/" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Portal Chamber 2 <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Playable prototype · chamber two</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site/play/crash-mania/" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Crash Mania <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Playable prototype · demolition racer</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site/play/convoy-leap/" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Convoy Leap <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Playable prototype · first-person truck jump</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site/play/everything-game/" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Aetherfall <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Playable prototype · the everything game</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card link-group" aria-labelledby="link-group-ports-title">
+            <h3 class="link-group-title" id="link-group-ports-title">Ports</h3>
+            <p class="link-group-note">2D canvas ports, one preview plus each port page.</p>
+            <ul class="link-list">
+              <li>
+                <a class="hub-link" href="https://forge-html5-ports-t-540-private-60qv5y-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">HTML5 Game Ports <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Private preview · three playable ports</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://forge-html5-ports-t-540-private-60qv5y-preview.freebuff.site/play/slate-shift.html" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Slate Shift <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Grid puzzle port</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://forge-html5-ports-t-540-private-60qv5y-preview.freebuff.site/play/ember-edge.html" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Ember Edge <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Fixed-arena arcade port</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://forge-html5-ports-t-540-private-60qv5y-preview.freebuff.site/play/belfry.html" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Belfry town layer <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">2D town port</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card link-group" aria-labelledby="link-group-arcade-title">
+            <h3 class="link-group-title" id="link-group-arcade-title">Arcade</h3>
+            <p class="link-group-note">The one-shot browser prototypes.</p>
+            <ul class="link-list">
+              <li>
+                <a class="hub-link" href="https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site/arcade/" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">One-shot arcade <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">All 51 playable prototypes · search and filter</span>
+                </a>
+              </li>
+              <li>
+                <a class="hub-link" href="https://aetherfall-oneshot-arcade-private-xfpd5l-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Combined Aetherfall &amp; One-shot Arcade preview <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Existing combined private preview</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card link-group" aria-labelledby="link-group-tools-title">
+            <h3 class="link-group-title" id="link-group-tools-title">Tools</h3>
+            <p class="link-group-note">Studio build and test scripts.</p>
+            <ul class="link-list">
+              <li>
+                <a class="hub-link" href="https://bingerforge-studios-launch-t-557-private-8e2e6h-preview.freebuff.site/sites/studio-tools/" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Studio Tools <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Project page · no standalone site yet</span>
+                </a>
+              </li>
+            </ul>
+          </section>
+
+          <section class="card link-group" aria-labelledby="link-group-blogs-title">
+            <h3 class="link-group-title" id="link-group-blogs-title">Blogs</h3>
+            <p class="link-group-note">Weekly dev posts.</p>
+            <ul class="link-list">
+              <li>
+                <a class="hub-link" href="https://bingerforge-dev-blog-t-553-private-9llq88-preview.freebuff.site" target="_blank" rel="noopener noreferrer">
+                  <span class="hub-link-name">Bingerforge Dev Blog <span class="go" aria-hidden="true">↗</span></span>
+                  <span class="hub-link-desc">Private preview · weekly dev posts</span>
+                </a>
+              </li>
+            </ul>
+          </section>
         </div>
       </section>
     </main>
