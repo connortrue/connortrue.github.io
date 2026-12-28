@@ -1,7 +1,7 @@
 # LIVE-STATUS.md
 
 Project: connortrue/connortrue.github.io. Branch: main. Live at https://connortrue.github.io/.
-Updated: 2026-12-22.
+Updated: 2026-12-27.
 
 ## Running now
 
@@ -9,7 +9,7 @@ Nothing. No build or deploy is in progress.
 
 ## Last finished
 
-Published the weekly recap for December 15 to 21, 2026, 2026-12-22.
+Published the pal creator working paper at /pal-creator/ (version 1.0, 27 December 2026), 2026-12-27.
 
 ## What is live
 
@@ -19,7 +19,9 @@ Posts published: 4 weekly recaps. feed.xml holds 4 items and /blog/ holds 4 rows
 - Getting Honest Metrics, Testing Small Models, and Cleaning Up the Writing Flow — December 4 to 10, 2026 — /blog/2026-12-04-weekly/
 - Rebuilding After a Reset, Fixing Phone Vision, and Cutting Wasted Work — November 27 to December 3, 2026 — /blog/2026-11-27-weekly/
 
-Sitemap: 7 URLs (home, /blog/, four weekly posts, /projects/).
+Working paper: The pal creator: what we built and how it works — /pal-creator/ — version 1.0, 27 December 2026. Copyright 2026 Connor True. All rights reserved.
+
+Sitemap: 9 URLs (home, /blog/, four weekly posts, /ai-privacy/, /pal-creator/, /projects/).
 
 ## Blocked
 
