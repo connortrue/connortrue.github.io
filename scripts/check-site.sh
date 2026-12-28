@@ -81,5 +81,20 @@ C('LIVE-STATUS says og.png is on branch and on main after merge, 404 until deplo
 C('LICENSE keeps All Rights Reserved','all rights reserved' in l.lower());C('LICENSE scopes CC BY 4.0 to blog posts','CC BY 4.0' in l and 'blog posts' in l)
 C('README states the licence rule','All Rights Reserved' in r and 'CC BY 4.0' in r);C('home states the licence rule','All Rights Reserved' in h and 'CC BY 4.0' in h)
 C('blog post keeps CC BY 4.0 for the writing','Text of this post: Copyright (c) 2026 Connor True, licensed under' in b)
+pages=[]
+for dp,dn,fn in os.walk('.'):
+ dn[:]=[d for d in dn if not d.startswith('.') and d!='node_modules']
+ for n in fn:
+  if n.endswith('.html'):pages.append(os.path.normpath(os.path.join(dp,n)))
+bad=[]
+for fn in sorted(pages):
+ t=open(fn).read();hm=re.search(r'<head[^>]*>(.*?)</head>',t,re.S|re.I)
+ tags=re.findall(r'<meta\b[^>]*\bname=["\']robots["\'][^>]*>',hm.group(1),re.I) if hm else []
+ vals=[]
+ for tag in tags:
+  m=re.search(r'\bcontent=["\']([^"\']*)["\']',tag,re.I)
+  if m:vals+=[v.strip().lower() for v in m.group(1).split(',')]
+ if len(tags)!=1 or 'noarchive' not in vals or 'nosnippet' not in vals:bad.append(fn)
+C('every HTML page has one robots meta tag with noarchive and nosnippet',not bad,', '.join(bad) if bad else f'{len(pages)} pages')
 sys.exit(1 if F else 0)
 PY
