@@ -2,10 +2,9 @@
 
 This is the primary copy of the site, served at the domain root: the home page,
 `/blog/` (four weekly recap posts, one per page at `/blog/YYYY-MM-DD-weekly/`; `/blog/` is the index),
-`/projects/`, `/pal-creator/` (the working paper "The pal creator: what we built
-and how it works", version 1.0, 27 December 2026), `/feed.xml`, `/sitemap.xml`,
-`/robots.txt`, and a `404.html` that GitHub Pages serves for a missing path.
-Static HTML and one stylesheet, no client JavaScript bundle.
+`/projects/`, `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and a `404.html` that
+GitHub Pages serves for a missing path. Static HTML and one stylesheet, no
+client JavaScript bundle.
 
 The freebuff deployment at [connortrue.freebuff.site](https://connortrue.freebuff.site)
 is the secondary copy. Each host names itself in its feed, sitemap, share card and
@@ -26,10 +25,6 @@ blog index and projects page, are licensed under
 CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). This matches
 `LICENSE`: CC BY 4.0 covers only the public writing, and everything else stays
 All Rights Reserved.
-
-The pal creator paper at `/pal-creator/` is not CC BY 4.0. It carries its own
-notice on the page: Copyright 2026 Connor True. All rights reserved. Quoting or
-citing with credit to Connor True is allowed; copying the text whole is not.
 
 ## Analytics
 
