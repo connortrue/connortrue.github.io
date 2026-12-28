@@ -105,5 +105,17 @@ for path in ['/terms/','/privacy/']:
    body=resp.read().decode('utf-8','replace');ok=(resp.status==200 and FOOT in body);d=str(resp.status)
  except Exception as e:d=type(e).__name__
  C(f'{path} returns 200 and contains the footer',ok,d)
+t=open('terms/index.html').read();pv=open('privacy/index.html').read()
+for name,doc,heading in [('terms',t,'Terms of Service'),('privacy',pv,'Privacy Policy')]:
+ C(f'{name} page has the heading and updated date',heading in doc and re.search(r'(Last|First) updated: \d{4}-\d{2}-\d{2}',doc) is not None and 'Effective date: December 26, 2026' not in doc)
+ C(f'{name} page links back to the site header',doc.count('href="/projects/"')>=1 and 'href="/"' in doc)
+ C(f'{name} page has the contact email','mailto:connor.true.94@gmail.com' in doc)
+C('home footer links both policy pages','href="/terms/"' in h and 'href="/privacy/"' in h)
+C('sitemap lists terms and privacy','https://connortrue.github.io/terms/' in s and 'https://connortrue.github.io/privacy/' in s)
+C('policy pages keep the site origin and no church language',not re.search(r'church|faith|jesus|god\b|bible|pray',(t+pv).lower()))
+flat=' '.join(t.split())
+C('terms page has the Pals and pal art section','Pals and pal art' in t and 'Bingerforge Studios owns every pal made with a Bingerforge service' in flat and 'without written permission from Bingerforge Studios.' in flat and t.index('Pals and pal art')<t.index('Paid tools'))
+for bad_word in ["Connor's games", 'I own every pal', 'my written permission']:
+ C(f'pal clause does not use old wording: {bad_word}',bad_word not in t)
 sys.exit(1 if F else 0)
 PY
