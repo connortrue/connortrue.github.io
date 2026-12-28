@@ -9,7 +9,7 @@ Nothing. No build or deploy is in progress.
 
 ## Last finished
 
-Removed the 27 December working paper from the site, 2026-12-28.
+Published the Terms of Service and Privacy Policy pages, 2026-12-28.
 
 ## What is live
 
@@ -19,7 +19,7 @@ Posts published: 4 weekly recaps. feed.xml holds 4 items and /blog/ holds 4 rows
 - Getting Honest Metrics, Testing Small Models, and Cleaning Up the Writing Flow — December 4 to 10, 2026 — /blog/2026-12-04-weekly/
 - Rebuilding After a Reset, Fixing Phone Vision, and Cutting Wasted Work — November 27 to December 3, 2026 — /blog/2026-11-27-weekly/
 
-Sitemap: 8 URLs (home, /blog/, four weekly posts, /ai-privacy/, /projects/).
+Sitemap: 10 URLs (home, /blog/, four weekly posts, /ai-privacy/, /terms/, /privacy/, /projects/).
 
 ## Blocked
 

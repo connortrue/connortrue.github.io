@@ -2,7 +2,7 @@
 # T-413 site scope checks. Runs without Pillow. Exit 0 only if every check passes.
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 python3 - "$ROOT" <<'PY'
-import base64,json,os,re,struct,sys,zlib
+import base64,json,os,re,struct,sys,urllib.request,zlib
 os.chdir(sys.argv[1]);F=0
 def C(n,ok,d=''):
  global F
@@ -96,5 +96,14 @@ for fn in sorted(pages):
   if m:vals+=[v.strip().lower() for v in m.group(1).split(',')]
  if len(tags)!=1 or 'noarchive' not in vals or 'nosnippet' not in vals:bad.append(fn)
 C('every HTML page has one robots meta tag with noarchive and nosnippet',not bad,', '.join(bad) if bad else f'{len(pages)} pages')
+FOOT='feenz\u2122 and \u00a9 2026 Bingerforge Studios'
+for path in ['/terms/','/privacy/']:
+ ok=False;d=''
+ try:
+  req=urllib.request.Request('https://connortrue.github.io'+path,headers={'User-Agent':'connortrue-site-check'})
+  with urllib.request.urlopen(req,timeout=20) as resp:
+   body=resp.read().decode('utf-8','replace');ok=(resp.status==200 and FOOT in body);d=str(resp.status)
+ except Exception as e:d=type(e).__name__
+ C(f'{path} returns 200 and contains the footer',ok,d)
 sys.exit(1 if F else 0)
 PY

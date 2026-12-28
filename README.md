@@ -2,7 +2,7 @@
 
 This is the primary copy of the site, served at the domain root: the home page,
 `/blog/` (four weekly recap posts, one per page at `/blog/YYYY-MM-DD-weekly/`; `/blog/` is the index),
-`/projects/`, `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and a `404.html` that
+`/projects/`, `/terms/`, `/privacy/`, `/feed.xml`, `/sitemap.xml`, `/robots.txt`, and a `404.html` that
 GitHub Pages serves for a missing path. Static HTML and one stylesheet, no
 client JavaScript bundle.
 
