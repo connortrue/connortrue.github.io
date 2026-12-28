@@ -117,5 +117,8 @@ flat=' '.join(t.split())
 C('terms page has the Pals and pal art section','Pals and pal art' in t and 'Bingerforge Studios owns every pal made with a Bingerforge service' in flat and 'without written permission from Bingerforge Studios.' in flat and t.index('Pals and pal art')<t.index('Paid tools'))
 for bad_word in ["Connor's games", 'I own every pal', 'my written permission']:
  C(f'pal clause does not use old wording: {bad_word}',bad_word not in t)
+C('terms page does not block publishing outside the games','publish' not in t.lower())
+pm=re.search(r'the exception to "([^"]+)" above',flat)
+C('pal clause points to a heading that exists on the page',pm is not None and re.search(r'<h2[^>]*>'+re.escape(pm.group(1))+r'</h2>',t) is not None,pm.group(1) if pm else 'missing')
 sys.exit(1 if F else 0)
 PY
