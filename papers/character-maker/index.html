@@ -89,11 +89,7 @@
 
         <p class="text-prose">Separate closed parts cannot be both touching and self-intersection free at shared seams, because each part carries its own copy of the seam points. So for printing, each part is grown by a small offset and the parts are joined with one exact boolean union, by code with no hand edits. The result is a single watertight shell per character. The separate closed parts are kept for the swap test only.</p>
 
-        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">3. Consent and ownership at the point of use</h2>
-
-        <p class="text-prose">Before any run, the person ticks that they have read the terms and are 13 or older (under 13 only through a parent's account). The tick time, terms version and idea are saved on the server before any image call, and no record means no run. The terms say the operator owns every character, every image, every part and the typed idea; the person may keep a copy and use it inside the product only. One prompt gives one result.</p>
-
-        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">4. What is proven, with today's counts (2026-12-28)</h2>
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">3. What is proven, with today's counts (2026-12-28)</h2>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Image and cut</h3>
 
@@ -117,7 +113,7 @@
           <li>Print mesh by union: each part is grown 0.26 mm and the parts are joined with an exact boolean union (manifold3d 4.0.0), by code with no hand edits. Each character becomes one shell with zero boundary edges, zero non-manifold edges and zero winding errors, and CuraEngine 5.14.1 slices both clean at 55 mm. Strict self-crossings fell from 153 to 87 and from 225 to 215, so a few remain. The growth adds about 11 to 13 percent print time and filament.</li>
         </ul>
 
-        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">5. What is still weak</h2>
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">4. What is still weak</h2>
 
         <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
           <li>The cut depends on the pose the model draws. When an arm is drawn into the body with no gap, no arm part is found (the dragon's arms stayed with the body and the swap used the wings).</li>
