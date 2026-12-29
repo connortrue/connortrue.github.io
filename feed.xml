@@ -5,7 +5,14 @@
     <link>https://connortrue.github.io/blog/</link>
     <description>Weekly recaps on local AI, hardware rebuilds and games.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Closing 3D Shapes, Shipping Rust Rally Rumble, and Plain Terms That Went Live</title>
+      <link>https://connortrue.github.io/blog/2026-12-29-weekly/</link>
+      <guid isPermaLink="false">https://connortrue.github.io/blog/#post-2026-12-29-weekly</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>&lt;p&gt;The 3D work took the biggest step this week. I ran a test that swaps parts between two generated characters and checks whether the result still holds together and still slices for printing. The first pass scored 0 out of 20, and the reason was simple: the part records were open shells with holes. Rebuilding them as closed solids took it to 14 of 20, and the six failures were real size mismatches the rule caught on purpose. Then I wrote a general closer that takes a raw generated character and closes its parts with code and no hand edits. Two real characters closed clean and sliced in Cura to real gcode, about 56 to 60 minutes of print each. Joining the parts into one watertight mesh made each character a single shell that slices with zero errors, at a cost of 0.26 mm of growth per side. The latest pass removes that growth: the characters keep their original size, volume is up only 1.7 and 3.8 percent, and the small internal crossings dropped from 87 and 215 to 14 and 35. A physical 55 mm test print is the next honest check. The method paper is public with a dated archive copy at connortrue.github.io/papers/character-maker.&lt;/p&gt;&lt;p&gt;Rust Rally Rumble is live on itch at connortrue.itch.io/rust-rally-rumble. Play in the browser is free, and the download is $2. It is a small FlatOut-style racer with a full controller and keyboard and touch controls.&lt;/p&gt;&lt;p&gt;The Pokemon Red run moved to the cloud and is ready to announce.&lt;/p&gt;&lt;p&gt;On the public site, the Terms of Service and Privacy Policy pages went live in plain sentences, and the site checks now cover both. A real lawyer should still read them before anyone relies on them. I also made the check rule stick: a web change counts as done only after it is opened in a real browser and verified there.&lt;/p&gt;&lt;p&gt;Next up: clear the last tiny crossings on the 3D meshes, try a real print, and keep the weekly build going.&lt;/p&gt;&lt;p&gt;Text of this post: Copyright (c) 2026 Connor True, licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).&lt;/p&gt;</description>
+    </item>
     <item>
       <title>Six AI privacy policies, and how I read them</title>
       <link>https://connortrue.github.io/ai-privacy/</link>
