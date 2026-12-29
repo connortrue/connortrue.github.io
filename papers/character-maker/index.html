@@ -42,27 +42,27 @@
           <p class="mt-4 text-[15.5px] text-muted">Connor True, Bingerforge Studios</p>
           <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">v3, 2026-12-28. Open working paper.</p>
           <div class="mt-8 max-w-[62ch] space-y-5 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-        <p>Status: open working paper, v3, 2026-12-28. Supersedes v2 of the same day and the 2026-12-27 paper "The pal creator: what we built and how it works"; those stay as the dated record. This paper describes the method first. The first product to use it is a small character line. The method is the part meant to be reused.</p>
+        <p class="text-prose">Status: open working paper, v3, 2026-12-28. Supersedes v2 of the same day and the 2026-12-27 paper "The pal creator: what we built and how it works"; those stay as the dated record. This paper describes the method first. The first product to use it is a small character line. The method is the part meant to be reused.</p>
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">1. What the method does</h2>
 
-        <p>A person types a plain idea for a little character. The method turns that idea into one finished, cut, labelled set of character parts, then recombines those parts into new characters, then can hand the parts to a 3D step. Every step is cheap to check, and the expensive steps are only paid for when a cheap attempt fails the check.</p>
+        <p class="text-prose">A person types a plain idea for a little character. The method turns that idea into one finished, cut, labelled set of character parts, then recombines those parts into new characters, then can hand the parts to a 3D step. Every step is cheap to check, and the expensive steps are only paid for when a cheap attempt fails the check.</p>
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">2. Steps</h2>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 1. Idea to prompt</h3>
 
-        <p>The typed idea is wrapped in a fixed style suffix that fixes pose and look: in an A pose, arms held out about 35 degrees away from the body, legs slightly apart, full body facing forward, flat 2D cartoon, bold black outline, flat solid colours, no shading, no ground shadow, plain cream background, centred. The pose wording matters: it leaves a clear gap between arms and torso so the cut in Step 3 has borders to follow. Words like "sticker" or "sheet" are banned from the prompt because they flatten the pose or make the model draw fake grids.</p>
+        <p class="text-prose">The typed idea is wrapped in a fixed style suffix that fixes pose and look: in an A pose, arms held out about 35 degrees away from the body, legs slightly apart, full body facing forward, flat 2D cartoon, bold black outline, flat solid colours, no shading, no ground shadow, plain cream background, centred. The pose wording matters: it leaves a clear gap between arms and torso so the cut in Step 3 has borders to follow. Words like "sticker" or "sheet" are banned from the prompt because they flatten the pose or make the model draw fake grids.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 2. Cheap first image, paid retry only on a failed check</h3>
 
-        <p>The cheapest image model is called first. The picture is run through the cut check in Step 3. Only if that check fails is a larger, dearer model called once more on the same prompt. The cascade is the house's cost, not the user's: a cheap image that fails the check does not use up the user's one free run.</p>
+        <p class="text-prose">The cheapest image model is called first. The picture is run through the cut check in Step 3. Only if that check fails is a larger, dearer model called once more on the same prompt. The cascade is the house's cost, not the user's: a cheap image that fails the check does not use up the user's one free run.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 3. The cut, and the clean-cut check</h3>
 
-        <p>The picture is cut into parts with no manual step:</p>
+        <p class="text-prose">The picture is cut into parts with no manual step:</p>
 
-        <ul class="list-disc space-y-2 pl-5 marker:text-muted">
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
           <li>Background is keyed out from the plain background colour.</li>
           <li>Pale ground shadow is removed before the cut so it does not merge into the feet.</li>
           <li>Fill regions are split into parts: a fill becomes an arm or wing only when it sticks out sideways past the main body fill; plates on the body stay on the torso.</li>
@@ -71,33 +71,33 @@
           <li>The cut asserts that every pixel of the character lands in exactly one part.</li>
         </ul>
 
-        <p>The clean-cut check is the gate for Step 2's retry. It fails a cut when: the part count is too low or too high, a part is not one connected piece, stray specks remain, a part carries pixels that belong to another part, the character touches the picture edge, or any pixel is lost.</p>
+        <p class="text-prose">The clean-cut check is the gate for Step 2's retry. It fails a cut when: the part count is too low or too high, a part is not one connected piece, stray specks remain, a part carries pixels that belong to another part, the character touches the picture edge, or any pixel is lost.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 4. Recombination by slot</h3>
 
-        <p>Parts swap only with their own kind: foot with foot, arm with arm, wing with wing. The swapped part is scaled into the other slot's box and clipped to that slot's outline, so it cannot draw outside its slot or double up. The part's own outline travels with it. This yields new whole characters from one prompt, at no image cost.</p>
+        <p class="text-prose">Parts swap only with their own kind: foot with foot, arm with arm, wing with wing. The swapped part is scaled into the other slot's box and clipped to that slot's outline, so it cannot draw outside its slot or double up. The part's own outline travels with it. This yields new whole characters from one prompt, at no image cost.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 5. From parts to 3D</h3>
 
-        <p>An outline-relief step gives one drawn view real depth on the front and a plain closed back. A rigged base body plus snap-on 2D parts on their own bones is the working 3D path; a 2D-to-3D animation bridge copies 2D motion onto named bones at 30 frames a second and writes the same clip bytes from the same input.</p>
+        <p class="text-prose">An outline-relief step gives one drawn view real depth on the front and a plain closed back. A rigged base body plus snap-on 2D parts on their own bones is the working 3D path; a 2D-to-3D animation bridge copies 2D motion onto named bones at 30 frames a second and writes the same clip bytes from the same input.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 6. From generated 3D back to parts, and part swaps on a generated character</h3>
 
-        <p>Generated 3D comes out as open, messy shells. The method closes each part by code with no hand edits: group triangles by skin bone, drop defective triangles, cap every open boundary loop, orient and flip negative shells, drop zero-volume slivers. Each closed part keeps its attachment frame (bone name, parent, rest position). Two closed records of two characters can then swap parts by the same slot rule as Step 4, and each candidate is checked for placement and for printability before it counts.</p>
+        <p class="text-prose">Generated 3D comes out as open, messy shells. The method closes each part by code with no hand edits: group triangles by skin bone, drop defective triangles, cap every open boundary loop, orient and flip negative shells, drop zero-volume slivers. Each closed part keeps its attachment frame (bone name, parent, rest position). Two closed records of two characters can then swap parts by the same slot rule as Step 4, and each candidate is checked for placement and for printability before it counts.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 7. Join the parts into one print mesh</h3>
 
-        <p>Separate closed parts cannot be both touching and self-intersection free at shared seams, because each part carries its own copy of the seam points. So for printing, each part is grown by a small offset and the parts are joined with one exact boolean union, by code with no hand edits. The result is a single watertight shell per character. The separate closed parts are kept for the swap test only.</p>
+        <p class="text-prose">Separate closed parts cannot be both touching and self-intersection free at shared seams, because each part carries its own copy of the seam points. So for printing, each part is grown by a small offset and the parts are joined with one exact boolean union, by code with no hand edits. The result is a single watertight shell per character. The separate closed parts are kept for the swap test only.</p>
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">3. Consent and ownership at the point of use</h2>
 
-        <p>Before any run, the person ticks that they have read the terms and are 13 or older (under 13 only through a parent's account). The tick time, terms version and idea are saved on the server before any image call, and no record means no run. The terms say the operator owns every character, every image, every part and the typed idea; the person may keep a copy and use it inside the product only. One prompt gives one result.</p>
+        <p class="text-prose">Before any run, the person ticks that they have read the terms and are 13 or older (under 13 only through a parent's account). The tick time, terms version and idea are saved on the server before any image call, and no record means no run. The terms say the operator owns every character, every image, every part and the typed idea; the person may keep a copy and use it inside the product only. One prompt gives one result.</p>
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">4. What is proven, with today's counts (2026-12-28)</h2>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Image and cut</h3>
 
-        <ul class="list-disc space-y-2 pl-5 marker:text-muted">
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
           <li>The whole chain runs as a visible seven-step trace: idea, prompt, image, cut, contact sheet, one recombination, cost.</li>
           <li>25 tests pass on the maker page: terms text order and footer, tick refusal with no run and no spend, consent record with version and time, plus prompt, cut, recombination, model switch and cost tests.</li>
           <li>Image routing is tested on real pictures: the cheapest model gave a clean cut on a squat turtle and a mushroom figure; a larger model gave a clean cut on a winged dragon (one body, two legs, no stray tail) where the cheap model had given an extra leg and a floating tail.</li>
@@ -108,7 +108,7 @@
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">3D closing, part swap, and the print mesh</h3>
 
-        <ul class="list-disc space-y-2 pl-5 marker:text-muted">
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
           <li>Random part swap test, seed 696, 20 swaps between two records of one generated character. First pass on the original records: 0 of 20 valid and printable, because the records were open shells. Rebuilt as closed solids: 14 of 20 valid and printable, and the 6 fails were real size mismatches the check caught on purpose (a thicker or longer part sticking 0.119 to 0.241 units past the other body's box).</li>
           <li>General closer run on two real generated characters, no hand edits. 10 of 10 parts closed on both, with zero boundary edges, zero non-manifold edges and zero winding errors.</li>
           <li>A real open slicer, CuraEngine 5.14.1, sliced both closed characters to real gcode at 55 mm tall: printable, 0 errors. Print time 56m30s and 60m10s with no support, 85m18s and 97m11s with support. Overhang over 45 degrees: 13.77 percent and 11.77 percent.</li>
@@ -119,7 +119,7 @@
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">5. What is still weak</h2>
 
-        <ul class="list-disc space-y-2 pl-5 marker:text-muted">
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
           <li>The cut depends on the pose the model draws. When an arm is drawn into the body with no gap, no arm part is found (the dragon's arms stayed with the body and the swap used the wings).</li>
           <li>Shell-rim or fur edges can still land on an arm part in a standing pose, which shows as a jagged shoulder after a swap.</li>
           <li>A few strict self-crossings remain in the union mesh (87 and 215), from crossings already inside the parts and from the growth offset in concave spots.</li>
@@ -134,7 +134,7 @@
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">About this paper</h2>
 
-        <p>Open working paper. Suggestions and corrections can be sent to the address on the contact page. The earlier dated papers stay online as the record of earlier builds.</p>
+        <p class="text-prose">Open working paper. Suggestions and corrections can be sent to the address on the contact page. The earlier dated papers stay online as the record of earlier builds.</p>
           </div>
         </article>
       </div>
