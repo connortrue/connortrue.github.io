@@ -88,14 +88,11 @@ for dp,dn,fn in os.walk('.'):
   if n.endswith('.html'):pages.append(os.path.normpath(os.path.join(dp,n)))
 bad=[]
 for fn in sorted(pages):
- t=open(fn).read();hm=re.search(r'<head[^>]*>(.*?)</head>',t,re.S|re.I)
- tags=re.findall(r'<meta\b[^>]*\bname=["\']robots["\'][^>]*>',hm.group(1),re.I) if hm else []
- vals=[]
- for tag in tags:
-  m=re.search(r'\bcontent=["\']([^"\']*)["\']',tag,re.I)
-  if m:vals+=[v.strip().lower() for v in m.group(1).split(',')]
- if len(tags)!=1 or 'noarchive' not in vals or 'nosnippet' not in vals:bad.append(fn)
-C('every HTML page has one robots meta tag with noarchive and nosnippet',not bad,', '.join(bad) if bad else f'{len(pages)} pages')
+ t=open(fn).read()
+ if re.search(r'noarchive|nosnippet',t,re.I):bad.append(fn)
+C('no HTML page has noarchive or nosnippet',not bad,', '.join(bad) if bad else f'{len(pages)} pages')
+rb=open('robots.txt').read()
+C('robots.txt is plain allow-all with the sitemap and no blocks',rb.strip()=='User-agent: *\nAllow: /\n\nSitemap: https://connortrue.github.io/sitemap.xml' and 'Noarchive' not in rb and 'pal-creator' not in rb and rb.count('User-agent:')==1)
 FOOT='feenz\u2122 and \u00a9 2026 Bingerforge Studios'
 for path in ['/terms/','/privacy/']:
  ok=False;d=''
