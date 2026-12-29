@@ -128,16 +128,16 @@
         </div>
         <!-- POSTS:LATEST:START -->
         <article class="mt-6">
-          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">December 15 to 21, 2026</p>
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">December 22 to 28, 2026</p>
           <h3 class="mt-2 max-w-[34ch] text-[32px] leading-[1.1] font-bold tracking-[-0.01em] text-ink sm:text-[46px] sm:leading-[1.06]">
-            <a href="/blog/2026-12-15-weekly/" class="transition-colors hover:text-accent">Chasing Steady Votes, Shipping Signed Test Builds, and Skipping Unneeded Bundles</a>
+            <a href="/blog/2026-12-29-weekly/" class="transition-colors hover:text-accent">Closing 3D Shapes, Shipping Rust Rally Rumble, and Plain Terms That Went Live</a>
           </h3>
           <div class="t50-measure mt-4 space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-            <p>Getting the local Pokemon Red run playing honestly stayed at the center of the week. Early on, save-picker fixes and bringing the handheld voter back broke the worst stall loops, letting Bulbasaur evolve into Ivysaur during a clean stretch without restarts. Over the weekend, though, new snags appeared: a quiet spare phone needed a manual restart, and when a local voter stopped answering, fallback logic kept picking Tail Whip and losing fights against weak Pidgey. We merged a voter fallback fix and got batch log uploads flowing again after clearing a hung lock, yet the live run is still hanging without healing or getting past the gym gate while voters drop in and out, making steady local voting and a working heal rule the next fixes in line.</p>
+            <p>The 3D work took the biggest step this week. I ran a test that swaps parts between two generated characters and checks whether the result still holds together and still slices for printing. The first pass scored 0 out of 20, and the reason was simple: the part records were open shells with holes. Rebuilding them as closed solids took it to 14 of 20, and the six failures were real size mismatches the rule caught on purpose. Then I wrote a general closer that takes a raw generated character and closes its parts with code and no hand edits. Two real characters closed clean and sliced in Cura to real gcode, about 56 to 60 minutes of print each. Joining the parts into one watertight mesh made each character a single shell that slices with zero errors, at a cost of 0.26 mm of growth per side. The latest pass removes that growth: the characters keep their original size, volume is up only 1.7 and 3.8 percent, and the small internal crossings dropped from 87 and 215 to 14 and 35. A physical 55 mm test print is the next honest check. The method paper is public with a dated archive copy at connortrue.github.io/papers/character-maker.</p>
           </div>
           <p class="mt-4 text-[16.5px] leading-[1.65] sm:text-[17px] sm:leading-[1.7]">
             <a
-              href="/blog/2026-12-15-weekly/"
+              href="/blog/2026-12-29-weekly/"
               class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
               >Read the full post</a
             >
