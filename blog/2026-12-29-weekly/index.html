@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Closing 3D Shapes, Shipping Rust Rally Rumble, and Plain Terms That Went Live - Connor</title>
+    <meta name="description" content="The 3D work took the biggest step this week." />
+    <link rel="canonical" href="https://connortrue.github.io/blog/2026-12-29-weekly/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://connortrue.github.io/blog/2026-12-29-weekly/" />
+    <meta property="og:title" content="Closing 3D Shapes, Shipping Rust Rally Rumble, and Plain Terms That Went Live - Connor" />
+    <meta property="og:description" content="The 3D work took the biggest step this week." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Connor True: Rebuilds, local AI, games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title="Dev Blog Updates - Connor" href="/feed.xml" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <p class="pt-14 font-mono text-[12px] tracking-[-0.01em] text-muted sm:pt-20">
+        <a href="/blog/" class="hit-y transition-colors hover:text-ink">Back to all posts</a>
+      </p>
+
+      <div class="mt-8">
+        <article id="post-2026-12-29-weekly" class="border-t border-line pt-8">
+          <p class="font-mono text-[12px] tracking-[-0.01em] text-muted"><a href="#post-2026-12-29-weekly" class="hit-y transition-colors hover:text-ink">December 22 to 28, 2026</a></p>
+          <h2 class="mt-2 max-w-[34ch] text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">
+            Closing 3D Shapes, Shipping Rust Rally Rumble, and Plain Terms That Went Live
+          </h2>
+          <div class="mt-4 max-w-[62ch] space-y-4 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+            <p>The 3D work took the biggest step this week. I ran a test that swaps parts between two generated characters and checks whether the result still holds together and still slices for printing. The first pass scored 0 out of 20, and the reason was simple: the part records were open shells with holes. Rebuilding them as closed solids took it to 14 of 20, and the six failures were real size mismatches the rule caught on purpose. Then I wrote a general closer that takes a raw generated character and closes its parts with code and no hand edits. Two real characters closed clean and sliced in Cura to real gcode, about 56 to 60 minutes of print each. Joining the parts into one watertight mesh made each character a single shell that slices with zero errors, at a cost of 0.26 mm of growth per side. The latest pass removes that growth: the characters keep their original size, volume is up only 1.7 and 3.8 percent, and the small internal crossings dropped from 87 and 215 to 14 and 35. A physical 55 mm test print is the next honest check. The method paper is public with a dated archive copy at connortrue.github.io/papers/character-maker.</p>
+            <p>Rust Rally Rumble is live on itch at connortrue.itch.io/rust-rally-rumble. Play in the browser is free, and the download is $2. It is a small FlatOut-style racer with a full controller and keyboard and touch controls.</p>
+            <p>The Pokemon Red run moved to the cloud and is ready to announce.</p>
+            <p>On the public site, the Terms of Service and Privacy Policy pages went live in plain sentences, and the site checks now cover both. A real lawyer should still read them before anyone relies on them. I also made the check rule stick: a web change counts as done only after it is opened in a real browser and verified there.</p>
+            <p>Next up: clear the last tiny crossings on the 3D meshes, try a real print, and keep the weekly build going.</p>
+            <p>Text of this post: Copyright (c) 2026 Connor True, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">CC BY 4.0</a>.</p>
+          </div>
+        </article>
+      </div>
+
+      <nav aria-label="Post navigation" class="mt-12 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t border-line pt-6 font-mono text-[12px] tracking-[-0.01em] text-muted">
+        <span></span>
+        <a href="/blog/2026-12-15-weekly/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover">Older: December 15 to 21, 2026</a>
+      </nav>
+
+      <p class="mt-12 text-[14px]">
+        <a
+          href="/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Back to the site</a
+        >
+      </p>
+    </main>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
