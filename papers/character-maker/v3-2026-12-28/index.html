@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>The character maker: the method, as built (v3, 2026-12-28)</title>
+    <meta name="description" content="Open working paper, v3, 2026-12-28. The character maker: the method, as built." />
+    <link rel="canonical" href="https://connortrue.github.io/papers/character-maker/v3-2026-12-28/" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto flex w-full max-w-[760px] items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+        <a href="/projects/" class="text-[13.5px] text-muted transition-colors hover:text-ink">Shipped</a>
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <div class="mt-8">
+        <article id="post-character-maker">
+          <h1 class="pt-14 max-w-[34ch] text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:pt-20 sm:text-[40px]">
+            The character maker: the method, as built (v3, 2026-12-28)
+          </h1>
+          <p class="mt-4 text-[15.5px] text-muted">Connor True, Bingerforge Studios</p>
+          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">v3, 2026-12-28. Open working paper.</p>
+          <div class="mt-8 max-w-[62ch] space-y-5 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+        <p class="text-prose">Status: open working paper, v3, 2026-12-28. Supersedes v2 of the same day and the 2026-12-27 paper "The pal creator: what we built and how it works"; those stay as the dated record. This paper describes the method first. The first product to use it is a small character line. The method is the part meant to be reused.</p>
+
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">1. What the method does</h2>
+
+        <p class="text-prose">A person types a plain idea for a little character. The method turns that idea into one finished, cut, labelled set of character parts, then recombines those parts into new characters, then can hand the parts to a 3D step. Every step is cheap to check, and the expensive steps are only paid for when a cheap attempt fails the check.</p>
+
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">2. Steps</h2>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 1. Idea to prompt</h3>
+
+        <p class="text-prose">The typed idea is wrapped in a fixed style suffix that fixes pose and look: in an A pose, arms held out about 35 degrees away from the body, legs slightly apart, full body facing forward, flat 2D cartoon, bold black outline, flat solid colours, no shading, no ground shadow, plain cream background, centred. The pose wording matters: it leaves a clear gap between arms and torso so the cut in Step 3 has borders to follow. Words like "sticker" or "sheet" are banned from the prompt because they flatten the pose or make the model draw fake grids.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 2. Cheap first image, paid retry only on a failed check</h3>
+
+        <p class="text-prose">The cheapest image model is called first. The picture is run through the cut check in Step 3. Only if that check fails is a larger, dearer model called once more on the same prompt. The cascade is the house's cost, not the user's: a cheap image that fails the check does not use up the user's one free run.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 3. The cut, and the clean-cut check</h3>
+
+        <p class="text-prose">The picture is cut into parts with no manual step:</p>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>Background is keyed out from the plain background colour.</li>
+          <li>Pale ground shadow is removed before the cut so it does not merge into the feet.</li>
+          <li>Fill regions are split into parts: a fill becomes an arm or wing only when it sticks out sideways past the main body fill; plates on the body stay on the torso.</li>
+          <li>Outlines are assigned to the part whose fill is nearest, so each part keeps its own edge pixels.</li>
+          <li>Detached specks are dropped or returned to the part they touch; a part too small to keep is merged into its neighbour.</li>
+          <li>The cut asserts that every pixel of the character lands in exactly one part.</li>
+        </ul>
+
+        <p class="text-prose">The clean-cut check is the gate for Step 2's retry. It fails a cut when: the part count is too low or too high, a part is not one connected piece, stray specks remain, a part carries pixels that belong to another part, the character touches the picture edge, or any pixel is lost.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 4. Recombination by slot</h3>
+
+        <p class="text-prose">Parts swap only with their own kind: foot with foot, arm with arm, wing with wing. The swapped part is scaled into the other slot's box and clipped to that slot's outline, so it cannot draw outside its slot or double up. The part's own outline travels with it. This yields new whole characters from one prompt, at no image cost.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 5. From parts to 3D</h3>
+
+        <p class="text-prose">An outline-relief step gives one drawn view real depth on the front and a plain closed back. A rigged base body plus snap-on 2D parts on their own bones is the working 3D path; a 2D-to-3D animation bridge copies 2D motion onto named bones at 30 frames a second and writes the same clip bytes from the same input.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 6. From generated 3D back to parts, and part swaps on a generated character</h3>
+
+        <p class="text-prose">Generated 3D comes out as open, messy shells. The method closes each part by code with no hand edits: group triangles by skin bone, drop defective triangles, cap every open boundary loop, orient and flip negative shells, drop zero-volume slivers. Each closed part keeps its attachment frame (bone name, parent, rest position). Two closed records of two characters can then swap parts by the same slot rule as Step 4, and each candidate is checked for placement and for printability before it counts.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 7. Join the parts into one print mesh</h3>
+
+        <p class="text-prose">Separate closed parts cannot be both touching and self-intersection free at shared seams, because each part carries its own copy of the seam points. So for printing, each part is grown by a small offset and the parts are joined with one exact boolean union, by code with no hand edits. The result is a single watertight shell per character. The separate closed parts are kept for the swap test only.</p>
+
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">3. What is proven, with today's counts (2026-12-28)</h2>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Image and cut</h3>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>The whole chain runs as a visible seven-step trace: idea, prompt, image, cut, contact sheet, one recombination, cost.</li>
+          <li>25 tests pass on the maker page: terms text order and footer, tick refusal with no run and no spend, consent record with version and time, plus prompt, cut, recombination, model switch and cost tests.</li>
+          <li>Image routing is tested on real pictures: the cheapest model gave a clean cut on a squat turtle and a mushroom figure; a larger model gave a clean cut on a winged dragon (one body, two legs, no stray tail) where the cheap model had given an extra leg and a floating tail.</li>
+          <li>Cut results on real runs: turtle 6 parts, 408,980 of 408,980 pixels covered; duck 6 parts, 347,196 of 347,196; dragon 4 parts, 263,003 of 263,003. No pixel lost in any run.</li>
+          <li>Recombination on the dragon swapped the two wings cleanly by slot, with rough inner veins but a whole character.</li>
+          <li>The permuter's own suite: 41 Python tests and 17 web tests pass.</li>
+        </ul>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">3D closing, part swap, and the print mesh</h3>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>Random part swap test, seed 696, 20 swaps between two records of one generated character. First pass on the original records: 0 of 20 valid and printable, because the records were open shells. Rebuilt as closed solids: 14 of 20 valid and printable, and the 6 fails were real size mismatches the check caught on purpose (a thicker or longer part sticking 0.119 to 0.241 units past the other body's box).</li>
+          <li>General closer run on two real generated characters, no hand edits. 10 of 10 parts closed on both, with zero boundary edges, zero non-manifold edges and zero winding errors.</li>
+          <li>A real open slicer, CuraEngine 5.14.1, sliced both closed characters to real gcode at 55 mm tall: printable, 0 errors. Print time 56m30s and 60m10s with no support, 85m18s and 97m11s with support. Overhang over 45 degrees: 13.77 percent and 11.77 percent.</li>
+          <li>Swap test rerun on the two code-closed characters: 13 of 20 valid and printable. Five fails size, two fail head attachment (0.613 against a 0.60 limit).</li>
+          <li>Clean-capping pass: cone caps in place of flat fans cut true cap crossings from 139 to 103 and 206 to 166 once seams were set aside. The outer wall is thick: 4 and 19 faces under 0.8 mm out of about 6,000. The thin-wall alarm was mostly internal cap faces, which are not walls.</li>
+          <li>Print mesh by union: each part is grown 0.26 mm and the parts are joined with an exact boolean union (manifold3d 4.0.0), by code with no hand edits. Each character becomes one shell with zero boundary edges, zero non-manifold edges and zero winding errors, and CuraEngine 5.14.1 slices both clean at 55 mm. Strict self-crossings fell from 153 to 87 and from 225 to 215, so a few remain. The growth adds about 11 to 13 percent print time and filament.</li>
+        </ul>
+
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">4. What is still weak</h2>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>The cut depends on the pose the model draws. When an arm is drawn into the body with no gap, no arm part is found (the dragon's arms stayed with the body and the swap used the wings).</li>
+          <li>Shell-rim or fur edges can still land on an arm part in a standing pose, which shows as a jagged shoulder after a swap.</li>
+          <li>A few strict self-crossings remain in the union mesh (87 and 215), from crossings already inside the parts and from the growth offset in concave spots.</li>
+          <li>The growth makes the printed part about 0.26 mm larger per side, so the union mesh is not the exact swap-test shape yet. Final fit needs the growth removed or compensated.</li>
+          <li>The union mesh keeps no colour and no rig data.</li>
+          <li>No physical print has been made. Print time and overhang are slicer numbers; wall thickness is an offline geometry number. First layer, firmware and support removal are untested. A 55 mm test print with support is the next check, as a form test only.</li>
+          <li>Cross-character swaps are untested; only one character exists as a closed record in the swap test.</li>
+          <li>3D is proven on drawn characters and two generated characters in test code, not yet wired behind the maker's button.</li>
+          <li>The larger image model costs about 1,364 compute units per picture against about 173 for the cheapest, so daily free use is about seven runs.</li>
+        </ul>
+
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">About this paper</h2>
+
+        <p class="text-prose">Open working paper. Suggestions and corrections can be sent to the address on the contact page. The earlier dated papers stay online as the record of earlier builds.</p>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="mx-auto w-full max-w-[760px] px-5 pb-12 sm:px-8">
+      <p class="border-t border-line pt-6 font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+        feenz™ and © 2026 Bingerforge Studios
+      </p>
+    </footer>
+
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
