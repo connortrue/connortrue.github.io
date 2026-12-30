@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#ffffff" />
-    <title>The character maker: the method, as built (v3, 2026-12-28)</title>
-    <meta name="description" content="Open working paper, v3, 2026-12-28. The character maker: the method, as built." />
+    <title>The character maker: the method, as built (v4 draft, 2026-12-30)</title>
+    <meta name="description" content="Open working paper, v4 draft, 2026-12-30. The character maker: the method, as built." />
     <link rel="canonical" href="https://connortrue.github.io/papers/character-maker/" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,26 +37,26 @@
       <div class="mt-8">
         <article id="post-character-maker">
           <h1 class="pt-14 max-w-[34ch] text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:pt-20 sm:text-[40px]">
-            The character maker: the method, as built (v3, 2026-12-28)
+            The character maker: the method, as built (v4 draft, 2026-12-30)
           </h1>
           <p class="mt-4 text-[15.5px] text-muted">Connor True, Bingerforge Studios</p>
-          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">v3, 2026-12-28. Open working paper.</p>
+          <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">v4 draft, 2026-12-30. Open working paper.</p>
           <div class="mt-8 max-w-[62ch] space-y-5 text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
-        <p class="text-prose">Status: open working paper, v3, 2026-12-28. Supersedes v2 of the same day and the 2026-12-27 paper "The pal creator: what we built and how it works"; those stay as the dated record. This paper describes the method first. The first product to use it is a small character line. The method is the part meant to be reused.</p>
+        <p class="text-prose">What is new in v4: the drawing path. A person can now give the method their own line drawing, and the method cuts it into named parts without asking them to redraw it. Step 4 describes how that works.</p>
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">1. What the method does</h2>
 
-        <p class="text-prose">A person types a plain idea for a little character. The method turns that idea into one finished, cut, labelled set of character parts, then recombines those parts into new characters, then can hand the parts to a 3D step. Every step is cheap to check, and the expensive steps are only paid for when a cheap attempt fails the check.</p>
+        <p class="text-prose">The method turns a character into one finished, cut, labelled set of parts, then recombines those parts into new characters, then can hand the parts to a 3D step. Parts can come from two places: a plain typed idea (Steps 1 to 3), or a person&#x27;s own line drawing (Step 4). A filled colour picture from a person still takes the older colour-region cut. Every step is cheap to check, and the expensive steps are only paid for when a cheap attempt fails the check.</p>
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">2. Steps</h2>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 1. Idea to prompt</h3>
 
-        <p class="text-prose">The typed idea is wrapped in a fixed style suffix that fixes pose and look: in an A pose, arms held out about 35 degrees away from the body, legs slightly apart, full body facing forward, flat 2D cartoon, bold black outline, flat solid colours, no shading, no ground shadow, plain cream background, centred. The pose wording matters: it leaves a clear gap between arms and torso so the cut in Step 3 has borders to follow. Words like "sticker" or "sheet" are banned from the prompt because they flatten the pose or make the model draw fake grids.</p>
+        <p class="text-prose">The typed idea is wrapped in a fixed style suffix so results stay in a consistent style. The method sets the pose, the plain background and the flat look; the person only types the idea. The style wording is tuned so the cut in Step 3 has borders to follow, and words that would spoil the pose or invite fake grids are kept out of the prompt.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 2. Cheap first image, paid retry only on a failed check</h3>
 
-        <p class="text-prose">The cheapest image model is called first. The picture is run through the cut check in Step 3. Only if that check fails is a larger, dearer model called once more on the same prompt. The cascade is the house's cost, not the user's: a cheap image that fails the check does not use up the user's one free run.</p>
+        <p class="text-prose">The cheapest image model is called first. The picture is run through the cut check in Step 3. Only if that check fails is a larger, dearer model called once more on the same prompt. The cascade is the house&#x27;s cost, not the user&#x27;s: a cheap image that fails the check does not use up the user&#x27;s one free run.</p>
 
         <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 3. The cut, and the clean-cut check</h3>
 
@@ -71,27 +71,65 @@
           <li>The cut asserts that every pixel of the character lands in exactly one part.</li>
         </ul>
 
-        <p class="text-prose">The clean-cut check is the gate for Step 2's retry. It fails a cut when: the part count is too low or too high, a part is not one connected piece, stray specks remain, a part carries pixels that belong to another part, the character touches the picture edge, or any pixel is lost.</p>
+        <p class="text-prose">The clean-cut check is the gate for Step 2&#x27;s retry. It fails a cut when: the part count is too low or too high, a part is not one connected piece, stray specks remain, a part carries pixels that belong to another part, the character touches the picture edge, or any pixel is lost.</p>
 
-        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 4. Recombination by slot</h3>
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 4. The drawing path: a person&#x27;s own line drawing to named parts</h3>
 
-        <p class="text-prose">Parts swap only with their own kind: foot with foot, arm with arm, wing with wing. The swapped part is scaled into the other slot's box and clipped to that slot's outline, so it cannot draw outside its slot or double up. The part's own outline travels with it. This yields new whole characters from one prompt, at no image cost.</p>
+        <p class="text-prose">A person can upload a photo or scan of their own drawing on a plain background. The picture is first keyed and capped to 720 pixels on its longest side. Then a line check decides which path it takes.</p>
 
-        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 5. From parts to 3D</h3>
+        <p class="text-prose"><strong>Line check.</strong> The method looks for ink and paper. A pixel is ink when it is dark, or when it is clearly coloured and at least 15 levels darker than the paper. A picture counts as line art when:</p>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>the paper (all pixels that are not ink) is mostly neutral, at least 80% of it;</li>
+          <li>the ink is mostly one colour, at least 80% of it. The colour may be dark graphite or black ink, or one pen colour; hue is counted in 12 buckets of 30 degrees, and a three-bucket window counts as one colour, so a blue or green pen passes;</li>
+          <li>the strokes are thin: after the ink is thinned to a one-pixel skeleton, the average width (ink pixels divided by skeleton pixels) is at most 7 pixels.</li>
+        </ul>
+
+        <p class="text-prose">This accepts a black pencil or ink drawing and a coloured-pen drawing on plain paper. A solid filled colour picture fails both colour tests, so it leaves the line splitter and takes the older colour-region cut from Step 3. Its path and its results do not change.</p>
+
+        <p class="text-prose"><strong>Thinning and cutting at junctions.</strong> The ink mask is thinned to a one-pixel skeleton (Zhang-Suen thinning). Endpoints and junctions are read from the skeleton. Junction pixels within 3 pixels of each other merge into one node. Short dead-end branches under 8 pixels are dropped, and a very short edge (5 pixels or less) between two junction nodes is merged. The skeleton is then cut into edges between nodes.</p>
+
+        <p class="text-prose"><strong>Grouping into named parts.</strong> The strokes enclose paper cells. The method groups those cells by where they sit and how they connect:</p>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>The tallest chain of upright cells down the middle is the stem, the body.</li>
+          <li>Cells above the body form the hat and the head. Small paper cells in the face band join the face, so an eye that splits the face still keeps it whole.</li>
+          <li>Side cells that cluster in a small gap form the leaf wings, numbered left and right from the top down: <code>leaf_wing_left_1</code>, <code>leaf_wing_left_2</code>, and so on.</li>
+          <li>Dangling stroke branches above the head are the antennae. Short dangling branches beside the face are face marks; detached ink marks inside the head or face also belong to the face.</li>
+        </ul>
+
+        <p class="text-prose">The named parts are <code>stem</code>, <code>head</code>, <code>hat</code>, <code>face</code>, the leaf wings, and <code>antennae</code>. A simple test character gives 9 parts: stem, head, hat, face, two left leaf wings, two right leaf wings, and antennae. Every figure pixel is filled into the nearest part, so each part is a solid mask. The masks become a normal part map, and the same part check and model step run on them.</p>
+
+        <p class="text-prose"><strong>When the cut is unsure.</strong> The method does not ask the person to redraw a line drawing.</p>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>If the lines cross in a tangle or scribble with no clear body or parts, the splitter refuses the drawing. The person sees the heading &quot;We could not find clear parts in this drawing&quot;, the plain reason (&quot;The lines cross in a tangle with no clear body or parts. Draw one character with closed shapes and a body.&quot;), and the way to the text path. No redraw is offered.</li>
+          <li>If a long curl or a small shape cannot be placed, or the body or head is missing, the result is marked unsure. The splitter names what it could not separate in plain words, for example &quot;the curl on the left side near the middle&quot; or &quot;a small shape on the right side near the bottom&quot;, with the line &quot;The splitter could not separate ... Draw the parts with a clearer gap.&quot; The person sees &quot;We could not separate all the parts&quot; and the text path.</li>
+          <li>That gap wording is a hint for a new drawing, not a redraw step. The redraw panel and the fix-choice button are hidden for line art, and the server refuses a redraw for a line-split result.</li>
+          <li>If the drawing runs past the time limit (20 seconds) or is too big, the splitter stops with a plain reason. There is no redraw prompt.</li>
+        </ul>
+
+        <p class="text-prose"><strong>Small light spots.</strong> A small light spot fully inside dark ink is common: a white glint in an eye, or a tiny closed box. The part check no longer fails a part for a glint. For each part that holds one, it shows one plain prompt, for example: &quot;We found a small light spot fully inside dark ink in the face. Choose: keep it as drawn, or treat it as a hole to fill.&quot; The two choices are &quot;Keep it as drawn&quot; and &quot;Treat it as a hole to fill&quot;. A small closed box with square ink walls 3 or 4 pixels deep still fails its part as before, and carries the same prompt and choices for that part. The prompt is an offer, not a block.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 5. Recombination by slot</h3>
+
+        <p class="text-prose">Parts swap only with their own kind: foot with foot, arm with arm, wing with wing. The swapped part is scaled into the other slot&#x27;s box and clipped to that slot&#x27;s outline, so it cannot draw outside its slot or double up. The part&#x27;s own outline travels with it. This yields new whole characters from one prompt, at no image cost.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 6. From parts to 3D</h3>
 
         <p class="text-prose">An outline-relief step gives one drawn view real depth on the front and a plain closed back. A rigged base body plus snap-on 2D parts on their own bones is the working 3D path; a 2D-to-3D animation bridge copies 2D motion onto named bones at 30 frames a second and writes the same clip bytes from the same input.</p>
 
-        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 6. From generated 3D back to parts, and part swaps on a generated character</h3>
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 7. From generated 3D back to parts, and part swaps on a generated character</h3>
 
-        <p class="text-prose">Generated 3D comes out as open, messy shells. The method closes each part by code with no hand edits: group triangles by skin bone, drop defective triangles, cap every open boundary loop, orient and flip negative shells, drop zero-volume slivers. Each closed part keeps its attachment frame (bone name, parent, rest position). Two closed records of two characters can then swap parts by the same slot rule as Step 4, and each candidate is checked for placement and for printability before it counts.</p>
+        <p class="text-prose">Generated 3D comes out as open, messy shells. The method closes each part by code with no hand edits: group triangles by skin bone, drop defective triangles, cap every open boundary loop, orient and flip negative shells, drop zero-volume slivers. Each closed part keeps its attachment frame (bone name, parent, rest position). Two closed records of two characters can then swap parts by the same slot rule as Step 5, and each candidate is checked for placement and for printability before it counts.</p>
 
-        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 7. Join the parts into one print mesh</h3>
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Step 8. Join the parts into one print mesh</h3>
 
         <p class="text-prose">Separate closed parts cannot be both touching and self-intersection free at shared seams, because each part carries its own copy of the seam points. So for printing, each part is grown by a small offset and the parts are joined with one exact boolean union, by code with no hand edits. The result is a single watertight shell per character. The separate closed parts are kept for the swap test only.</p>
 
-        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">3. What is proven, with today's counts (2026-12-28)</h2>
+        <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">3. What is proven, with measured counts</h2>
 
-        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Image and cut</h3>
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">Image and cut (measured 2026-12-28)</h3>
 
         <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
           <li>The whole chain runs as a visible seven-step trace: idea, prompt, image, cut, contact sheet, one recombination, cost.</li>
@@ -99,13 +137,25 @@
           <li>Image routing is tested on real pictures: the cheapest model gave a clean cut on a squat turtle and a mushroom figure; a larger model gave a clean cut on a winged dragon (one body, two legs, no stray tail) where the cheap model had given an extra leg and a floating tail.</li>
           <li>Cut results on real runs: turtle 6 parts, 408,980 of 408,980 pixels covered; duck 6 parts, 347,196 of 347,196; dragon 4 parts, 263,003 of 263,003. No pixel lost in any run.</li>
           <li>Recombination on the dragon swapped the two wings cleanly by slot, with rough inner veins but a whole character.</li>
-          <li>The permuter's own suite: 41 Python tests and 17 web tests pass.</li>
+          <li>The permuter&#x27;s own suite: 41 Python tests and 17 web tests pass.</li>
         </ul>
 
-        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">3D closing, part swap, and the print mesh</h3>
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">The drawing path (measured 2026-12-30)</h3>
+
+        <p class="text-prose">On one synthetic test character drawn with thin lines, the splitter finds 9 named parts (stem, head, hat, face, two left leaf wings, two right leaf wings, antennae) and the part check takes 9 of 9. Copies of the same drawing in blue pen, green pen and yellow pen each also give 9 parts and 9 of 9 took.</p>
+
+        <p class="text-prose">On a test line drawing with a 12x12 pixel eye holding a 4x4 pixel light spot, the part check takes 9 of 9 and shows one prompt on the face. On a test line drawing with one wing cut off by the picture edge, the part check takes 9 of 10; the cut-off wing fails and is named in plain words. A scribble is refused as a tangle with the plain reason above.</p>
+
+        <p class="text-prose">One real photo of a line drawing on paper was run in a private test run. The photo is not shown here. The splitter found 13 parts and 13 of 13 took. This is a measured result from that private run.</p>
+
+        <p class="text-prose">A solid colour picture takes the older colour-region path. On a synthetic solid test picture, 2 of 3 parts took. On a real photo of a filled colour drawing from the same private test run, the older path failed the part check on background bleeding in (0 of 12 parts took) and built a fallback model from the whole outline. The photo is not shown here. This is a measured result from that private run. For the synthetic solid picture, the output files after this change are byte-identical to the output files before it, and the solid result wording is the same.</p>
+
+        <p class="text-prose">The test suite for this work passes: 42 splitter tests, 11 part-check tests, 54 door tests (including the line-art wording tests, the fix-prompt wiring tests, and a solid-path regression pin), and 153 tests across all nine suites on the merged tree, every suite exit 0.</p>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">3D closing, part swap, and the print mesh (measured 2026-12-28)</h3>
 
         <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
-          <li>Random part swap test, seed 696, 20 swaps between two records of one generated character. First pass on the original records: 0 of 20 valid and printable, because the records were open shells. Rebuilt as closed solids: 14 of 20 valid and printable, and the 6 fails were real size mismatches the check caught on purpose (a thicker or longer part sticking 0.119 to 0.241 units past the other body's box).</li>
+          <li>Random part swap test, seed 696, 20 swaps between two records of one generated character. First pass on the original records: 0 of 20 valid and printable, because the records were open shells. Rebuilt as closed solids: 14 of 20 valid and printable, and the 6 fails were real size mismatches the check caught on purpose (a thicker or longer part sticking 0.119 to 0.241 units past the other body&#x27;s box).</li>
           <li>General closer run on two real generated characters, no hand edits. 10 of 10 parts closed on both, with zero boundary edges, zero non-manifold edges and zero winding errors.</li>
           <li>A real open slicer, CuraEngine 5.14.1, sliced both closed characters to real gcode at 55 mm tall: printable, 0 errors. Print time 56m30s and 60m10s with no support, 85m18s and 97m11s with support. Overhang over 45 degrees: 13.77 percent and 11.77 percent.</li>
           <li>Swap test rerun on the two code-closed characters: 13 of 20 valid and printable. Five fails size, two fail head attachment (0.613 against a 0.60 limit).</li>
@@ -115,21 +165,37 @@
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">4. What is still weak</h2>
 
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">From v3 (unchanged)</h3>
+
         <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
-          <li>The cut depends on the pose the model draws. When an arm is drawn into the body with no gap, no arm part is found (the dragon's arms stayed with the body and the swap used the wings).</li>
+          <li>The cut depends on the pose the model draws. When an arm is drawn into the body with no gap, no arm part is found (the dragon&#x27;s arms stayed with the body and the swap used the wings).</li>
           <li>Shell-rim or fur edges can still land on an arm part in a standing pose, which shows as a jagged shoulder after a swap.</li>
           <li>A few strict self-crossings remain in the union mesh (87 and 215), from crossings already inside the parts and from the growth offset in concave spots.</li>
           <li>The growth makes the printed part about 0.26 mm larger per side, so the union mesh is not the exact swap-test shape yet. Final fit needs the growth removed or compensated.</li>
           <li>The union mesh keeps no colour and no rig data.</li>
           <li>No physical print has been made. Print time and overhang are slicer numbers; wall thickness is an offline geometry number. First layer, firmware and support removal are untested. A 55 mm test print with support is the next check, as a form test only.</li>
           <li>Cross-character swaps are untested; only one character exists as a closed record in the swap test.</li>
-          <li>3D is proven on drawn characters and two generated characters in test code, not yet wired behind the maker's button.</li>
+          <li>3D is proven on drawn characters and two generated characters in test code, not yet wired behind the maker&#x27;s button.</li>
           <li>The larger image model costs about 1,364 compute units per picture against about 173 for the cheapest, so daily free use is about seven runs.</li>
+        </ul>
+
+        <h3 class="pt-2 text-[18px] leading-[1.3] font-semibold tracking-[-0.01em] text-ink sm:text-[20px]">The drawing path (new in v4)</h3>
+
+        <ul class="list-disc space-y-2 pl-5 text-prose marker:text-muted">
+          <li>The splitter expects one simple character in a familiar layout: a body down the middle, a head and face above it, and leaf or limb shapes at the sides. A drawing of something else, or a character with no clear body, is refused or left unseparated with a plain reason. It does not guess.</li>
+          <li>The line check has settings. Paper must be at least 80% neutral, ink at least 80% one colour, and average stroke width at most 7 pixels. A photo with strong paper tint, uneven light or very thick marker strokes can fail the check and take the older colour-region path instead.</li>
+          <li>Coloured pens are tested on clean recoloured copies of a test drawing, including one blurred copy. No camera photo of a coloured-pen drawing on paper has been run. Real paper tint and light can differ.</li>
+          <li>A small closed blank box with square ink walls 3 or 4 pixels deep still fails its part. It gets the same keep-or-fill prompt as a glint, and the keep choice does not rescue the part yet.</li>
+          <li>The keep-or-fill prompt answer is recorded but does not change the part check result or rebuild the model yet. Wiring the answer into the check and the rebuild is the next step.</li>
+          <li>One real photographed line drawing has been run through the splitter in a private test run; the photo is not shown here. The other drawing-path results are from synthetic test drawings. No real drawing has yet shown a wall-touching eye or a light spot inside thin ink; those rules are proven on test pictures only.</li>
+          <li>The page wording changes (no redraw words on the upload page or result page for line art) are checked by tests on the page text and the result payload. No person has clicked through the line-art result page in a browser yet.</li>
         </ul>
 
         <h2 class="pt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">About this paper</h2>
 
         <p class="text-prose">Open working paper. Suggestions and corrections can be sent to the address on the contact page. The earlier dated papers stay online as the record of earlier builds.</p>
+
+        <p class="text-prose">© 2026 Connor True</p>
           </div>
         </article>
       </div>
@@ -137,7 +203,7 @@
 
     <footer class="mx-auto w-full max-w-[760px] px-5 pb-12 sm:px-8">
       <p class="border-t border-line pt-6 font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
-        feenz™ and © 2026 Bingerforge Studios
+        © 2026 Connor True
       </p>
     </footer>
 
