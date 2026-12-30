@@ -93,6 +93,9 @@ for fn in sorted(pages):
  t=open(fn).read()
  if re.search(r'noarchive|nosnippet',t,re.I):bad.append(fn)
 C('no HTML page has noarchive or nosnippet',not bad,', '.join(bad) if bad else f'{len(pages)} pages')
+old=[fn for fn in sorted(pages) if 'ctrue.att' in open(fn).read().lower()]
+C('no built page contains ctrue.att',not old,', '.join(old) if old else f'{len(pages)} pages')
+C('home Links section uses only connor.true.94@gmail.com','mailto:connor.true.94@gmail.com' in h and '>connor.true.94@gmail.com</span>' in h)
 rb=open('robots.txt').read()
 C('robots.txt is plain allow-all with the sitemap and no blocks',rb.strip()=='User-agent: *\nAllow: /\n\nSitemap: https://connortrue.github.io/sitemap.xml' and 'Noarchive' not in rb and 'pal-creator' not in rb and rb.count('User-agent:')==1)
 FOOT='feenz\u2122 and \u00a9 2026 Bingerforge Studios'
