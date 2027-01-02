@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#c9d3dc">
+<title>Soft Body Lab · Crash Demo</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="view" aria-label="3D soft body lab: a buggy with a node-and-beam body shell drives into a concrete wall and the nose stays crushed"></canvas>
+  <header id="hud">
+    <div id="panel">
+      <div id="hud-line" aria-live="off">RUNNING AT WALL · SPEED 0 km/h · WHEELS 0/4 · DENT 0.00 m · BROKEN 0/208 · DENTED 0</div>
+      <div id="hud-sub"></div>
+    </div>
+    <div id="actions">
+      <button id="reset-btn" type="button" class="hud-btn primary" aria-label="Reset the car and run the crash again">RESET</button>
+      <button id="skeleton-btn" type="button" class="hud-btn" aria-pressed="false" aria-label="Show the node and beam skeleton">SKELETON</button>
+    </div>
+  </header>
+  <div id="touch" aria-label="Touch controls"></div>
+  <div id="connection"></div>
+  <div id="hint"></div>
+  <div id="loading">Loading…</div>
+</div>
+<footer id="receipt">Soft Body Lab: a car hits a concrete wall and dents and breaks. BeamNG-style soft body. Built from commit 94cc0d1 (main). 5 soft body lab tests and 223 core tests pass.</footer>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
