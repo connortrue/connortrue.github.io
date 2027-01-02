@@ -1,0 +1,408 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Shipped projects - Connor</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Finished work: what each project is, what it runs on, and where it ended up." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Shipped projects - Connor" />
+    <meta property="og:description" content="Finished work: what each project is, what it runs on, and where it ended up." />
+    <meta property="og:image" content="https://connortrue.github.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="Connor True: Rebuilds, local AI, games." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Follow the OS colour scheme before first paint.
+      try {
+        document.documentElement.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+      } catch (e) {}
+    </script>
+    <link rel="stylesheet" crossorigin href="/assets/styles-DrYCatp7.css">
+  </head>
+  <body>
+    <header class="border-b border-line">
+      <div class="mx-auto w-full max-w-[760px] px-5 py-4 sm:px-8">
+        <a href="/" class="font-mono text-[12.5px] tracking-[0.08em] text-ink uppercase transition-colors hover:text-accent"
+          >Connor</a
+        >
+      </div>
+    </header>
+
+    <main class="mx-auto w-full max-w-[760px] px-5 pb-24 sm:px-8">
+      <h1 class="pt-14 text-[30px] leading-[1.1] font-bold tracking-[-0.02em] text-ink sm:pt-20 sm:text-[40px]">
+        Shipped projects
+      </h1>
+      <p class="mt-4 max-w-[52ch] text-[16.5px] leading-relaxed text-muted">
+        Finished work only. Tests, tools, and games that ran, shipped, or are still in use. Nothing goes up here until it works.
+        The measured results for the local AI benchmark are public in
+        <a href="https://github.com/connortrue/local-ai-mesh-benchmarks" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">local-ai-mesh-benchmarks</a>.
+      </p>
+      <p class="mt-4 max-w-[62ch] text-[16.5px] leading-relaxed text-muted">
+        I build with a team of AI agents. Every change gets tests, a written log and a blind audit by a separate reviewer before it merges.
+        That stack is how the work below got finished.
+      </p>
+      <p class="mt-4 font-mono text-[12.5px] tracking-[-0.01em] text-muted">
+        Code:
+        <a
+          href="https://github.com/connortrue"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          target="_blank"
+          rel="noreferrer"
+          >github.com/connortrue</a
+        >
+      </p>
+      <p class="mt-4 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+        Page receipt: 2027-01-02. Site base commit 537f336 (main), branch freebuff/e9e9840363683aaf5b4297e0. 71 site checks pass.
+      </p>
+
+      <section class="mt-14">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Playable demos</h2>
+        <ul class="mt-6 border-t border-line">
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">
+                <a href="https://connortrue.github.io/combat-steering/" class="transition-colors hover:text-accent">Combat Steering</a>
+              </h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Live demo</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              One mechanic: vehicle combat steering. One car, a small arena and a roof gun, inspired by vehicle-combat and arena-shooter style.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: built from commit 94cc0d1 (main). 13 car-combat slice tests and 223 core tests pass.
+            </p>
+            <p class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>WebGL, Jolt physics</span>
+              <span><a href="https://connortrue.github.io/combat-steering/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">Play</a></span>
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">
+                <a href="https://connortrue.github.io/soft-body/" class="transition-colors hover:text-accent">Soft Body Lab</a>
+              </h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Live demo</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              One mechanic: soft body crash deformation. Soft body physics written in our own code, with cars that dent and stay dented.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: built from commit 94cc0d1 (main). 228 tests pass.
+            </p>
+            <p class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>WebGL, Jolt physics, own soft body solver</span>
+              <span><a href="https://connortrue.github.io/soft-body/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">Play</a></span>
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Game slices in forge</h2>
+        <p class="mt-4 max-w-[62ch] text-[16.5px] leading-relaxed text-muted">
+          Working builds in the forge repository. Private previews have no public link.
+        </p>
+        <ul class="mt-6 border-t border-line">
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">Arena</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Private preview</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              A boomer-shooter arena slice, inspired by arena-shooter style. Map pack with three maps: Sandstone, Test Village and Foundry.
+              One spawn per side, target boards, no bots. Portals work on all three maps plus a Fling Room: 2.6 m reach, one pair rule,
+              every wall and ceiling portalable, team see-through, solid own body and touch buttons. Weapon tuning has three slider pairs,
+              and three named loadout slots (Primary, Secondary, Sidearm) save and restore the gun, parts, look and tuning.
+            </p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              Team tested, not yet played by Connor.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: 2027-01-02 portal-branch run, all pass: map-pack 18 tests, core 217, fpc-lab 10, extraction3d 18, core-slice 10, ark-walk 6.
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">extraction3d</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Private preview</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              A tactical first-person slice: a 3D extraction arena with loot, an extraction timer, extraction points, saved loadouts,
+              a shared see-through 1x sight and an FPS test range with robot, impact and fauna damage dummies.
+            </p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              Team tested, not yet played by Connor.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: 2027-01-02. extraction3d 18 tests pass; shared weapon suites cover the test range.
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">Weapons lab</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Gated preview</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              A weapons lab for vehicle and hand weapons: six weapon specs and ten sounds. It is only behind the private preview gate
+              (sign-in required, 401 without it), so there is no public link and its test count could not be read.
+            </p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              The shared weapon kit and gunsmith that support it are in forge main: nine part slots, five base guns, looks, three tuning
+              slider pairs, three save/load loadout slots and a test range. Team tested, not yet played by Connor.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: 2027-01-02 test-range build. gunsmith 20 tests, fps-weapon-lab 8 tests and core 183 tests pass. Weapons lab preview: no receipt verified.
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">First-person controllers</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Private preview</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              The on-foot FPS controller shared by the living-city and extraction slices: tactical flavor built, boomer flavor a stub.
+              One controller handles walk, run, jump, crouch, prone, mantle, step climb, air control and touch, gamepad and keyboard-mouse
+              input. The walking-kit demo mounts a first-person gun, and the test range opens from the gunsmith and FPS weapon lab.
+              The third-person vehicle slice has an orbit camera, touch controls and gamepad controls.
+            </p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              Coverage is explicit: 60 controller rules, 38 tested, 22 not tested (15 of those in the boomer stub). Team tested, not yet played by Connor.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: 2027-01-02 portal-branch run. fpc-lab 10 tests, walking-kit 5 tests, core-slice 10 tests, ark-walk 6 tests pass.
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">Bowerbird capability slices</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Tests and previews</p>
+            </div>
+            <ul class="mt-3 max-w-[62ch] list-disc space-y-2 pl-5 text-[16.5px] leading-[1.65] text-prose marker:text-muted sm:text-[17px] sm:leading-[1.7]">
+              <li>
+                <strong class="font-semibold text-ink">Weapon workbench (tested).</strong> Parts list across nine slots, five base guns, a live stat
+                sheet, looks, tuning, three save/load loadout slots and a test range. Gunsmith 20 tests and FPS weapon lab 8 tests pass
+                (2027-01-02 test-range build).
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">Soft body deformation (tested and public).</strong> The Soft Body Lab demo is live. Pal part
+                soft bodies for the dog and Rigby are in forge main, with the lab at 6 tests and core at 222 tests on 2027-01-02.
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">Character maker (public paper).</strong> The 3D part closure test closed 14 of 20 part-swap
+                cases as solids, with six real size mismatches caught; two characters sliced in Cura. The
+                <a href="https://connortrue.github.io/papers/character-maker/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">working paper</a>
+                and the
+                <a href="https://pal-head-to-head.freebuff.site/" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">pal comparison page</a>
+                are public. Bowerbird animals has 169 animals and a Python unittest suite.
+              </li>
+              <li>
+                <strong class="font-semibold text-ink">Previews without public links.</strong> The Bowerbird preview is behind the private preview gate
+                (401 without sign-in). Weapon turntable, 12-card gallery and the separate Bowerbird weapon customization preview could not be
+                verified from a receipt, so no test count is posted for them.
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Shipped and published</h2>
+        <ul class="mt-6 border-t border-line">
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">Rust Rally Rumble</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">Live on itch.io</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              Top-down chase race in Godot: four cars on one closed track, three laps, rivals on the same physics and a hood gun.
+              Free in the browser, with a paid download.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: forge games/rust-rally, 6 headless tests pass. Live build on itch.io.
+            </p>
+            <p class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>Godot, browser and download</span>
+              <span><a href="https://connortrue.itch.io/rust-rally-rumble" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">itch.io</a></span>
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">Belfry</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">In forge main</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              A living-town game. The Godot branch holds the town economy and day clock. The web 2D build has four cities,
+              four Project Bibles and religions, a dated log book with save and load, 1x / 5x / 20x speed and a citizen voice layer.
+              Private preview, no public link.
+            </p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">
+              Team tested, not yet played by Connor.
+            </p>
+            <p class="mt-3 max-w-[62ch] font-mono text-[12px] leading-relaxed tracking-[-0.01em] text-muted">
+              Receipt: web 2D build, 28 tests pass; voice layer adds 10 passing tests. Forge main.
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h3 class="text-[20px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[24px]">Salvage Run</h3>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+            </div>
+            <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Published Nov 24, 2026. No public link.</p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A game published in Horizon Studio.</p>
+            <p class="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>Horizon Studio</span>
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Earlier work</h2>
+        <ul class="mt-6 border-t border-line">
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">qwen-tests</h2>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+            </div>
+            <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Folded into the Revvl Local AI Mesh</p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A repeatable local AI benchmark suite that scores small models running on hardware I actually have.</p>
+            <ul class="mt-4 max-w-[62ch] list-disc space-y-1.5 pl-5 text-[15.5px] leading-relaxed text-prose marker:text-muted">
+              <li>184 cases across 15 suites. The public README reports 124 cases for Bench 1.5.0.</li>
+              <li>First phone run on a Revvl, Nov 28, 2026.</li>
+              <li>The code is private on GitHub; the measured results are public.</li>
+            </ul>
+            <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>Python 3.12, Ollama, 1.6.3</span>
+              <span><a href="https://github.com/connortrue/local-ai-mesh-benchmarks" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">Results</a></span>
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">epic-gfn-watchlist</h2>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+            </div>
+            <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Last commit Dec 6, 2026</p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">The GFN Freebie Toolkit: a Python watchlist and scraper that tracks GeForce NOW free games and promotions.</p>
+            <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>Python</span>
+              <span><a href="https://github.com/connortrue/epic-gfn-watchlist" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">Repo</a></span>
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">TorrentSync</h2>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+            </div>
+            <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Private repository, November 2026</p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A Chromebook torrent setup: transmission-daemon under systemd, with downloads on an external drive.</p>
+            <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>Bash, Python</span>
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">Revvl Local AI Mesh &amp; Bot</h2>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+            </div>
+            <p class="mt-1 font-mono text-[12px] tracking-[-0.01em] text-muted">Still in use</p>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A spare-phone local AI system: a Discord bot, a web UI, and text and vision model servers, all reachable over Tailscale.</p>
+            <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>Python, Ollama, Tailscale</span>
+            </p>
+          </li>
+          <li class="border-b border-line py-7 sm:py-8">
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+              <h2 class="text-[22px] leading-[1.2] font-semibold tracking-[-0.01em] text-ink sm:text-[26px]">ram-altman-compliance</h2>
+              <p class="font-mono text-[12px] tracking-[-0.01em] text-muted">2026</p>
+            </div>
+            <p class="mt-3 max-w-[62ch] text-[16.5px] leading-[1.65] text-prose sm:text-[17px] sm:leading-[1.7]">A Bash daemon that alerts Sam Altman when RAM is actually in use.</p>
+            <p class="mt-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 font-mono text-[12px] tracking-[-0.01em] text-muted">
+              <span>Bash</span>
+              <span><a href="https://github.com/connortrue/ram-altman-compliance" class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover" target="_blank" rel="noreferrer">Repo</a></span>
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="mt-14">
+        <h2 class="border-t border-line pt-6 text-[12.5px] font-bold tracking-[0.1em] text-muted uppercase">Tools I use daily</h2>
+        <ul class="mt-6 border-t border-line">
+          <li class="border-b border-line py-6">
+            <h3 class="text-[18px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink">Clarity</h3>
+            <p class="mt-2 max-w-[62ch] text-[16px] leading-[1.65] text-prose">
+              A Windows app that finds and manages my local AI servers on the home network.
+            </p>
+          </li>
+          <li class="border-b border-line py-6">
+            <h3 class="text-[18px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink">A ticket and audit system</h3>
+            <p class="mt-2 max-w-[62ch] text-[16px] leading-[1.65] text-prose">
+              A sheet of tickets, build lanes in the cloud, and a separate reviewer that reads each change blind and signs it before merge.
+            </p>
+          </li>
+          <li class="border-b border-line py-6">
+            <h3 class="text-[18px] leading-[1.25] font-semibold tracking-[-0.01em] text-ink">Controller playground</h3>
+            <p class="mt-2 max-w-[62ch] text-[16px] leading-[1.65] text-prose">
+              An Android test build for motion controllers, signed and not yet released.
+            </p>
+          </li>
+        </ul>
+      </section>
+
+      <p class="mt-10 max-w-[62ch] text-[15px] leading-relaxed text-muted">
+        Day-to-day work is on the
+        <a
+          href="/blog/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >dev blog</a
+        >. Other writing:
+        <a
+          href="/ai-privacy/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Six AI privacy policies, and how I read them</a
+        > (22 December 2026). New entries appear here as they ship.
+      </p>
+      <p class="mt-4 max-w-[62ch] text-[15px] leading-relaxed text-muted">
+        <a
+          href="/papers/character-maker/"
+          class="text-accent underline decoration-[1.5px] underline-offset-[3px] transition-colors hover:text-accent-hover"
+          >Working paper: The character maker</a
+        >
+      </p>
+    </main>
+    <script>
+      // GoatCounter, production only, so preview visits stay out of the stats.
+      if (location.hostname === 'connortrue.github.io') {
+        const script = document.createElement('script')
+        script.async = true
+        script.src = 'https://gc.zgo.at/count.js'
+        script.dataset.goatcounter = 'https://connortrue.goatcounter.com/count'
+        document.head.append(script)
+
+        // Clicks that leave the page, so a repo or email link shows up as an
+        // event instead of being invisible in the pageview numbers.
+        document.addEventListener('click', (event) => {
+          const link = event.target.closest?.('a[href]')
+          if (!link || typeof window.goatcounter?.count !== 'function') return
+          const href = link.getAttribute('href')
+          let path = null
+          if (href.startsWith('mailto:')) path = 'outbound/email'
+          else if (/^https?:\/\//.test(href) && !href.startsWith(location.origin))
+            path = 'outbound/' + new URL(href).hostname.replace(/^www\./, '')
+          if (!path) return
+          window.goatcounter.count({ path, title: link.textContent.trim().slice(0, 60), event: true })
+        })
+      }
+    </script>
+  </body>
+</html>
